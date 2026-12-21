@@ -1,0 +1,25 @@
+---
+import { SITE_TITLE } from '../consts';
+import SocialLinks from './SocialLinks.astro';
+
+const today = new Date();
+---
+
+<footer>
+	<span>&copy; {today.getFullYear()} {SITE_TITLE}</span>
+	<SocialLinks />
+</footer>
+
+<style>
+	footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+</style>

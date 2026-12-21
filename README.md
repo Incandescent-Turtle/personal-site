@@ -1,8 +1,125 @@
 # rorymax.ca
+
 My personal website! Showcasing my research, projects, experiences, and insights.
 
 Built with Astro.
 
-Simple design, limited colour scheme, no obtrusive animations. 
+Simple design, limited colour scheme, no obtrusive animations.
 
 Under construction.
+
+## Running/Commands
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+## Content Collections (Blog, Research, Projects)
+Astro content collections are used for blog posts, projects, and research. So md/mdx is used to write pages, that are automatically built and references and such are all attached.
+
+Below, the frontmatters should be correct, but when in doubt check `src/content.config.ts` for the proper fields.
+
+Visibility flags (available on all three collections, both default to `false`):
+- `unlisted: true` — still builds a page at its URL, but omitted from listings, homepage, related links, and `/rss.xml`.
+- `hidden: true` — omitted from production builds entirely (still visible locally in `npm run dev`).
+
+### Blog Posts - `src/content/blog/`
+
+```md
+---
+title: 'First post'
+description: 'New site!'
+pubDate: 'Dec 20 2026'
+tags:
+  - 'Web development'
+pinned: true
+unlisted: false
+hidden: false
+heroImage: '../../assets/FILENAME.png'
+projects:
+  - 'example-project'
+research:
+  - 'example-research'
+updates:
+  - date: 'Dec 21 2026'
+    note: 'What changed in this edit'
+---
+```
+
+Only `title`, `description`, and `pubDate` are required.
+
+### Projects - `src/content/projects/`
+
+```md
+---
+title: 'Example Project'
+description: 'Summary'
+status: 'active' # active | completed | experimental | inactive | archived
+startDate: 'Dec 20 2026'
+thumbnail: '../../assets/FILENAME.png'
+links:
+  - label: 'GitHub'
+    url: 'https://github.com/Incandescent-Turtle'
+research:
+  - 'example-research'
+updates:
+  - date: 'Dec 21 2026'
+    note: 'What changed'
+unlisted: false
+hidden: false
+---
+```
+
+Only `title`, `description`, and `status` are required.
+
+### Research - `src/content/research/`
+
+```md
+---
+title: 'Example Research'
+description: 'Summary'
+startDate: 'Dec 20 2026'
+collaborators:
+  - 'Rory Maxwell Macdonald'
+links:
+  - label: 'Paper (PDF)'
+    url: 'https://example.com/paper.pdf'
+projects:
+  - 'example-project'
+updates:
+  - date: 'Dec 21 2026'
+    note: 'What changed'
+unlisted: false
+hidden: false
+---
+```
+
+Only `title` and `description` are required.
+
+## Keeping current (`src/data/current.yaml`)
+
+The homepage shows some content at a quick glance. Bullet points of recent activity, and active projects/research/whatever. These are not automatic, and are set in `src/data/current.yaml`.
+
+```yaml
+currentWork:
+  - project: example-project-slug
+  - research: example-research-slug
+  - title: external project or smthn
+    description: Summary
+    url: https://optional-link.com  # optional
+    image: optionalImagePath.png    # optional 
+
+activity:
+  - date: 2026-12-21
+    text: Started building rorymax.ca with Astro.
+    link: /blog/first-post/         # optional
+```
+
+- `currentWork` can use project/research slugs from the content collection, or a custom item
+
+## RSS feed
+
+An RSS feed is generated automatically at `/rss.xml` from everything in `src/content/blog/` (see `src/pages/rss.xml.js`). It is linked in `src/components/BaseHead.astro` so feed readers can pick it up automatically.

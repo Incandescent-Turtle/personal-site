@@ -1,0 +1,40 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<header>
+	<nav>
+		<a class="site-title" href="/">{SITE_TITLE}</a>
+		<div class="nav-links">
+			<HeaderLink href="/">Home</HeaderLink>
+			<HeaderLink href="/blog">Blog</HeaderLink>
+			<HeaderLink href="/about">About</HeaderLink>
+		</div>
+		<SocialLinks />
+	</nav>
+</header>
+
+<style>
+	header {
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--border);
+	}
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+	}
+	.site-title {
+		font-weight: 700;
+		text-decoration: none;
+	}
+	.nav-links {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+</style>

@@ -1,0 +1,25 @@
+# tems shown on the homepage under "Keeping Current".
+# currentWork format:
+# - project: example-project
+# - research: example-resarch
+# - title: Some project            
+#   description: Short summary.
+#   url: https://example.com    # optional
+#   image: ../assets/IMAGEHERE.png  # optional
+#
+# activity entries (sorting is automatic):
+#   - date: 2026-12-21                  # required
+#     text: UPDATE HERE  # required
+#     link: /blog/first-post/           # optional
+
+currentWork:
+  - project: example-project
+  - research: example-research
+
+activity:
+  - date: 2026-12-21
+    text: Started building rorymax.ca with Astro.
+    link: /blog/first-post/
+  - date: 2026-10-17
+    text: Won Chengdu80 in Chengdu, China
+    link: https://www.cs.queensu.ca/news/2026/10/20/queens-computing-wins-at-chengdu-80-hackathon/

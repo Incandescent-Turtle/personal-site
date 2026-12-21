@@ -1,0 +1,98 @@
+import { defineCollection, reference } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// list of date-string pairs for updated blogs/projects/research
+const updateEntry = z.object({
+	date: z.coerce.date(),
+	note: z.string(),
+});
+
+// list of site-link pairs for external links
+const externalLink = z.object({
+	label: z.string(),
+	url: z.string(),
+});
+
+const blog = defineCollection({
+	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			pubDate: z.coerce.date(),
+			updates: z.array(updateEntry).default([]),
+			heroImage: image().optional(),
+			tags: z.array(z.string()).default([]),
+			pinned: z.boolean().default(false),
+			unlisted: z.boolean().default(false),
+			hidden: z.boolean().default(false),
+			projects: z.array(reference('projects')).default([]),
+			research: z.array(reference('research')).default([]),
+		}),
+});
+
+const projects = defineCollection({
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			status: z.enum(['active', 'completed', 'experimental', 'inactive', 'archived']),
+			thumbnail: image().optional(),
+			links: z.array(externalLink).default([]),
+			startDate: z.coerce.date().optional(),
+			updates: z.array(updateEntry).default([]),
+			research: z.array(reference('research')).default([]),
+			unlisted: z.boolean().default(false),
+			hidden: z.boolean().default(false),
+		}),
+});
+
+const research = defineCollection({
+	loader: glob({ base: './src/content/research', pattern: '**/*.{md,mdx}' }),
+	schema: () =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			startDate: z.coerce.date().optional(),
+			updates: z.array(updateEntry).default([]),
+			collaborators: z.array(z.string()).default([]),
+			links: z.array(externalLink).default([]),
+			projects: z.array(reference('projects')).default([]),
+			unlisted: z.boolean().default(false),
+			hidden: z.boolean().default(false),
+		}),
+});
+
+const current = defineCollection({
+	loader: glob({ base: './src/data', pattern: 'current.yaml' }),
+	schema: ({ image }) =>
+		z.object({
+			currentWork: z
+				.array(
+					z.union([
+						z.object({ project: reference('projects') }),
+						z.object({ research: reference('research') }),
+						z.object({
+							title: z.string(),
+							description: z.string(),
+							url: z.string().optional(),
+							image: image().optional(),
+						}),
+					]),
+				)
+				.default([]),
+			activity: z
+				.array(
+					z.object({
+						date: z.coerce.date(),
+						text: z.string(),
+						link: z.string().optional(),
+					}),
+				)
+				.default([]),
+		}),
+});
+
+export const collections = { blog, projects, research, current };
