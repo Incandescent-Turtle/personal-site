@@ -83,6 +83,7 @@ code {
 pre {
 	padding: 1rem;
 	background: var(--code-bg);
+	border: 1px solid var(--border);
 	overflow-x: auto;
 }
 
@@ -114,6 +115,45 @@ td {
 	text-align: left;
 	padding: 0.5rem;
 	border-bottom: 1px solid var(--border);
+}
+
+figure {
+	margin: 1.5rem 0;
+}
+
+figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.9rem;
+	color: var(--muted);
+}
+
+.katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	padding: 0.25rem 0;
+}
+
+section[data-footnotes] {
+	margin-top: 2rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
+	font-size: 0.9rem;
+	color: var(--muted);
+}
+
+section[data-footnotes] h2 {
+	font-size: 1rem;
+	color: var(--fg);
+	margin-top: 0;
+}
+
+section[data-footnotes] ol {
+	padding-left: 1.25rem;
+}
+
+sup a[data-footnote-ref] {
+	text-decoration: none;
+	padding: 0 0.1em;
 }
 
 .sr-only {

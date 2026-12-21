@@ -120,6 +120,18 @@ activity:
 
 - `currentWork` can use project/research slugs from the content collection, or a custom item
 
+## Content Features
+
+- **LaTeX math:** `$x^2$` inline and `$$...$$` for display equations (rendered at build time with KaTeX).
+- **Footnotes:** standard `[^1]` inline with `[^1]: Note text.` at the bottom of the file.
+- **Captioned figures (`.mdx` only):**
+  ```mdx
+  import Figure from '../../components/Figure.astro';
+  import photo from '../../assets/photo.png';
+
+  <Figure src={photo} alt="Description" caption="Caption text" />
+  ```
+
 ## RSS feed
 
 An RSS feed is generated automatically at `/rss.xml` from everything in `src/content/blog/` (see `src/pages/rss.xml.js`). It is linked in `src/components/BaseHead.astro` so feed readers can pick it up automatically.
