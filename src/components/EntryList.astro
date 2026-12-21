@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import FormattedDate from './FormattedDate.astro';
+
+export interface EntryListItem {
+	title: string;
+	href: string;
+	description?: string;
+	date?: Date;
+	meta?: string;
+	tags?: string[];
+	thumbnail?: ImageMetadata;
+}
+
+interface Props {
+	items: EntryListItem[];
+	emptyText?: string;
+}
+
+const { items, emptyText = 'Nothing here yet.' } = Astro.props;
+---
+
+{items.length === 0 ? (
+	<p class="empty">{emptyText}</p>
+) : (
+	<ul class="entry-list">
+		{items.map((item) => (
+			<li
+				data-title={item.title.toLowerCase()}
+				data-description={(item.description ?? '').toLowerCase()}
+				data-tags={(item.tags ?? []).map((t) => t.toLowerCase()).join(',')}
+			>
+				{item.thumbnail && (
+					<Image class="entry-thumb" src={item.thumbnail} alt="" width={160} />
+				)}
+				<div>
+					{item.date && (
+						<>
+							<span class="entry-date">
+								<FormattedDate date={item.date} />
+							</span>
+							{' — '}
+						</>
+					)}
+					<a href={item.href}>{item.title}</a>
+					{item.meta && <span class="entry-meta"> [{item.meta}]</span>}
+					{item.description && (
+						<span class="entry-description"> — {item.description}</span>
+					)}
+					{item.tags && item.tags.length > 0 && (
+						<span class="entry-tags">
+							{' '}
+							{item.tags.map((tag) => (
+								<a href={`/blog/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+							))}
+						</span>
+					)}
+				</div>
+			</li>
+		))}
+	</ul>
+)}
+
+<style>
+	.entry-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+	.entry-list li {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		margin-bottom: 0.6rem;
+	}
+	.entry-thumb {
+		width: 80px;
+		height: auto;
+		flex-shrink: 0;
+	}
+	.entry-date {
+		color: var(--muted);
+		font-size: 0.9rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.entry-meta,
+	.entry-description {
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+	.entry-tags {
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+	.entry-tags a {
+		margin-right: 0.4rem;
+		text-decoration: none;
+	}
+	.entry-tags a:hover {
+		text-decoration: underline;
+	}
+	.empty {
+		color: var(--muted);
+	}
+</style>

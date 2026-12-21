@@ -1,0 +1,20 @@
+---
+import { SITE_TITLE } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Colophon — ${SITE_TITLE}`} description={`How ${SITE_TITLE} is built.`}>
+	<article class="prose">
+		<h1>Colophon</h1>
+		<p>
+			The low down on how I built this website: stack (aka, cool Astro setup), typography, colour palette, accessibility, etc...will be soon to come! Why, and the motivation, domain choice, design choice, etc, will also appear here.
+		</p>
+		<p>Under construction.</p>
+	</article>
+</BaseLayout>
+
+<style>
+	.prose {
+		max-width: 680px;
+	}
+</style>

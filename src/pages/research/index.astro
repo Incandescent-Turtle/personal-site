@@ -1,0 +1,20 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getResearch } from '../../lib/content';
+
+const research = await getResearch();
+const items = research.map((item) => ({
+	title: item.data.title,
+	href: `/research/${item.id}/`,
+	date: item.data.startDate,
+	description: item.data.description,
+	meta: item.data.collaborators.length > 0 ? `with ${item.data.collaborators.join(', ')}` : undefined,
+}));
+---
+
+<BaseLayout title={`Research — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<h1>Research</h1>
+	<EntryList items={items} emptyText="No research entries yet." />
+</BaseLayout>

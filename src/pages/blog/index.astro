@@ -1,49 +1,13 @@
 ---
-import { Image } from 'astro:assets';
-import FormattedDate from '../../components/FormattedDate.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogList from '../../components/BlogList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
-import { getPosts } from '../../lib/content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBlogs } from '../../lib/content';
 
-const posts = await getPosts();
+const blogs = await getBlogs();
 ---
 
 <BaseLayout title={`Blog — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<h1>Blog</h1>
-	<ul class="post-list">
-		{posts.map((post) => (
-			<li>
-				<a href={`/blog/${post.id}/`}>
-					{post.data.heroImage && (
-						<Image width={720} height={360} src={post.data.heroImage} alt="" />
-					)}
-					<span class="post-title">{post.data.title}</span>
-				</a>
-				<span class="post-date">
-					<FormattedDate date={post.data.pubDate} />
-				</span>
-			</li>
-		))}
-	</ul>
+	<BlogList blogs={blogs} showDescription showTags />
 </BaseLayout>
-
-<style>
-	.post-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-	.post-list li {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: 0.25rem 1rem;
-		padding: 0.5rem 0;
-		border-bottom: 1px solid var(--border);
-	}
-	.post-date {
-		color: var(--muted);
-		font-size: 0.9rem;
-	}
-</style>

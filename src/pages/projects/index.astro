@@ -1,0 +1,21 @@
+---
+import EntryList from '../../components/EntryList.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+const items = projects.map((project) => ({
+	title: project.data.title,
+	href: `/projects/${project.id}/`,
+	date: project.data.startDate,
+	meta: project.data.status,
+	description: project.data.description,
+	thumbnail: project.data.thumbnail,
+}));
+---
+
+<BaseLayout title={`Projects — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+	<h1>Projects</h1>
+	<EntryList items={items} emptyText="No projects yet." />
+</BaseLayout>

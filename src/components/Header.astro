@@ -5,11 +5,13 @@ import SocialLinks from './SocialLinks.astro';
 ---
 
 <header>
-	<nav>
+	<nav aria-label="Main navigation">
 		<a class="site-title" href="/">{SITE_TITLE}</a>
 		<div class="nav-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/blog">Blog</HeaderLink>
+			<HeaderLink href="/research">Research</HeaderLink>
+			<HeaderLink href="/projects">Projects</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
 		</div>
 		<SocialLinks />
@@ -35,6 +37,7 @@ import SocialLinks from './SocialLinks.astro';
 	.nav-links {
 		display: flex;
 		align-items: center;
+		flex-wrap: wrap;
 		gap: 1rem;
 	}
 </style>

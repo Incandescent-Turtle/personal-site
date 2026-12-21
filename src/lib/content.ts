@@ -53,14 +53,14 @@ export function getLatestUpdate(updates: UpdateEntry[]): UpdateEntry | undefined
 	return getSortedUpdates(updates)[0];
 }
 
-export async function getPosts(options?: QueryOptions): Promise<BlogEntry[]> {
-	const posts = await getCollection('blog', (entry) => isVisible(entry, options));
-	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+export async function getBlogs(options?: QueryOptions): Promise<BlogEntry[]> {
+	const blogs = await getCollection('blog', (entry) => isVisible(entry, options));
+	return blogs.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
-export async function getPinnedPosts(): Promise<BlogEntry[]> {
-	const posts = await getPosts();
-	return posts.filter((post) => post.data.pinned);
+export async function getPinnedBlogs(): Promise<BlogEntry[]> {
+	const blogs = await getBlogs();
+	return blogs.filter((blog) => blog.data.pinned);
 }
 
 export async function getProjects(options?: QueryOptions): Promise<ProjectEntry[]> {
@@ -81,22 +81,22 @@ export async function getResearch(options?: QueryOptions): Promise<ResearchEntry
 	});
 }
 
-export async function resolvePostReferences(post: BlogEntry): Promise<{
+export async function resolveBlogReferences(blog: BlogEntry): Promise<{
 	projects: ProjectEntry[];
 	research: ResearchEntry[];
 }> {
-	const source = `blog/${post.id}`;
+	const source = `blog/${blog.id}`;
 	const projects: ProjectEntry[] = [];
 	const research: ResearchEntry[] = [];
 
-	for (const ref of post.data.projects) {
+	for (const ref of blog.data.projects) {
 		const entry = await getEntry(ref);
 		if (!entry) continue;
 		assertNotHidden(entry, source);
 		projects.push(entry);
 	}
 
-	for (const ref of post.data.research) {
+	for (const ref of blog.data.research) {
 		const entry = await getEntry(ref);
 		if (!entry) continue;
 		assertNotHidden(entry, source);
@@ -106,14 +106,14 @@ export async function resolvePostReferences(post: BlogEntry): Promise<{
 	return { projects, research };
 }
 
-export async function getPostsForProject(projectId: string): Promise<BlogEntry[]> {
-	const posts = await getPosts();
-	return posts.filter((post) => post.data.projects.some((ref) => ref.id === projectId));
+export async function getBlogsForProject(projectId: string): Promise<BlogEntry[]> {
+	const blogs = await getBlogs();
+	return blogs.filter((blog) => blog.data.projects.some((ref) => ref.id === projectId));
 }
 
-export async function getPostsForResearch(researchId: string): Promise<BlogEntry[]> {
-	const posts = await getPosts();
-	return posts.filter((post) => post.data.research.some((ref) => ref.id === researchId));
+export async function getBlogsForResearch(researchId: string): Promise<BlogEntry[]> {
+	const blogs = await getBlogs();
+	return blogs.filter((blog) => blog.data.research.some((ref) => ref.id === researchId));
 }
 
 export async function getRelatedResearchForProject(

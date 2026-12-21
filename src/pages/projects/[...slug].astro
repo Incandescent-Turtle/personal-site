@@ -1,0 +1,41 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import {
+	getBlogsForProject,
+	getProjects,
+	getRelatedResearchForProject,
+} from '../../lib/content';
+
+export async function getStaticPaths() {
+	const projects = await getProjects({ includeUnlisted: true });
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: project,
+	}));
+}
+
+type Props = CollectionEntry<'projects'>;
+
+const project = Astro.props;
+const { Content } = await render(project);
+const relatedResearch = await getRelatedResearchForProject(project);
+const relatedBlogs = await getBlogsForProject(project.id);
+---
+
+<ArticleLayout
+	title={project.data.title}
+	description={project.data.description}
+	variant="project"
+	noindex={project.data.unlisted}
+	date={project.data.startDate}
+	dateLabel="Started"
+	status={project.data.status}
+	links={project.data.links}
+	heroImage={project.data.thumbnail}
+	updates={project.data.updates}
+	relatedResearch={relatedResearch}
+	relatedBlogs={relatedBlogs}
+>
+	<Content />
+</ArticleLayout>
