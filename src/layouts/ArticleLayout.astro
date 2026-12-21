@@ -50,6 +50,9 @@ const {
 
 const latestUpdate = getLatestUpdate(updates);
 const sortedUpdates = getSortedUpdates(updates);
+const collection =
+	variant === 'project' ? 'projects' : variant === 'research' ? 'research' : 'blog';
+const tagBaseUrl = `/${collection}/`;
 const hasRelated =
 	relatedProjects.length > 0 || relatedResearch.length > 0 || relatedBlogs.length > 0;
 ---
@@ -67,7 +70,9 @@ const hasRelated =
 							<FormattedDate date={date} />
 						</span>
 					)}
+					{' '}
 					{status && <span class="meta-item">Status: {status}</span>}
+					{' '}
 					{latestUpdate && (
 						<span class="meta-item">
 							Updated <FormattedDate date={latestUpdate.date} />
@@ -83,7 +88,9 @@ const hasRelated =
 			{tags.length > 0 && (
 				<div class="article-tags">
 					{tags.map((tag) => (
-						<a href={`/blog/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+						<>
+							<a href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
+						</>
 					))}
 				</div>
 			)}

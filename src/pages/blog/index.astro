@@ -1,13 +1,20 @@
 ---
-import BlogList from '../../components/BlogList.astro';
+import FilterableList from '../../components/FilterableList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getBlogs } from '../../lib/content';
+import { blogToListEntry, getBlogs } from '../../lib/content';
+import { TAG_FILTER } from '../../lib/filters';
 
-const blogs = await getBlogs();
+const entries = (await getBlogs()).map(blogToListEntry);
 ---
 
 <BaseLayout title={`Blog — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<h1>Blog</h1>
-	<BlogList blogs={blogs} showDescription showTags />
+	<FilterableList
+		collection="blog"
+		placeholder="Search blog posts..."
+		entries={entries}
+		emptyText="No blog posts yet."
+		filterBy={[TAG_FILTER]}
+	/>
 </BaseLayout>

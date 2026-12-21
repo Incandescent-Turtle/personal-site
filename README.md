@@ -59,6 +59,8 @@ title: 'Example Project'
 description: 'Summary'
 status: 'active' # active | completed | experimental | inactive | archived
 startDate: 'Dec 20 2026'
+tags:
+  - 'Software'
 thumbnail: '../../assets/FILENAME.png'
 links:
   - label: 'GitHub'
@@ -82,6 +84,8 @@ Only `title`, `description`, and `status` are required.
 title: 'Example Research'
 description: 'Summary'
 startDate: 'Dec 20 2026'
+tags:
+  - 'Computing'
 collaborators:
   - 'Rory Maxwell Macdonald'
 links:
@@ -131,6 +135,14 @@ activity:
 
   <Figure src={photo} alt="Description" caption="Caption text" />
   ```
+
+## Search & Filtering
+
+`/blog`, `/projects`, and `/research` use `<FilterableList>` (`src/components/FilterableList.astro`) for automatic client-side search and filtering (hidden when JS is disabled):
+
+- **Search:** search over titles, descriptions, dates, tags, and filter values, with a **Relevance / Date** sort toggle (Relevance is title match, description, and then metadata)
+- **Filter buttons:** auto-generated from each collection's entries and synced to URL query params
+- **Adding a new filter group:** include the attribute in `filters: { ... }` on each entry and add a `{ key, label, order?, format?, multiple? }` spec to `filterBy` on `<FilterableList>`.
 
 ## RSS feed
 

@@ -1,20 +1,30 @@
 ---
-import EntryList from '../../components/EntryList.astro';
+import FilterableList from '../../components/FilterableList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getResearch } from '../../lib/content';
+import { TAG_FILTER } from '../../lib/filters';
 
 const research = await getResearch();
-const items = research.map((item) => ({
-	title: item.data.title,
-	href: `/research/${item.id}/`,
-	date: item.data.startDate,
-	description: item.data.description,
-	meta: item.data.collaborators.length > 0 ? `with ${item.data.collaborators.join(', ')}` : undefined,
+const entries = research.map((entry) => ({
+	title: entry.data.title,
+	href: `/research/${entry.id}/`,
+	date: entry.data.startDate,
+	description: entry.data.description,
+	tags: entry.data.tags,
+	meta:
+		entry.data.collaborators.length > 0 ? `with ${entry.data.collaborators.join(', ')}` : undefined,
+	filters: { tag: entry.data.tags },
 }));
 ---
 
 <BaseLayout title={`Research — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<h1>Research</h1>
-	<EntryList items={items} emptyText="No research entries yet." />
+	<FilterableList
+		collection="research"
+		placeholder="Search research..."
+		entries={entries}
+		emptyText="No research entries yet."
+		filterBy={[TAG_FILTER]}
+	/>
 </BaseLayout>

@@ -1,10 +1,22 @@
 import { type CollectionEntry, getCollection, getEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 
+export type ContentCollection = 'blog' | 'projects' | 'research';
 export type BlogEntry = CollectionEntry<'blog'>;
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type ResearchEntry = CollectionEntry<'research'>;
 export type UpdateEntry = { date: Date; note: string };
+
+export function blogToListEntry(blog: BlogEntry) {
+	return {
+		title: blog.data.title,
+		href: `/blog/${blog.id}/`,
+		date: blog.data.pubDate,
+		description: blog.data.description,
+		tags: blog.data.tags,
+		filters: { tag: blog.data.tags },
+	};
+}
 
 export interface CurrentWorkItem {
 	title: string;
@@ -56,11 +68,6 @@ export function getLatestUpdate(updates: UpdateEntry[]): UpdateEntry | undefined
 export async function getBlogs(options?: QueryOptions): Promise<BlogEntry[]> {
 	const blogs = await getCollection('blog', (entry) => isVisible(entry, options));
 	return blogs.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-}
-
-export async function getPinnedBlogs(): Promise<BlogEntry[]> {
-	const blogs = await getBlogs();
-	return blogs.filter((blog) => blog.data.pinned);
 }
 
 export async function getProjects(options?: QueryOptions): Promise<ProjectEntry[]> {

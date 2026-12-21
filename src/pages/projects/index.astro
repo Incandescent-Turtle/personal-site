@@ -1,21 +1,33 @@
 ---
-import EntryList from '../../components/EntryList.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import FilterableList from '../../components/FilterableList.astro';
+import { PROJECT_STATUSES, SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../lib/content';
+import { TAG_FILTER } from '../../lib/filters';
 
 const projects = await getProjects();
-const items = projects.map((project) => ({
+const entries = projects.map((project) => ({
 	title: project.data.title,
 	href: `/projects/${project.id}/`,
 	date: project.data.startDate,
 	meta: project.data.status,
 	description: project.data.description,
+	tags: project.data.tags,
 	thumbnail: project.data.thumbnail,
+	filters: { status: project.data.status, tag: project.data.tags },
 }));
 ---
 
 <BaseLayout title={`Projects — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
 	<h1>Projects</h1>
-	<EntryList items={items} emptyText="No projects yet." />
+	<FilterableList
+		collection="projects"
+		placeholder="Search projects..."
+		entries={entries}
+		emptyText="No projects yet."
+		filterBy={[
+			{ key: 'status', label: 'Status', order: PROJECT_STATUSES },
+			TAG_FILTER,
+		]}
+	/>
 </BaseLayout>

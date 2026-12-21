@@ -1,6 +1,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { PROJECT_STATUSES } from './consts';
 
 // list of date-string pairs for updated blogs/projects/research
 const updateEntry = z.object({
@@ -38,10 +39,11 @@ const projects = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			status: z.enum(['active', 'completed', 'experimental', 'inactive', 'archived']),
+			status: z.enum(PROJECT_STATUSES),
 			thumbnail: image().optional(),
 			links: z.array(externalLink).default([]),
 			startDate: z.coerce.date().optional(),
+			tags: z.array(z.string()).default([]),
 			updates: z.array(updateEntry).default([]),
 			research: z.array(reference('research')).default([]),
 			unlisted: z.boolean().default(false),
@@ -56,6 +58,7 @@ const research = defineCollection({
 			title: z.string(),
 			description: z.string(),
 			startDate: z.coerce.date().optional(),
+			tags: z.array(z.string()).default([]),
 			updates: z.array(updateEntry).default([]),
 			collaborators: z.array(z.string()).default([]),
 			links: z.array(externalLink).default([]),

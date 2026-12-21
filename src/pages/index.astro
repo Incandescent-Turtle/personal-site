@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import ActivityList from '../components/ActivityList.astro';
-import BlogList from '../components/BlogList.astro';
+import EntryList from '../components/EntryList.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getBlogs, getCurrentData, getPinnedBlogs } from '../lib/content';
+import { blogToListEntry, getBlogs, getCurrentData } from '../lib/content';
 
 const { currentWork, activity } = await getCurrentData();
-const pinnedBlogs = await getPinnedBlogs();
-const recentBlogs = (await getBlogs()).slice(0, 5);
+const allBlogs = await getBlogs();
+const pinnedBlogs = allBlogs.filter((blog) => blog.data.pinned).map(blogToListEntry);
+const recentBlogs = allBlogs.slice(0, 5).map(blogToListEntry);
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -73,7 +74,7 @@ const recentBlogs = (await getBlogs()).slice(0, 5);
 	{pinnedBlogs.length > 0 && (
 		<section class="home-section">
 			<h2>Featured blog posts</h2>
-			<BlogList blogs={pinnedBlogs} showDescription showTags />
+			<EntryList entries={pinnedBlogs} emptyText="No blog posts yet." />
 		</section>
 	)}
 
@@ -81,7 +82,7 @@ const recentBlogs = (await getBlogs()).slice(0, 5);
 		<h2>
 			Recent blog posts <span class="all-link">(<a href="/blog">all blog posts</a>)</span>
 		</h2>
-		<BlogList blogs={recentBlogs} showDescription showTags />
+		<EntryList entries={recentBlogs} emptyText="No blog posts yet." />
 	</section>
 </BaseLayout>
 

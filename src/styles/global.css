@@ -12,6 +12,10 @@
 	box-sizing: border-box;
 }
 
+[hidden] {
+	display: none !important;
+}
+
 body {
 	margin: 0;
 	padding: 1.5rem clamp(1rem, 4vw, 3rem);

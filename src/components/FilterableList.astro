@@ -1,0 +1,166 @@
+---
+import type { ContentCollection } from '../lib/content';
+import { type FilterSpec, getFilterOptionGroups } from '../lib/filters';
+import EntryList, { type ListEntry } from './EntryList.astro';
+
+interface Props {
+	collection: ContentCollection;
+	entries: ListEntry[];
+	/** Attributes to auto-generate filter button groups for. */
+	filterBy?: FilterSpec[];
+	placeholder?: string;
+	emptyText?: string;
+}
+
+const {
+	collection,
+	entries,
+	filterBy = [],
+	placeholder = 'Search...',
+	emptyText,
+} = Astro.props;
+
+const hasEntries = entries.length > 0;
+const filterGroups = getFilterOptionGroups(entries, filterBy);
+// Strip "..." from placeholder for screenreader sanity
+const searchLabel = placeholder.replace(/\.+$/, '');
+---
+
+<div data-filterable-list>
+	{hasEntries && (
+		// Hidden by default, shown when JS enabled
+		<search class="search-filter" aria-label={searchLabel} data-search-filter hidden>
+			<div class="search-bar">
+				<label class="sr-only" for={`search-input-${collection}`}>{searchLabel}</label>
+				<input
+					id={`search-input-${collection}`}
+					type="search"
+					placeholder={placeholder}
+					autocomplete="off"
+					data-search-input
+				/>
+				<div class="filter-group" role="group" aria-label="Sort results">
+					<span class="filter-label" aria-hidden="true">Sort:</span>
+					<button type="button" class="filter-btn" data-sort-mode="relevance" aria-pressed="true">
+						Relevance
+					</button>
+					<button type="button" class="filter-btn" data-sort-mode="date" aria-pressed="false">
+						Date
+					</button>
+				</div>
+			</div>
+
+			{filterGroups.length > 0 && (
+				<div class="filter-groups">
+					{filterGroups.map((group) => (
+						<div
+							class="filter-group"
+							role="group"
+							aria-label={`Filter by ${group.label.toLowerCase()}`}
+							data-filter-group
+							data-filter-key={group.key}
+							data-filter-multiple={group.multiple ? '' : undefined}
+						>
+							{filterGroups.length > 1 && (
+								<span class="filter-label" aria-hidden="true">
+									{group.label}:
+								</span>
+							)}
+							<button type="button" class="filter-btn" data-filter-value="" aria-pressed="true">
+								All
+							</button>
+							{group.options.map((opt) => (
+								<button
+									type="button"
+									class="filter-btn"
+									data-filter-value={opt.value}
+									aria-pressed="false"
+								>
+									{opt.label}
+								</button>
+							))}
+						</div>
+					))}
+				</div>
+			)}
+
+			<p class="status-msg" role="status" data-status-msg></p>
+		</search>
+	)}
+
+	<EntryList entries={entries} emptyText={emptyText} tagBaseUrl={`/${collection}/`} filterable />
+</div>
+
+<script>
+	import { initSearchFilters } from '../lib/search-filter';
+	initSearchFilters();
+</script>
+
+<style>
+	.search-filter {
+		margin-bottom: 1.5rem;
+	}
+	.search-bar {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.6rem 1.25rem;
+	}
+	input[type='search'] {
+		font: inherit;
+		font-size: 0.95rem;
+		padding: 0.35rem 0.6rem;
+		width: min(100%, 20rem);
+		background: var(--bg);
+		color: var(--fg);
+		border: 1px solid #888888;
+	}
+	input[type='search']:focus-visible,
+	.filter-btn:focus-visible {
+		outline: 2px solid var(--fg);
+		outline-offset: 2px;
+	}
+	.filter-groups {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		margin-top: 0.75rem;
+	}
+	.filter-group {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.4rem 0.6rem;
+	}
+	.filter-label {
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+	.filter-btn {
+		font: inherit;
+		font-size: 0.85rem;
+		padding: 0.15rem 0.5rem;
+		background: none;
+		color: var(--muted);
+		border: 1px solid #888888;
+		cursor: pointer;
+	}
+	.filter-btn:hover {
+		color: var(--fg);
+		border-color: var(--fg);
+	}
+	.filter-btn[aria-pressed='true'] {
+		color: var(--bg);
+		background: var(--fg);
+		border-color: var(--fg);
+	}
+	.status-msg {
+		margin: 0.75rem 0 0;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+	.status-msg:empty {
+		margin: 0;
+	}
+</style>
