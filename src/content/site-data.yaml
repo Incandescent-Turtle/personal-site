@@ -1,0 +1,31 @@
+# Site data that changes over time -- programmatically slipped into the right spots
+
+homepage:
+  # currentWork format:
+  # - project: example-project
+  # - research: example-research
+  # - title: Some project
+  #   description: Short summary.
+  #   url: https://example.com    # optional
+  #   image: ../assets/IMAGEHERE.png  # optional
+  currentWork:
+    - research: acadien-genealogy
+
+  # activity format (sorting is automatic):
+  # - date: 2026-12-21                  # required
+  #   text: UPDATE HERE                 # required
+  #   link: /blog/first-post/           # optional
+  activity:
+    - date: 2026-12-21
+      text: Started building rorymax.ca with Astro.
+      link: /blog/hello-world/
+    - date: 2026-10-17
+      text: Won Chengdu80 in Chengdu, China
+      link: /projects/helios/
+
+# /changelog
+changelog:
+  - date: 2026-12-21
+    text: Launched rorymax.ca, with a blog, project, research, search, three themes, about, colophon, current work, recent activity, recent and pinned blogs, RSS feed, and a button to turn off the CSS.
+  - date: 2026-12-22
+    text: Added website changelog (well this is quite meta isn't it?)

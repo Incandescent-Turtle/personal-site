@@ -4,7 +4,7 @@
 	"files": [
 		"src/content/**/*.{md,mdx}",
 		"src/pages/**/*.astro",
-		"src/data/*.yaml",
+		"src/content/*.yaml",
 		"README.md"
 	],
 	"words": [

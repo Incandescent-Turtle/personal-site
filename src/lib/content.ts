@@ -167,18 +167,22 @@ export async function getRelatedProjectsForResearch(
 	return [...byId.values()];
 }
 
+function sortNewestFirst(items: ActivityItem[]): ActivityItem[] {
+	return [...items].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+}
+
 export async function getCurrentData(): Promise<{
 	currentWork: CurrentWorkItem[];
 	activity: ActivityItem[];
 }> {
-	const entry = await getEntry('current', 'current');
+	const entry = await getEntry('site', 'site-data');
 	if (!entry) {
 		return { currentWork: [], activity: [] };
 	}
 
 	const currentWork: CurrentWorkItem[] = [];
 
-	for (const item of entry.data.currentWork) {
+	for (const item of entry.data.homepage.currentWork) {
 		if ('title' in item) {
 			currentWork.push({ ...item, kind: 'custom' });
 			continue;
@@ -186,7 +190,7 @@ export async function getCurrentData(): Promise<{
 
 		const target = 'project' in item ? await getEntry(item.project) : await getEntry(item.research);
 		if (!target) continue;
-		assertNotHidden(target, 'src/data/current.yaml');
+		assertNotHidden(target, 'src/content/site-data.yaml');
 
 		currentWork.push({
 			title: target.data.title,
@@ -197,9 +201,10 @@ export async function getCurrentData(): Promise<{
 		});
 	}
 
-	const activity = [...entry.data.activity].sort(
-		(a, b) => b.date.valueOf() - a.date.valueOf(),
-	);
+	return { currentWork, activity: sortNewestFirst(entry.data.homepage.activity) };
+}
 
-	return { currentWork, activity };
+export async function getChangelog(): Promise<ActivityItem[]> {
+	const entry = await getEntry('site', 'site-data');
+	return sortNewestFirst(entry?.data.changelog ?? []);
 }

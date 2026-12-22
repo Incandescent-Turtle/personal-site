@@ -118,26 +118,33 @@ hidden: false
 
 Only `title` and `description` are required.
 
-## Keeping current (`src/data/current.yaml`)
+## Site data (`src/content/site-data.yaml`)
 
-The homepage shows some content at a quick glance. Bullet points of recent activity, and active projects/research/whatever. These are not automatic, and are set in `src/data/current.yaml`.
+For content that is meant to be manually changed/updated easily. A "recent activity" section, a changelog, that sort of thing. All in one file. It is the place to change site content. Nothing automatic here.
 
 ```yaml
-currentWork:
-  - project: example-project-slug
-  - research: example-research-slug
-  - title: external project or smthn
-    description: Summary
-    url: https://optional-link.com  # optional
-    image: optionalImagePath.png    # optional 
+homepage:
+  currentWork:
+    - project: example-project-slug
+    - research: example-research-slug
+    - title: external project or smthn
+      description: Summary
+      url: https://optional-link.com  # optional
+      image: ../assets/FILENAME.png   # optional
+  activity:
+    - date: 2026-12-21
+      text: Started building rorymax.ca with Astro.
+      link: /blog/first-post/         # optional
 
-activity:
-  - date: 2026-12-21
-    text: Started building rorymax.ca with Astro.
-    link: /blog/first-post/         # optional
+changelog:
+  - date: 2026-12-22
+    text: Added a guestbook.
+    link: /guestbook/                 # optional
 ```
 
 - `currentWork` can use project/research slugs from the content collection, or a custom item
+- `changelog` is shown on `/changelog`, and is for changes to the site itself that a visitor would notice
+- To add a new section, add it to the `site` collection in `src/content.config.ts`
 
 ## Content Features
 

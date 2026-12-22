@@ -1,0 +1,19 @@
+---
+import ActivityList from '../components/ActivityList.astro';
+import Link from '../components/Link.astro';
+import { AUTHOR } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getChangelog } from '../lib/content';
+
+const changelog = await getChangelog();
+---
+
+<BaseLayout title={`Changelog — ${AUTHOR}`} description="New features and notable changes to rorymax.ca, newest first.">
+	<article class="prose">
+		<h1>Changelog</h1>
+		<p>
+			New features and notable changes to this site! For how it is made, see the <Link href="/colophon">colophon</Link>.
+		</p>
+		<ActivityList items={changelog} />
+	</article>
+</BaseLayout>

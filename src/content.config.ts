@@ -72,34 +72,37 @@ const research = defineCollection({
 		}),
 });
 
-const current = defineCollection({
-	loader: glob({ base: './src/data', pattern: 'current.yaml' }),
+// dated list items, used for the homepage activity and the changelog
+const datedItem = z.object({
+	date: calendarDate,
+	text: z.string(),
+	link: z.string().optional(),
+});
+
+// everything in src/content/site-data.yaml
+const site = defineCollection({
+	loader: glob({ base: './src/content', pattern: 'site-data.yaml' }),
 	schema: ({ image }) =>
 		z.object({
-			currentWork: z
-				.array(
-					z.union([
-						z.object({ project: reference('projects') }),
-						z.object({ research: reference('research') }),
-						z.object({
-							title: z.string(),
-							description: z.string(),
-							url: z.string().optional(),
-							image: image().optional(),
-						}),
-					]),
-				)
-				.default([]),
-			activity: z
-				.array(
-					z.object({
-						date: calendarDate,
-						text: z.string(),
-						link: z.string().optional(),
-					}),
-				)
-				.default([]),
+			homepage: z.object({
+				currentWork: z
+					.array(
+						z.union([
+							z.object({ project: reference('projects') }),
+							z.object({ research: reference('research') }),
+							z.object({
+								title: z.string(),
+								description: z.string(),
+								url: z.string().optional(),
+								image: image().optional(),
+							}),
+						]),
+					)
+					.default([]),
+				activity: z.array(datedItem).default([]),
+			}),
+			changelog: z.array(datedItem).default([]),
 		}),
 });
 
-export const collections = { blog, projects, research, current };
+export const collections = { blog, projects, research, site };
