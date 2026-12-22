@@ -5,7 +5,7 @@ startDate: 'Dec 20 2026'
 tags:
   - 'Computing'
 collaborators:
-  - 'Rory Maxwell Macdonald'
+  - 'Example Collaborator'
 links:
   - label: 'Repository'
     url: 'https://github.com/Incandescent-Turtle'
