@@ -30,6 +30,16 @@ Visibility flags (available on all three collections, both default to `false`):
 - `unlisted: true` — still builds a page at its URL, but omitted from listings, homepage, related links, `/rss.xml`, and the sitemap. Also marked `noindex` for search engines.
 - `hidden: true` — omitted from production builds entirely (still visible locally in `npm run dev`).
 
+### New pages
+
+```sh
+npm run new:blog -- "Post title"
+npm run new:project -- "Project title"
+npm run new:research -- "Research title"
+```
+
+Creates a blank page with every frontmatter field, today's date, and a file name made from the title. New pages start with `hidden: true`, so they only show in `npm run dev` until that is changed to `false`.
+
 ### Blog Posts - `src/content/blog/`
 
 ```md
