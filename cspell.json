@@ -1,0 +1,34 @@
+{
+	"version": "0.2",
+	"language": "en,en-GB",
+	"files": [
+		"src/content/**/*.{md,mdx}",
+		"src/pages/**/*.astro",
+		"src/data/*.yaml",
+		"README.md"
+	],
+	"words": [
+		"Aaaaand",
+		"Acadie",
+		"Acadien",
+		"Comeau",
+		"Comeaux",
+		"conlangs",
+		"DEAP",
+		"frontmatter",
+		"frontmatters",
+		"IMAGEHERE",
+		"lhci",
+		"lighthouseci",
+		"lighthouserc",
+		"Qwen",
+		"Rednote",
+		"rorymax",
+		"Shiki",
+		"smthn",
+		"SNOLAB",
+		"Tricode",
+		"Université",
+		"smthn"
+	]
+}

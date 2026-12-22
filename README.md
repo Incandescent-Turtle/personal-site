@@ -14,6 +14,7 @@ Under construction.
 npm install
 npm run dev
 npm run check
+npm run spell
 npm run build
 npm run preview
 npm run lighthouse

@@ -1,7 +1,7 @@
-# tems shown on the homepage under "Keeping Current".
+# Items shown on the homepage under "Keeping Current".
 # currentWork format:
 # - project: example-project
-# - research: example-resarch
+# - research: example-research
 # - title: Some project            
 #   description: Short summary.
 #   url: https://example.com    # optional
