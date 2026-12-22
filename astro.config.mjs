@@ -6,11 +6,18 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import { getNoindexPages } from './src/lib/noindex.mjs';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://rorymax.ca',
-	integrations: [mdx(), sitemap()],
+	integrations: [
+		mdx(),
+		sitemap({
+			// leave out unlisted pages
+			filter: (page) => !getNoindexPages().includes(`${decodeURI(new URL(page).pathname)}index.html`),
+		}),
+	],
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkMath],

@@ -24,7 +24,7 @@ Astro content collections are used for blog posts, projects, and research. So md
 Below, the frontmatters should be correct, but when in doubt check `src/content.config.ts` for the proper fields.
 
 Visibility flags (available on all three collections, both default to `false`):
-- `unlisted: true` — still builds a page at its URL, but omitted from listings, homepage, related links, and `/rss.xml`.
+- `unlisted: true` — still builds a page at its URL, but omitted from listings, homepage, related links, `/rss.xml`, and the sitemap. Also marked `noindex` for search engines.
 - `hidden: true` — omitted from production builds entirely (still visible locally in `npm run dev`).
 
 ### Blog Posts - `src/content/blog/`
@@ -151,13 +151,13 @@ An RSS feed is generated automatically at `/rss.xml` from everything in `src/con
 
 ## Lighthouse & Accessibility
 
-Automated audits are configured via `@lhci/cli` in `.lighthouserc.json`:
+Automated audits are configured via `@lhci/cli` in `.lighthouserc.mjs`:
 
 ```sh
 npm run lighthouse
 ```
 
-This builds `dist/`, serves it locally, and asserts thresholds across generated pages (reports are written locally to `.lighthouseci/`). Current scores across all routes:
+This builds `dist/`, serves it locally, and asserts thresholds across generated pages (reports are written locally to `.lighthouseci/`). Pages marked `noindex` (unlisted entries and the 404) are skipped. Current scores across all routes:
 
 - **Performance:** 100
 - **Accessibility:** 100
