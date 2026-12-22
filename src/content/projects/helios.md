@@ -9,13 +9,13 @@ tags:
   - 'Fintech'
 links:
   - label: 'Repository'
-    url: 'https://github.com/ChloeHouvardas/helios'
+    url: 'https://github.com/Incandescent-Turtle/helios'
   - label: "Queen's news article"
     url: 'https://www.cs.queensu.ca/news/2026/10/20/queens-computing-wins-at-chengdu-80-hackathon/'
 ---
-*This article is under construction. This page is a very brief overview. More detailed information about the project and what I built (with some diagrams) will be coming soon.*
+*This is a brief overview. More detail on the project and what I built, with some diagrams, is coming soon.*
 
-Helios is what me and my team of five built at Chengdu80, an 80-hour international fintech competition in Chengdu, China, in October 2026. We won first place.
+Helios is what I built with my team "Maple Queen's" at Chengdu80, an 80-hour international fintech competition in Chengdu, China, in October 2026. We won first place.
 
 ## What it does
 
@@ -29,6 +29,6 @@ We demoed it live with three apps, using GLM-5.3 as the agent: one that follows 
 
 I worked on the infrastructure that takes an app from code to running on the Helios server, and lets the apps work together:
 
-- **Deployment:** an endpoint that takes an app, builds it on a shared base docker image, and runs it in its own Docker container, with nginx in front for routing.
+- **Deployment:** an endpoint that takes an app, builds it on a shared base Docker image, and runs it in its own Docker container, with nginx in front for routing.
 - **Networking:** a Docker network that lets the apps communicate with each other directly.
 - **Events:** a Redis event bus that apps subscribe to, so they can share resources and react to changes. For example, when the bill-paying app reschedules a bill, it can let the other apps know.
