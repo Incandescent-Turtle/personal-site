@@ -1,9 +1,53 @@
 ---
+import { SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
-<BaseLayout title={`About — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
-	<h1>About Me</h1>
-	<p>Check back for more information on me and the site soon!</p>
+<BaseLayout title={`About — ${SITE_TITLE}`} description={`About ${SITE_TITLE}: research, work, and languages.`}>
+	<article class="prose">
+		<h1>About Me</h1>
+		<p>
+			I am currently finishing my Bachelor's degrees in Computer Science at Queen's University! I am graduating in 2027 and am looking for interesting post-grad oppurtunities. I am looking to apply my skills in a fast-paced environment where I can own decisions and help grow fast. 
+		</p>
+
+		<h2>Research</h2>
+		<p>
+		In 2024 I worked at SNOLAB, two kilometres underground, on a dark matter detector called <a href="https://en.wikipedia.org/wiki/DEAP">DEAP-3600</a>. I wrote some analysis scripts, some automation scripts, and did hands-on work upgrading the underground dark matter detector.
+		</p>
+		<p>
+			The following summer I worked on the same experiment, working out of Queen's, training a neural network to recognize alpha background events in the detector which can mimic the dark matter signal we are looking for (the WIMP ROI—Weakly Interacting Massive Particle Region Of Interest).
+		</p>
+		<p>
+			I also worked on a project developing an analytical framework for analyzing dark matter halos around galaxies using spherical harmonics.
+		</p>
+		<p>
+			And in the summer of 2026, I lived in Acadie in Nova-Scotia for two months doing a French immersion program and working for le Centre acadien de l'Université Sainte-Anne, where I was working on a genealogical database of Acadien families. Since then, I have been actively analyzing this database, conducting research on how to best identify duplicate individuals in the database. More information on this research topic will be on this website soon.
+		</p>
+		<p>
+			Recently, for school, me and my team developed an evolutionary algorithm (EA) that sought to optimize the Kingston Ontario transit routes and scheduling, using real data. I also recently made an open-source wildfire simulation tool with an accompanying 17 page report.
+		</p>
+
+		<h2>What else do I do?</h2>
+		<p>I program; I build. I love creating things. That is part of why this website is here—I have projects that I want to share and talk about, and that I think people will be interested in.</p>
+		<p>
+			I am the CTO at Tricode Cloud, a small startup where we build HR software for posting jobs and managing job applications and interviews. I am also the technical founder of a software startup supporting Canadian farmersmore info to come soon!
+		</p>
+		<p>
+			In October 2026 my team and I <a href="https://www.cs.queensu.ca/news/2026/10/20/queens-computing-wins-at-chengdu-80-hackathon/">won first placeChengdu80 (成都80)</a>, an 80-hour international Financial Technology (Fintech) competition in Chengdu, China. We were the only team there made up entirely of undergrads! We also won the team popularity award, and I was awarded the invidual popularity award! It was a phenomenal experience; I made so many friends, tried amazing food, practised my mandarin, learned a lot, grew close to my team, and much more that I will write about soon.
+		</p>
+		<p>
+			I have played guitar for the past 12 years, and absolutely love music. I occasionally write songs, too.
+		</p>
+		<p>
+			I also make Minecraft mods. In fact, a Minecraft mod was the first project I ever did when I started coding
+		</p>
+
+		<h2>Languages</h2>
+		<p>
+			I speak fluent(ish) French, and I am learning Mandarin, Farsi, and ASL, and have studied Spanish and Portuguese in the past. I enjoy the study of language, as well as making conlangs (constructed languages) in my spare time.
+		</p>
+		<p>
+			And if you want to know a bit about the website itself, I wrote a <a href="/colophon">colophon</a>.
+		</p>
+	</article>
 </BaseLayout>
