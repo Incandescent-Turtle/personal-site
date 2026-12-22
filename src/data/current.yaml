@@ -13,8 +13,7 @@
 #     link: /blog/first-post/           # optional
 
 currentWork:
-  - project: example-project
-  - research: example-research
+  - research: acadien-genealogy
 
 activity:
   - date: 2026-12-21
