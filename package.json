@@ -15,8 +15,7 @@
     "new:blog": "node scripts/new.mjs blog",
     "new:project": "node scripts/new.mjs project",
     "new:research": "node scripts/new.mjs research",
-    "lighthouse": "astro build && lhci collect && lhci assert",
-    "og": "google-chrome --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=public/og-image.png scripts/og-image.html"
+    "lighthouse": "astro build && lhci collect && lhci assert"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

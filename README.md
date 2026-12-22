@@ -18,7 +18,6 @@ npm run spell
 npm run build
 npm run preview
 npm run lighthouse
-npm run og
 ```
 
 ## Content Collections (Blog, Research, Projects)
@@ -163,7 +162,13 @@ The footer has a "Disable CSS" button (`src/components/CssToggle.astro`) that sh
 
 ## OpenGraph (og) Image on for social link previews
 
-This project builds its own og image for social media link previews. `public/og-image.png` is built as a webpage, `scripts/og-image.html`, and then saved as an image with `npm run og`. 
+Every page gets its own image for social media link previews, with its title on it, drawn automatically during the build:
+
+- `src/lib/og-pages.ts` finds the pages
+- `src/lib/og-image.ts` draws the image
+- `src/pages/og-image.png.ts` is the home page's image, which has the tagline from `src/consts.ts`
+
+To see them all, run `npm run dev` and open `/og-preview` (it isn't part of the live site), just a cool lil preview to see all the images. Titles that are too big for the cards should throw an error, though.
 
 ## Search & Filtering
 

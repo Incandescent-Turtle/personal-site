@@ -1,0 +1,39 @@
+---
+// Dev tool: shows every link preview image at /og-preview. Only exists in `npm run dev` (see astro.config.mjs)
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOgPages } from '../lib/og-pages';
+
+const cards = [
+	{ page: '/', image: '/og-image.png' },
+	...[...(await getOgPages()).keys()].map((path) => ({ page: `/${path}/`, image: `/og/${path}.png` })),
+];
+---
+
+<BaseLayout title="Link preview images" description="Every link preview image on the site." noindex>
+	<h1>Link preview images ({cards.length})</h1>
+	<ul>
+		{cards.map(({ page, image }) => (
+			<li>
+				<a href={page}>{page}</a>
+				<a href={image}><img src={image} alt={`Preview image for ${page}`} width="1200" height="630" /></a>
+			</li>
+		))}
+	</ul>
+</BaseLayout>
+
+<style>
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+		gap: 1.5rem;
+		padding: 0;
+		list-style: none;
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-top: 0.35rem;
+		border: 1px solid var(--border-strong);
+	}
+</style>
