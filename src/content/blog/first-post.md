@@ -1,7 +1,7 @@
 ---
 title: 'First post'
 description: 'New site!'
-pubDate: 'Dec 20 2026'
+pubDate: 2026-12-20
 tags:
   - 'Web development'
   - 'Personal'
@@ -9,7 +9,7 @@ pinned: true
 projects:
   - 'example-project'
 updates:
-  - date: 'Dec 21 2026'
+  - date: 2026-12-21
     note: 'Added tags and project reference to test the new schema.'
 ---
 

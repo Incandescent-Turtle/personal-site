@@ -1,7 +1,7 @@
 ---
 title: 'Example Research'
 description: 'Placeholder'
-startDate: 'Dec 20 2026'
+startDate: 2026-12-20
 tags:
   - 'Computing'
 collaborators:

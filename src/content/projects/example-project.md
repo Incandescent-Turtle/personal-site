@@ -2,7 +2,7 @@
 title: 'Example Project'
 description: 'Placeholder'
 status: 'active'
-startDate: 'Dec 20 2026'
+startDate: 2026-12-20
 tags:
   - 'Software'
 links:

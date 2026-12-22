@@ -23,6 +23,8 @@ Astro content collections are used for blog posts, projects, and research. So md
 
 Below, the frontmatters should be correct, but when in doubt check `src/content.config.ts` for the proper fields.
 
+Dates are always written `YYYY-MM-DD` (anything else fails the build) and shown like `Dec 20, 2026`.
+
 Visibility flags (available on all three collections, both default to `false`):
 - `unlisted: true` — still builds a page at its URL, but omitted from listings, homepage, related links, `/rss.xml`, and the sitemap. Also marked `noindex` for search engines.
 - `hidden: true` — omitted from production builds entirely (still visible locally in `npm run dev`).
@@ -33,7 +35,7 @@ Visibility flags (available on all three collections, both default to `false`):
 ---
 title: 'First post'
 description: 'New site!'
-pubDate: 'Dec 20 2026'
+pubDate: 2026-12-20
 tags:
   - 'Web development'
 pinned: true
@@ -45,7 +47,7 @@ projects:
 research:
   - 'example-research'
 updates:
-  - date: 'Dec 21 2026'
+  - date: 2026-12-21
     note: 'What changed in this edit'
 ---
 ```
@@ -59,7 +61,7 @@ Only `title`, `description`, and `pubDate` are required.
 title: 'Example Project'
 description: 'Summary'
 status: 'active' # active | completed | experimental | inactive | archived
-startDate: 'Dec 20 2026'
+startDate: 2026-12-20
 tags:
   - 'Software'
 thumbnail: '../../assets/FILENAME.png'
@@ -69,7 +71,7 @@ links:
 research:
   - 'example-research'
 updates:
-  - date: 'Dec 21 2026'
+  - date: 2026-12-21
     note: 'What changed'
 unlisted: false
 hidden: false
@@ -84,7 +86,7 @@ Only `title`, `description`, and `status` are required.
 ---
 title: 'Example Research'
 description: 'Summary'
-startDate: 'Dec 20 2026'
+startDate: 2026-12-20
 tags:
   - 'Computing'
 collaborators:
@@ -95,7 +97,7 @@ links:
 projects:
   - 'example-project'
 updates:
-  - date: 'Dec 21 2026'
+  - date: 2026-12-21
     note: 'What changed'
 unlisted: false
 hidden: false

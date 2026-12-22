@@ -3,9 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PROJECT_STATUSES } from './consts';
 
+const calendarDate = z
+	.union([z.date(), z.iso.date('Dates must be written as YYYY-MM-DD')])
+	.pipe(z.coerce.date());
+
 // list of date-string pairs for updated blogs/projects/research
 const updateEntry = z.object({
-	date: z.coerce.date(),
+	date: calendarDate,
 	note: z.string(),
 });
 
@@ -21,7 +25,7 @@ const blog = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			pubDate: z.coerce.date(),
+			pubDate: calendarDate,
 			updates: z.array(updateEntry).default([]),
 			heroImage: image().optional(),
 			tags: z.array(z.string()).default([]),
@@ -42,7 +46,7 @@ const projects = defineCollection({
 			status: z.enum(PROJECT_STATUSES),
 			thumbnail: image().optional(),
 			links: z.array(externalLink).default([]),
-			startDate: z.coerce.date().optional(),
+			startDate: calendarDate.optional(),
 			tags: z.array(z.string()).default([]),
 			updates: z.array(updateEntry).default([]),
 			research: z.array(reference('research')).default([]),
@@ -57,7 +61,7 @@ const research = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			startDate: z.coerce.date().optional(),
+			startDate: calendarDate.optional(),
 			tags: z.array(z.string()).default([]),
 			updates: z.array(updateEntry).default([]),
 			collaborators: z.array(z.string()).default([]),
@@ -89,7 +93,7 @@ const current = defineCollection({
 			activity: z
 				.array(
 					z.object({
-						date: z.coerce.date(),
+						date: calendarDate,
 						text: z.string(),
 						link: z.string().optional(),
 					}),
