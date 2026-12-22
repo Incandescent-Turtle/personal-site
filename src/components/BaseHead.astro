@@ -28,6 +28,19 @@ const { title, description, noindex = false } = Astro.props;
 <link rel="canonical" href={canonicalURL} />
 {noindex && <meta name="robots" content="noindex" />}
 
+<meta name="color-scheme" content="light dark" />
+
+<script is:inline>
+	try {
+		const theme = localStorage.getItem('theme');
+		if (theme) {
+			document.documentElement.dataset.theme = theme;
+			document.querySelector('meta[name="color-scheme"]').content =
+				theme === 'light' ? 'light' : 'dark';
+		}
+	} catch {}
+</script>
+
 <title>{title}</title>
 <meta name="description" content={description} />
 

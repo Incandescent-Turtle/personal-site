@@ -137,6 +137,11 @@ activity:
   <Figure src={photo} alt="Description" caption="Caption text" />
   ```
 
+## Theme
+There are three themes: light, charcoal, and forest. By default the site follows the system setting (light or charcoal). The header dropdown (`src/components/ThemeSelect.astro`) overrides it and saves the choice in the browser.
+
+- **Adding a theme:** add another `:root[data-theme='...']` block and an `<option>` with the same value.
+
 ## Search & Filtering
 
 `/blog`, `/projects`, and `/research` use `<FilterableList>` (`src/components/FilterableList.astro`) for automatic client-side search and filtering (hidden when JS is disabled):

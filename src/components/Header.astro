@@ -2,6 +2,7 @@
 import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 import SocialLinks from './SocialLinks.astro';
+import ThemeSelect from './ThemeSelect.astro';
 ---
 
 <header>
@@ -20,7 +21,10 @@ import SocialLinks from './SocialLinks.astro';
 			<span class="sep" aria-hidden="true"> · </span>
 			<HeaderLink href="/about">About</HeaderLink>
 		</p>
-		<SocialLinks />
+		<div class="header-end">
+			<SocialLinks />
+			<ThemeSelect />
+		</div>
 	</nav>
 </header>
 
@@ -46,6 +50,11 @@ import SocialLinks from './SocialLinks.astro';
 	}
 	.site-title:hover {
 		color: var(--link-hover);
+	}
+	.header-end {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
 	}
 	.nav-links {
 		display: flex;

@@ -1,0 +1,63 @@
+<p class="theme-select" data-theme-select hidden>
+	<label class="sr-only" for="theme-select">Theme:</label>{' '}
+	<select id="theme-select" autocomplete="off">
+		<option value="">Auto</option>
+		<option value="light">Light</option>
+		<option value="dark">Charcoal</option>
+		<option value="forest">Forest</option>
+	</select>
+</p>
+
+<script is:inline>
+	(() => {
+		const select = document.querySelector('#theme-select');
+
+		const setTheme = (theme) => {
+			const root = document.documentElement;
+			if (theme) root.dataset.theme = theme;
+			else delete root.dataset.theme;
+
+			document.querySelector('meta[name="color-scheme"]').content =
+				theme === 'light' ? 'light' : theme ? 'dark' : 'light dark';
+		};
+
+		select.addEventListener('change', () => {
+			setTheme(select.value);
+			try {
+				if (select.value) localStorage.setItem('theme', select.value);
+				else localStorage.removeItem('theme');
+			} catch {}
+		});
+
+		// Recall saved preference
+		window.addEventListener('pageshow', (event) => {
+			if (!event.persisted) return;
+			try {
+				select.value = localStorage.getItem('theme') ?? '';
+				setTheme(select.value);
+			} catch {}
+		});
+
+		select.value = document.documentElement.dataset.theme ?? '';
+		document.querySelector('[data-theme-select]').hidden = false;
+	})();
+</script>
+
+<style>
+	.theme-select {
+		margin: 0;
+	}
+	select {
+		padding: 0.1rem 0.25rem;
+		font: inherit;
+		font-size: 0.9rem;
+		color: var(--muted);
+		background: var(--bg);
+		border: 1px solid var(--border-strong);
+		cursor: pointer;
+	}
+	select:hover {
+		color: var(--fg);
+		border-color: var(--fg);
+	}
+</style>
