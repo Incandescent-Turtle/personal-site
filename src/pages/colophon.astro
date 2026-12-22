@@ -14,7 +14,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		<h2>Why it exists</h2>
 		<p>
 			I have done a lot of things these past few years. I am doing a lot of things. I have researched, competed, travelled, failed, succeeded, founded, built, launched, and much more. My coding projects typically live on GitHub, and my research, unpublished, sits on Overleaf and local files. Closed-source projects don't get any love, and I rarely get to display my research or reach a broader audience--and recently I have been doing research on Acadien genealogy, which I think should be shared.
-
+		</p>
+		<p>
 			I wanted a permanent place for my research, projects, and writing that is flexible and customizable, and will be around for as long as I want.
 		</p>
 
@@ -25,11 +26,30 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 		<h2>How it's built</h2>
 		<p>
-			The site is made with <Link href="https://astro.build">Astro</Link>! A framework I fell in love with a few years ago while building the website for the Queen's Space Conference. It has the handy tools to allow me to render markdown (.md) files and....spicy markdown? .mdx files...into HTML to be displayed on the web. So every blog post or research/project page can just be written in markdown, with optional JS, and will automatically get built into my site. 
-
+			The site is made with <Link href="https://astro.build">Astro</Link>! A framework I fell in love with a few years ago while building the website for the Queen's Space Conference. It has the handy tools to allow me to render markdown (.md) files and....spicy markdown? .mdx files...into HTML to be displayed on the web. So every blog post or research/project page can just be written in markdown, with optional JS, and will automatically get built into my site.
+		</p>
+		<p>
 			Since I will be displaying research content here, I have built in LaTeX rendering into the markdown files with <Link href="https://katex.org">KaTeX</Link>. And for code snippets we have <Link href="https://shiki.style">Shiki</Link>.
-			
+		</p>
+		<p>
 			With Astro, we generate a static site. So the KaTeX rendering and codeblocks, and the blog/research/project pages in general, are rendered into HTML/CSS during build time. So the only JS that runs client side is the search function and the theme picker.
+		</p>
+		<p>
+			When you share a link to this site on socials, a little preview image will come up along with a title and description. That preview image is drawn by the site itself, automatically! Every page gets its own card at build time, with its title pulled straight from the page and its colours pulled straight from the stylesheet, so it matches the light-mode site. So when I write a new post, its card just...shows up. Here is the one for <Link href="/projects/helios/">Helios</Link>:
+		</p>
+		<figure>
+			<img
+				class="card"
+				src="/og/projects/helios.png"
+				alt="Link preview card with the title Helios, labelled as a project, with my name and rorymax.ca at the bottom"
+				width="1200"
+				height="630"
+				loading="lazy"
+			/>
+			<figcaption>The link preview card for my Helios project page, generated automatically by the site!</figcaption>
+		</figure>
+		<p>
+			Additionally, every time I update my website (push to GitHub), the code gets checked for errors, my writing gets checked for typos (which I seem to make quit a few of...), and every page gets checked for speed and accessibility.
 		</p>
 		<p>
 			The <Link href="https://github.com/Incandescent-Turtle/personal-site">source code</Link> is on
@@ -39,11 +59,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		<h2>Design</h2>
 		<p>
 			Modern design on the web is wearing me down. I'm not a fan of modern, sleek architecture, and the same extends to the web. I like rustic buildings. Things that are lived in. Something you feel like you want to use. Over-done animations, hijacking scroll, flooding a page with styles...it is too much. The charm has left. With AI tools like Claude, Codex, Gemini, Qwen, etc, the landscape of the web is just getting worse.
-
+		</p>
+		<p>
 			Inspired by some professors who enjoy a bare-HTML webpage to display coursework, I wanted to keep the website very simple in its components and styling. I even added a disable-CSS button to the footer, so people can enjoy the unstyled life!
-
-			I wanted the site to read like a book or a paper. Simple colours, with the text where you expect it. 
-
+		</p>
+		<p>
+			I wanted the site to read like a book or a paper. Simple colours, with the text where you expect it.
+		</p>
+		<p>
 			The research pages are rendered slightly differently to give off the appearance of an academic paper.
 		</p>
 		<p>
@@ -53,8 +76,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		<h2>Accessibility and privacy</h2>
 		<p>
 			Pages are built to work with a keyboard, a screen reader, or a printer (posts should print out as if it were a normal document), and I run them through <Link href="https://developer.chrome.com/docs/lighthouse">Lighthouse</Link> to check all the webpages for compliance (this is built into the repository, and runs with just one command). It is also colourblind friendly!
-
+		</p>
+		<p>
 			The site also works a-okay without javascript. You just lose the forest theme and the search functions.
 		</p>
 	</article>
 </BaseLayout>
+
+<style>
+	.card {
+		border: 1px solid var(--border-strong);
+	}
+</style>
