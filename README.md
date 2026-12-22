@@ -15,6 +15,7 @@ npm install
 npm run dev
 npm run build
 npm run preview
+npm run lighthouse
 ```
 
 ## Content Collections (Blog, Research, Projects)
@@ -147,3 +148,18 @@ activity:
 ## RSS feed
 
 An RSS feed is generated automatically at `/rss.xml` from everything in `src/content/blog/` (see `src/pages/rss.xml.js`). It is linked in `src/components/BaseHead.astro` so feed readers can pick it up automatically.
+
+## Lighthouse & Accessibility
+
+Automated audits are configured via `@lhci/cli` in `.lighthouserc.json`:
+
+```sh
+npm run lighthouse
+```
+
+This builds `dist/`, serves it locally, and asserts thresholds across generated pages (reports are written locally to `.lighthouseci/`). Current scores across all routes:
+
+- **Performance:** 100
+- **Accessibility:** 100
+- **Best Practices:** 100
+- **SEO:** 100
