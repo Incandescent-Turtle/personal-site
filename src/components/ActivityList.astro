@@ -1,6 +1,7 @@
 ---
 import type { ActivityItem } from '../lib/content';
 import FormattedDate from './FormattedDate.astro';
+import Link from './Link.astro';
 
 interface Props {
 	items: ActivityItem[];
@@ -13,28 +14,21 @@ const { items } = Astro.props;
 	<p class="muted">No recent activity yet.</p>
 ) : (
 	<ul class="activity-list">
-		{items.map((item) => {
-			const isExternal = item.link?.startsWith('http');
-			return (
-				<li>
-					<span class="activity-date">
-						<FormattedDate date={item.date} />
-					</span>
-					{' — '}
-					{item.link ? (
-						<a
-							href={item.link}
-							target={isExternal ? '_blank' : undefined}
-							rel={isExternal ? 'noopener noreferrer' : undefined}
-						>
-							{item.text}
-						</a>
-					) : (
-						item.text
-					)}
-				</li>
-			);
-		})}
+		{items.map((item) => (
+			<li>
+				<span class="activity-date">
+					<FormattedDate date={item.date} />
+				</span>
+				{' — '}
+				{item.link ? (
+					<Link href={item.link}>
+						{item.text}
+					</Link>
+				) : (
+					item.text
+				)}
+			</li>
+		))}
 	</ul>
 )}
 

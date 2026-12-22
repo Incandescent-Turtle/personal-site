@@ -1,6 +1,7 @@
 ---
 import GithubIcon from '../assets/github.svg';
 import LinkedinIcon from '../assets/linkedin.svg';
+import Link from './Link.astro';
 
 const socials = [
 	{
@@ -20,10 +21,10 @@ const socials = [
 	{socials.map(({ name, href, Icon }, index) => (
 		<>
 			{index > 0 && <span class="sep" aria-hidden="true"> · </span>}
-			<a href={href} target="_blank" rel="noopener noreferrer">
+			<Link href={href}>
 				<span class="sr-only">{name}</span>
 				<Icon width={0} height={0} aria-hidden="true" />
-			</a>
+			</Link>
 		</>
 	))}
 </p>
@@ -35,11 +36,11 @@ const socials = [
 		gap: 1rem;
 		margin: 0;
 	}
-	.social-links a {
+	.social-links :global(a) {
 		display: flex;
 		color: inherit;
 	}
-	.social-links a:hover {
+	.social-links :global(a:hover) {
 		color: var(--link-hover);
 	}
 	.social-links :global(svg) {

@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+
+// Opens links that leave the site in a new tab
+const { href, ...rest } = Astro.props;
+const isExternal = /^https?:\/\//.test(String(href ?? ''));
+---
+
+<a
+	href={href}
+	target={isExternal ? '_blank' : undefined}
+	rel={isExternal ? 'noopener noreferrer' : undefined}
+	{...rest}><slot /></a>

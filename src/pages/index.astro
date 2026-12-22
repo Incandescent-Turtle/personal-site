@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import ActivityList from '../components/ActivityList.astro';
 import EntryList from '../components/EntryList.astro';
+import Link from '../components/Link.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { blogToListEntry, getBlogs, getCurrentData } from '../lib/content';
@@ -26,15 +27,15 @@ const homeBlogs = [...pinnedBlogs, ...recentBlogs];
 			Welcome to my corner of the internet.
 		</p>
 		<p class="intro-links">
-			<a href="https://github.com/Incandescent-Turtle" target="_blank" rel="noopener noreferrer">
+			<Link href="https://github.com/Incandescent-Turtle">
 				GitHub
-			</a>{' '}
+			</Link>{' '}
 			<span aria-hidden="true">·</span>{' '}
-			<a href="https://www.linkedin.com/in/rory-mac/" target="_blank" rel="noopener noreferrer">
+			<Link href="https://www.linkedin.com/in/rory-mac/">
 				LinkedIn
-			</a>{' '}
+			</Link>{' '}
 			<span aria-hidden="true">·</span>{' '}
-			<a href="/about">About</a>
+			<Link href="/about">About</Link>
 		</p>
 	</section>
 
@@ -42,30 +43,23 @@ const homeBlogs = [...pinnedBlogs, ...recentBlogs];
 		<section class="home-section">
 			<h2>Current work</h2>
 			<ul class="current-list">
-				{currentWork.map((item) => {
-					const isExternal = item.url?.startsWith('http');
-					return (
-						<li>
-							{item.image && (
-								<Image class="current-thumb" src={item.image} alt="" width={160} />
+				{currentWork.map((item) => (
+					<li>
+						{item.image && (
+							<Image class="current-thumb" src={item.image} alt="" width={160} />
+						)}
+						<div>
+							{item.url ? (
+								<Link href={item.url}>
+									{item.title}
+								</Link>
+							) : (
+								<strong>{item.title}</strong>
 							)}
-							<div>
-								{item.url ? (
-									<a
-										href={item.url}
-										target={isExternal ? '_blank' : undefined}
-										rel={isExternal ? 'noopener noreferrer' : undefined}
-									>
-										{item.title}
-									</a>
-								) : (
-									<strong>{item.title}</strong>
-								)}
-								{item.description && <span> — {item.description}</span>}
-							</div>
-						</li>
-					);
-				})}
+							{item.description && <span> — {item.description}</span>}
+						</div>
+					</li>
+				))}
 			</ul>
 		</section>
 	)}
@@ -79,7 +73,7 @@ const homeBlogs = [...pinnedBlogs, ...recentBlogs];
 
 	<section class="home-section">
 		<h2>
-			Blog posts <span class="all-link">(<a href="/blog">all blog posts</a>)</span>
+			Blog posts <span class="all-link">(<Link href="/blog">all blog posts</Link>)</span>
 		</h2>
 		<EntryList entries={homeBlogs} emptyText="No blog posts yet." />
 	</section>

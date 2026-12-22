@@ -1,4 +1,5 @@
 ---
+import Link from '../components/Link.astro';
 import { SITE_TITLE } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -19,14 +20,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 		<h2>How it's built</h2>
 		<p>
-			The site is made with <a href="https://astro.build">Astro</a>! A framework I fell in love with a few years ago while building the website for the Queen's Space Conference. It has the handy tools to allow me to render markdown (.md) files and....spicy markdown? .mdx files...into HTML to be displayed on the web. So every blog post or research/project page can just be written in markdown, with optional JS, and will automatically get build into my site. 
+			The site is made with <Link href="https://astro.build">Astro</Link>! A framework I fell in love with a few years ago while building the website for the Queen's Space Conference. It has the handy tools to allow me to render markdown (.md) files and....spicy markdown? .mdx files...into HTML to be displayed on the web. So every blog post or research/project page can just be written in markdown, with optional JS, and will automatically get build into my site. 
 
-			Since I will be displaying research content here, I have built in LaTeX rendering into the markdown files with <a href="https://katex.org">KaTeX</a>. And for code snippets we have <a href="https://shiki.style">Shiki</a>.
+			Since I will be displaying research content here, I have built in LaTeX rendering into the markdown files with <Link href="https://katex.org">KaTeX</Link>. And for code snippets we have <Link href="https://shiki.style">Shiki</Link>.
 			
 			With astro, we generate a static site. So the KaTeX rendering and codeblocks, and the blog/research/project pages in general, are rendered into HTML/CSS during build time. So the only JS that runs client side is the search function and the theme picker.
 		</p>
 		<p>
-			The <a href="https://github.com/Incandescent-Turtle/personal-site">source code</a> is on
+			The <Link href="https://github.com/Incandescent-Turtle/personal-site">source code</Link> is on
 			GitHub.
 		</p>
 
@@ -46,7 +47,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 		<h2>Accessibility and privacy</h2>
 		<p>
-			Pages are built to work with a keyboard, a screen reader, or a printer (posts should print out as if it were a normal document), and I run them through <a href="https://developer.chrome.com/docs/lighthouse">Lighthouse</a> to check all the webpages for compliance (this is built into the repository, and runs with just one command). It is also colourblind friendly!
+			Pages are built to work with a keyboard, a screen reader, or a printer (posts should print out as if it were a normal document), and I run them through <Link href="https://developer.chrome.com/docs/lighthouse">Lighthouse</Link> to check all the webpages for compliance (this is built into the repository, and runs with just one command). It is also colourblind friendly!
 
 			The site also works a-okay without javascript. You just lose the forest theme and the search functions.
 		</p>

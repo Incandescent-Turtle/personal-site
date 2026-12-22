@@ -1,6 +1,6 @@
 ---
-title: 'First post'
-description: 'New site!'
+title: 'Hello world'
+description: 'Why I made this site, and what I have been up to'
 pubDate: 2026-12-20
 tags:
   - 'Web development'
@@ -17,6 +17,8 @@ So...here we are. I have decided to finally make a personal site! It has been so
 Lately I have been doing so many things, so many big things, and I felt like things were moving on too quickly. It's all been so fast-paced. So I wanted a space where I could write out some more details that my Instagram or LinkedIn maybe didn't quite capture. Something that maybe my family or just a professor knew, but not others.
 
 I had a vision of a simple site that was kinda like the pure-HTML sites some of my university professors use to hold course information. I'd like to think that is what I have built here. Of course, it is actually engineered in the web framework Astro, and auto-builds my project, research, and blog pages into HTML to serve statically, complete with automatic tag filtering....etc. But I wanted the design to be simple. 
+
+Check out the [colophon page](/colophon/) to see more information about how/why I built this site!
 
 ## Ok...so what have I been up to?
 Well, I went to China and won an international financial technology competition called Chengdu80 with my team (check out what we built on the [project page](/projects/helios/)). That was pretty big. I got to test my Mandarin skills out in the wild, which while very poor, still brought smiles to some people's faces. It was an 80-hour competition. It was honestly crazy. I made friends there. I blew up on social media (Rednote) and won the team and individual popularity awards. I ate the best food of my life. I laughed, I designed, I slept, I explored...it was incredible. I was there for over a week.
