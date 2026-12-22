@@ -8,8 +8,14 @@ import { blogToListEntry, getBlogs, getCurrentData } from '../lib/content';
 
 const { currentWork, activity } = await getCurrentData();
 const allBlogs = await getBlogs();
-const pinnedBlogs = allBlogs.filter((blog) => blog.data.pinned).map(blogToListEntry);
-const recentBlogs = allBlogs.slice(0, 5).map(blogToListEntry);
+const pinnedBlogs = allBlogs
+	.filter((blog) => blog.data.pinned)
+	.map((blog) => ({ ...blogToListEntry(blog), meta: 'pinned' }));
+const recentBlogs = allBlogs
+	.filter((blog) => !blog.data.pinned)
+	.slice(0, 5)
+	.map(blogToListEntry);
+const homeBlogs = [...pinnedBlogs, ...recentBlogs];
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
@@ -71,18 +77,11 @@ const recentBlogs = allBlogs.slice(0, 5).map(blogToListEntry);
 		</section>
 	)}
 
-	{pinnedBlogs.length > 0 && (
-		<section class="home-section">
-			<h2>Featured blog posts</h2>
-			<EntryList entries={pinnedBlogs} emptyText="No blog posts yet." />
-		</section>
-	)}
-
 	<section class="home-section">
 		<h2>
-			Recent blog posts <span class="all-link">(<a href="/blog">all blog posts</a>)</span>
+			Blog posts <span class="all-link">(<a href="/blog">all blog posts</a>)</span>
 		</h2>
-		<EntryList entries={recentBlogs} emptyText="No blog posts yet." />
+		<EntryList entries={homeBlogs} emptyText="No blog posts yet." />
 	</section>
 </BaseLayout>
 
