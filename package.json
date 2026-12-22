@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check",
     "preview": "astro preview",
     "astro": "astro",
     "new:blog": "node scripts/new.mjs blog",
@@ -28,6 +29,8 @@
     "sharp": "^0.35.0"
   },
   "devDependencies": {
-    "@lhci/cli": "^0.18.0"
+    "@astrojs/check": "^0.9.12",
+    "@lhci/cli": "^0.18.0",
+    "typescript": "^6.0.3"
   }
 }

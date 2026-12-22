@@ -13,6 +13,7 @@ Under construction.
 ```sh
 npm install
 npm run dev
+npm run check
 npm run build
 npm run preview
 npm run lighthouse
