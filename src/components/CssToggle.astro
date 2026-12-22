@@ -1,0 +1,61 @@
+---
+// Hidden by default, shown when JS enabled.
+---
+
+<span data-css-toggle hidden>
+	<span class="sep" aria-hidden="true"> · </span>
+	<button type="button">Disable CSS</button>
+</span>
+
+<script is:inline>
+	(() => {
+		const wrapper = document.querySelector('[data-css-toggle]');
+		const button = wrapper.querySelector('button');
+		const isCssOff = () => document.styleSheets[0].disabled;
+
+		const setCssOff = (off) => {
+			for (const sheet of document.styleSheets) sheet.disabled = off;
+			// Each equation has a styled copy and a plain one, so without CSS hide the styled copy
+			for (const math of document.querySelectorAll('.katex-html')) math.hidden = off;
+			button.textContent = off ? 'Enable CSS' : 'Disable CSS';
+		};
+
+		button.addEventListener('click', () => {
+			const off = !isCssOff();
+			setCssOff(off);
+			try {
+				if (off) localStorage.setItem('css', 'off');
+				else localStorage.removeItem('css');
+			} catch {}
+			// The page changes length, so keep the button in view
+			button.scrollIntoView({ block: 'nearest' });
+		});
+
+		// The back button can restore an old copy of the page
+		window.addEventListener('pageshow', (event) => {
+			if (!event.persisted) return;
+			try {
+				setCssOff(localStorage.getItem('css') === 'off');
+			} catch {}
+		});
+
+		setCssOff(isCssOff());
+		wrapper.hidden = false;
+	})();
+</script>
+
+<style>
+	button {
+		padding: 0;
+		font: inherit;
+		color: var(--muted);
+		background: none;
+		border: none;
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+		cursor: pointer;
+	}
+	button:hover {
+		color: var(--fg);
+	}
+</style>

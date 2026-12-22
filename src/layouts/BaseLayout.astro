@@ -18,6 +18,14 @@ const { title, description, noindex = false } = Astro.props;
 		<BaseHead title={title} description={description} noindex={noindex} />
 	</head>
 	<body>
+		<!-- Keep CSS off if it was disabled in the footer. Has to run after the styles in <head> -->
+		<script is:inline>
+			try {
+				if (localStorage.getItem('css') === 'off') {
+					for (const sheet of document.styleSheets) sheet.disabled = true;
+				}
+			} catch {}
+		</script>
 		<a class="go-to-content" href="#main-content">Go to content</a>
 		<Header />
 		<hr aria-hidden="true" />

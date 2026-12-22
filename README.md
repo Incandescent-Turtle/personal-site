@@ -144,6 +144,10 @@ There are three themes: light, charcoal, and forest. By default the site follows
 
 - **Adding a theme:** add another `:root[data-theme='...']` block and an `<option>` with the same value.
 
+## Disabling CSS
+
+The footer has a "Disable CSS" button (`src/components/CssToggle.astro`) that shows the site as plain HTML! Nifty little easter egg.
+
 ## Search & Filtering
 
 `/blog`, `/projects`, and `/research` use `<FilterableList>` (`src/components/FilterableList.astro`) for automatic client-side search and filtering (hidden when JS is disabled):

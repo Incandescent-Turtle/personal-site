@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE } from '../consts';
+import CssToggle from './CssToggle.astro';
 import SocialLinks from './SocialLinks.astro';
 
 const today = new Date();
@@ -12,6 +13,7 @@ const today = new Date();
 			<a href="/colophon">Colophon</a>
 			<span class="sep" aria-hidden="true"> · </span>
 			<a href="/rss.xml">RSS</a>
+			<CssToggle />
 		</p>
 		<SocialLinks />
 	</div>
