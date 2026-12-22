@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lighthouse": "astro build && lhci collect && lhci assert"
+    "lighthouse": "astro build && lhci collect && lhci assert",
+    "og": "google-chrome --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=public/og-image.png scripts/og-image.html"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

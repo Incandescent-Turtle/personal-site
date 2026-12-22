@@ -16,6 +16,7 @@ npm run dev
 npm run build
 npm run preview
 npm run lighthouse
+npm run og
 ```
 
 ## Content Collections (Blog, Research, Projects)
@@ -147,6 +148,10 @@ There are three themes: light, charcoal, and forest. By default the site follows
 ## Disabling CSS
 
 The footer has a "Disable CSS" button (`src/components/CssToggle.astro`) that shows the site as plain HTML! Nifty little easter egg.
+
+## OpenGraph (og) Image on for social link previews
+
+This project builds its own og image for social media link previews. `public/og-image.png` is built as a webpage, `scripts/og-image.html`, and then saved as an image with `npm run og`. 
 
 ## Search & Filtering
 
