@@ -91,7 +91,7 @@ startDate: 2026-12-20
 tags:
   - 'Computing'
 collaborators:
-  - 'Rory Maxwell Macdonald'
+  - 'Example Collaborator'
 links:
   - label: 'Paper (PDF)'
     url: 'https://example.com/paper.pdf'
