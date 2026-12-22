@@ -1,6 +1,6 @@
 ---
 import FilterableList from '../../components/FilterableList.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { AUTHOR } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getResearch } from '../../lib/content';
 import { TAG_FILTER } from '../../lib/filters';
@@ -18,7 +18,7 @@ const entries = research.map((entry) => ({
 }));
 ---
 
-<BaseLayout title={`Research — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+<BaseLayout title={`Research — ${AUTHOR}`} description={`Research by ${AUTHOR}, including duplicate detection in Acadien genealogy.`}>
 	<h1>Research</h1>
 	<FilterableList
 		collection="research"

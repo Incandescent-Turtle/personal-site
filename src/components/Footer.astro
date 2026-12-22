@@ -1,5 +1,5 @@
 ---
-import { SITE_TITLE } from '../consts';
+import { AUTHOR } from '../consts';
 import CssToggle from './CssToggle.astro';
 import SocialLinks from './SocialLinks.astro';
 
@@ -7,7 +7,7 @@ const today = new Date();
 ---
 
 <footer>
-	<p class="footer-copy">&copy; {today.getFullYear()} {SITE_TITLE}</p>
+	<p class="footer-copy">&copy; {today.getFullYear()} {AUTHOR}</p>
 	<div class="footer-links">
 		<p class="footer-nav">
 			<a href="/colophon">Colophon</a>

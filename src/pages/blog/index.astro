@@ -1,6 +1,6 @@
 ---
 import FilterableList from '../../components/FilterableList.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { AUTHOR } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { blogToListEntry, getBlogs } from '../../lib/content';
 import { TAG_FILTER } from '../../lib/filters';
@@ -8,7 +8,7 @@ import { TAG_FILTER } from '../../lib/filters';
 const entries = (await getBlogs()).map(blogToListEntry);
 ---
 
-<BaseLayout title={`Blog — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+<BaseLayout title={`Blog — ${AUTHOR}`} description={`Posts by ${AUTHOR} on projects, research, travel, and languages.`}>
 	<h1>Blog</h1>
 	<FilterableList
 		collection="blog"

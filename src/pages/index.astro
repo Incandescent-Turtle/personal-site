@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import ActivityList from '../components/ActivityList.astro';
 import EntryList from '../components/EntryList.astro';
 import Link from '../components/Link.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { AUTHOR, AUTHOR_SHORT } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { blogToListEntry, getBlogs, getCurrentData } from '../lib/content';
 
@@ -17,13 +17,26 @@ const recentBlogs = allBlogs
 	.slice(0, 5)
 	.map(blogToListEntry);
 const homeBlogs = [...pinnedBlogs, ...recentBlogs];
+
+// Tells search engines who the site is about, and that both names are the same person
+const person = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: AUTHOR,
+	alternateName: AUTHOR_SHORT,
+	url: Astro.site,
+	jobTitle: 'Developer and Researcher',
+	affiliation: { '@type': 'CollegeOrUniversity', name: "Queen's University", url: 'https://www.queensu.ca/' },
+	sameAs: ['https://github.com/Incandescent-Turtle', 'https://www.linkedin.com/in/rory-mac/'],
+};
 ---
 
-<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+<BaseLayout title={`${AUTHOR} — Developer and Researcher`} description={`${AUTHOR_SHORT} is a developer and researcher studying Computer Science and Physics at Queen's University. Projects, research, and writing.`}>
+	<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
 	<section class="intro">
 		<h1>Hi, I'm Rory.</h1>
 		<p>
-			I am Rory Maxwell Macdonald: a developer, researcher, entrepreneur, and language enthusiast.
+			I'm {AUTHOR_SHORT}, or {AUTHOR} in full: a developer, researcher, entrepreneur, and language enthusiast.
 			Welcome to my corner of the internet.
 		</p>
 		<p class="intro-links">

@@ -1,6 +1,6 @@
 ---
 import FilterableList from '../../components/FilterableList.astro';
-import { PROJECT_STATUSES, SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { PROJECT_STATUSES, AUTHOR } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects } from '../../lib/content';
 import { TAG_FILTER } from '../../lib/filters';
@@ -18,7 +18,7 @@ const entries = projects.map((project) => ({
 }));
 ---
 
-<BaseLayout title={`Projects — ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
+<BaseLayout title={`Projects — ${AUTHOR}`} description={`Software and hackathon projects by ${AUTHOR}, including Helios, winner of Chengdu80 2026.`}>
 	<h1>Projects</h1>
 	<FilterableList
 		collection="projects"
