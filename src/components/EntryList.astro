@@ -27,7 +27,7 @@ const { entries, emptyText = 'Nothing here yet.', tagBaseUrl = '/blog/', filtera
 ---
 
 {entries.length === 0 ? (
-	<p class="empty">{emptyText}</p>
+	<p class="muted">{emptyText}</p>
 ) : (
 	<ul class="entry-list" data-entry-list={filterable ? '' : undefined}>
 		{entries.map((entry) => (
@@ -58,7 +58,7 @@ const { entries, emptyText = 'Nothing here yet.', tagBaseUrl = '/blog/', filtera
 							{' '}
 							{entry.tags.map((tag) => (
 								<>
-									<a href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
+									<a class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
 								</>
 							))}
 						</span>
@@ -89,7 +89,6 @@ const { entries, emptyText = 'Nothing here yet.', tagBaseUrl = '/blog/', filtera
 	.entry-date {
 		color: var(--muted);
 		font-size: 0.9rem;
-		font-variant-numeric: tabular-nums;
 	}
 	.entry-meta,
 	.entry-description {
@@ -102,12 +101,5 @@ const { entries, emptyText = 'Nothing here yet.', tagBaseUrl = '/blog/', filtera
 	}
 	.entry-tags a {
 		margin-right: 0.25rem;
-		text-decoration: none;
-	}
-	.entry-tags a:hover {
-		text-decoration: underline;
-	}
-	.empty {
-		color: var(--muted);
 	}
 </style>

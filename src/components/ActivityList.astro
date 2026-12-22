@@ -10,7 +10,7 @@ const { items } = Astro.props;
 ---
 
 {items.length === 0 ? (
-	<p class="empty">No recent activity yet.</p>
+	<p class="muted">No recent activity yet.</p>
 ) : (
 	<ul class="activity-list">
 		{items.map((item) => {
@@ -50,9 +50,5 @@ const { items } = Astro.props;
 	.activity-date {
 		color: var(--muted);
 		font-size: 0.9rem;
-		font-variant-numeric: tabular-nums;
-	}
-	.empty {
-		color: var(--muted);
 	}
 </style>

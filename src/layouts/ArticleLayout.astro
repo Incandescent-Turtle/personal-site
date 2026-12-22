@@ -89,7 +89,7 @@ const hasRelated =
 				<div class="article-tags">
 					{tags.map((tag) => (
 						<>
-							<a href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
+							<a class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
 						</>
 					))}
 				</div>
@@ -189,7 +189,7 @@ const hasRelated =
 
 <style>
 	.article {
-		max-width: 680px;
+		max-width: var(--measure);
 		margin: 0 auto;
 	}
 	.article-meta {
@@ -207,12 +207,6 @@ const hasRelated =
 		margin-top: 0.5rem;
 		font-size: 0.85rem;
 		color: var(--muted);
-	}
-	.article-tags a {
-		text-decoration: none;
-	}
-	.article-tags a:hover {
-		text-decoration: underline;
 	}
 	.article-links {
 		display: flex;
@@ -238,8 +232,7 @@ const hasRelated =
 	.related-group + .related-group {
 		margin-top: 1.25rem;
 	}
-	.article-updates,
-	.muted {
+	.article-updates {
 		color: var(--muted);
 	}
 	.article-updates h2 {
