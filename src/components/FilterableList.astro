@@ -31,29 +31,31 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 		// Hidden by default, shown when JS enabled
 		<search class="search-filter" aria-label={searchLabel} data-search-filter hidden>
 			<div class="search-bar">
-				<label class="sr-only" for={`search-input-${collection}`}>{searchLabel}</label>
-				<input
-					id={`search-input-${collection}`}
-					type="search"
-					placeholder={placeholder}
-					autocomplete="off"
-					data-search-input
-				/>
-				<div class="filter-group" role="group" aria-label="Sort results">
-					<span class="filter-label" aria-hidden="true">Sort:</span>
+				<p class="search-field">
+					<label class="sr-only" for={`search-input-${collection}`}>{searchLabel}</label>{' '}
+					<input
+						id={`search-input-${collection}`}
+						type="search"
+						placeholder={placeholder}
+						autocomplete="off"
+						data-search-input
+					/>
+				</p>
+				<p class="filter-group" role="group" aria-label="Sort results">
+					<span class="filter-label" aria-hidden="true">Sort:</span>{' '}
 					<button type="button" class="filter-btn" data-sort-mode="relevance" aria-pressed="true">
 						Relevance
-					</button>
+					</button>{' '}
 					<button type="button" class="filter-btn" data-sort-mode="date" aria-pressed="false">
 						Date
 					</button>
-				</div>
+				</p>
 			</div>
 
 			{filterGroups.length > 0 && (
 				<div class="filter-groups">
 					{filterGroups.map((group) => (
-						<div
+						<p
 							class="filter-group"
 							role="group"
 							aria-label={`Filter by ${group.label.toLowerCase()}`}
@@ -61,25 +63,26 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 							data-filter-key={group.key}
 							data-filter-multiple={group.multiple ? '' : undefined}
 						>
-							{filterGroups.length > 1 && (
-								<span class="filter-label" aria-hidden="true">
-									{group.label}:
-								</span>
-							)}
+							<span class="filter-label" aria-hidden="true">
+								{group.label}:
+							</span>{' '}
 							<button type="button" class="filter-btn" data-filter-value="" aria-pressed="true">
 								All
 							</button>
 							{group.options.map((opt) => (
-								<button
-									type="button"
-									class="filter-btn"
-									data-filter-value={opt.value}
-									aria-pressed="false"
-								>
-									{opt.label}
-								</button>
+								<>
+									{' '}
+									<button
+										type="button"
+										class="filter-btn"
+										data-filter-value={opt.value}
+										aria-pressed="false"
+									>
+										{opt.label}
+									</button>
+								</>
 							))}
-						</div>
+						</p>
 					))}
 				</div>
 			)}
@@ -105,20 +108,21 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 0.6rem 1.25rem;
+		margin: 0;
+	}
+	.search-field {
+		margin: 0;
+		max-width: 100%;
 	}
 	input[type='search'] {
 		font: inherit;
 		font-size: 0.95rem;
 		padding: 0.35rem 0.6rem;
-		width: min(100%, 20rem);
+		width: 20rem;
+		max-width: 100%;
 		background: var(--bg);
 		color: var(--fg);
 		border: 1px solid var(--border-strong);
-	}
-	input[type='search']:focus-visible,
-	.filter-btn:focus-visible {
-		outline: 2px solid var(--accent);
-		outline-offset: 2px;
 	}
 	.filter-groups {
 		display: flex;
@@ -132,6 +136,7 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 0.4rem 0.6rem;
+		margin: 0;
 	}
 	.filter-label {
 		font-size: 0.85rem;

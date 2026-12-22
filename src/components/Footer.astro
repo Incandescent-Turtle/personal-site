@@ -6,10 +6,13 @@ const today = new Date();
 ---
 
 <footer>
-	<span>&copy; {today.getFullYear()} {SITE_TITLE}</span>
+	<p class="footer-copy">&copy; {today.getFullYear()} {SITE_TITLE}</p>
 	<div class="footer-links">
-		<a href="/colophon">Colophon</a>
-		<a href="/rss.xml">RSS</a>
+		<p class="footer-nav">
+			<a href="/colophon">Colophon</a>
+			<span class="sep" aria-hidden="true"> · </span>
+			<a href="/rss.xml">RSS</a>
+		</p>
 		<SocialLinks />
 	</div>
 </footer>
@@ -22,21 +25,25 @@ const today = new Date();
 		flex-wrap: wrap;
 		gap: 0.75rem 1.5rem;
 		padding-top: 1rem;
-		border-top: 1px solid var(--border);
 		color: var(--muted);
 		font-size: 0.9rem;
 	}
-	.footer-links {
+	.footer-copy,
+	.footer-nav {
+		margin: 0;
+	}
+	.footer-links,
+	.footer-nav {
 		display: flex;
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 1rem;
 	}
-	.footer-links > a {
+	.footer-nav > a {
 		color: var(--muted);
 		text-decoration-color: currentColor;
 	}
-	.footer-links > a:hover {
+	.footer-nav > a:hover {
 		color: var(--fg);
 	}
 </style>

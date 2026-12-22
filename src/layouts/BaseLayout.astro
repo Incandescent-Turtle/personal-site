@@ -18,10 +18,13 @@ const { title, description, noindex = false } = Astro.props;
 		<BaseHead title={title} description={description} noindex={noindex} />
 	</head>
 	<body>
+		<a class="go-to-content" href="#main-content">Go to content</a>
 		<Header />
-		<main>
+		<hr aria-hidden="true" />
+		<main id="main-content">
 			<slot />
 		</main>
+		<hr aria-hidden="true" />
 		<Footer />
 	</body>
 </html>

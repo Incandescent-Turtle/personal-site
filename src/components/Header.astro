@@ -6,14 +6,20 @@ import SocialLinks from './SocialLinks.astro';
 
 <header>
 	<nav aria-label="Main navigation">
-		<a class="site-title" href="/">{SITE_TITLE}</a>
-		<div class="nav-links">
+		<p class="site-brand">
+			<strong><a class="site-title" href="/">{SITE_TITLE}</a></strong>
+		</p>
+		<p class="nav-links">
 			<HeaderLink href="/">Home</HeaderLink>
+			<span class="sep" aria-hidden="true"> · </span>
 			<HeaderLink href="/blog">Blog</HeaderLink>
+			<span class="sep" aria-hidden="true"> · </span>
 			<HeaderLink href="/research">Research</HeaderLink>
+			<span class="sep" aria-hidden="true"> · </span>
 			<HeaderLink href="/projects">Projects</HeaderLink>
+			<span class="sep" aria-hidden="true"> · </span>
 			<HeaderLink href="/about">About</HeaderLink>
-		</div>
+		</p>
 		<SocialLinks />
 	</nav>
 </header>
@@ -21,7 +27,6 @@ import SocialLinks from './SocialLinks.astro';
 <style>
 	header {
 		padding-bottom: 1rem;
-		border-bottom: 1px solid var(--border);
 	}
 	nav {
 		display: flex;
@@ -29,6 +34,9 @@ import SocialLinks from './SocialLinks.astro';
 		justify-content: space-between;
 		flex-wrap: wrap;
 		gap: 0.75rem 1.5rem;
+	}
+	.site-brand {
+		margin: 0;
 	}
 	.site-title {
 		font-family: var(--font-serif);
@@ -44,5 +52,6 @@ import SocialLinks from './SocialLinks.astro';
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 1rem;
+		margin: 0;
 	}
 </style>
