@@ -195,7 +195,11 @@ Every page gets its own image for social media link previews, with its title on 
 - `src/lib/og-image.ts` draws the image
 - `src/pages/og-image.png.ts` is the home page's image, which has the tagline from `src/consts.ts`
 
-To see them all, run `npm run dev` and open `/og-preview` (it isn't part of the live site), just a cool lil preview to see all the images. Titles that are too big for the cards should throw an error, though.
+To see them all, run `npm run dev` and open `/dev/og-preview` (it isn't part of the live site), just a cool lil preview to see all the images. Titles that are too big for the cards should throw an error, though.
+
+## Dev pages
+
+Any page in `src/dev/` shows up at `/dev/<file name>` in `npm run dev`, and never on the live site. `/dev` lists them all. Restart the dev server after adding one.
 
 ## Search & Filtering
 

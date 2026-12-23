@@ -1,0 +1,16 @@
+---
+// Lists every dev page, at /dev. Only exists in `npm run dev`
+import Link from '../components/Link.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pages = Object.keys(import.meta.glob('./*.astro'))
+	.map((file) => file.replace(/^\.\/|\.astro$/g, ''))
+	.filter((name) => name !== 'index');
+---
+
+<BaseLayout title="Dev pages" description="Tools for working on the site." noindex>
+	<h1>Dev pages</h1>
+	<ul>
+		{pages.map((name) => <li><Link href={`/dev/${name}`}>{name}</Link></li>)}
+	</ul>
+</BaseLayout>

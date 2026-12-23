@@ -1,5 +1,7 @@
 // @ts-check
 
+import { globSync } from 'node:fs';
+import { basename } from 'node:path';
 import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
@@ -9,14 +11,16 @@ import remarkMath from 'remark-math';
 import { rehypeExternalLinks } from './src/lib/external-links.mjs';
 import { getNoindexPages } from './src/lib/noindex.mjs';
 
-// Adds /og-preview, which shows every link preview image, in `npm run dev` only
-const ogPreview = {
-	name: 'og-preview',
+// Adds each page in src/dev at /dev/<file name>, and index.astro at /dev, in `npm run dev` only
+const devPages = {
+	name: 'dev-pages',
 	hooks: {
 		/** @param {import('astro').HookParameters<'astro:config:setup'>} options */
 		'astro:config:setup': ({ command, injectRoute }) => {
-			if (command === 'dev') {
-				injectRoute({ pattern: '/og-preview', entrypoint: './src/dev/og-preview.astro' });
+			if (command !== 'dev') return;
+			for (const file of globSync('src/dev/*.astro')) {
+				const name = basename(file, '.astro');
+				injectRoute({ pattern: name === 'index' ? '/dev' : `/dev/${name}`, entrypoint: `./${file}` });
 			}
 		},
 	},
@@ -27,7 +31,7 @@ export default defineConfig({
 	site: 'https://rorymax.ca',
 	integrations: [
 		mdx(),
-		ogPreview,
+		devPages,
 		sitemap({
 			// leave out unlisted pages
 			filter: (page) => !getNoindexPages().includes(`${decodeURI(new URL(page).pathname)}index.html`),
