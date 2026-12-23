@@ -8,6 +8,7 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import { externalLinkCheck } from './src/lib/check-external-links.mjs';
 import { getNoindexPages } from './src/lib/noindex.mjs';
 
 // Adds each page in src/dev at /dev/<file name>, and index.astro at /dev, in `npm run dev` only
@@ -31,6 +32,7 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		devPages,
+		externalLinkCheck,
 		sitemap({
 			// leave out unlisted pages
 			filter: (page) => !getNoindexPages().includes(`${decodeURI(new URL(page).pathname)}index.html`),

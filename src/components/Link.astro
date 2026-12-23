@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { externalLinks } from '../lib/check-external-links.mjs';
 import { assertPathExists, getInternalPath } from '../lib/links';
 
 type Props = HTMLAttributes<'a'>;
@@ -7,6 +8,7 @@ type Props = HTMLAttributes<'a'>;
 // Opens links that leave the site in a new tab, and fails the build on broken links within the site
 const { href, ...rest } = Astro.props;
 const isExternal = /^https?:\/\//.test(String(href ?? ''));
+if (isExternal && !externalLinks.has(String(href))) externalLinks.set(String(href), Astro.url.pathname);
 const path = href ? getInternalPath(String(href), Astro.url.pathname) : undefined;
 // Dev pages (src/dev) can link to anything
 const isDevPage = /^\/dev(\/|$)/.test(Astro.url.pathname);

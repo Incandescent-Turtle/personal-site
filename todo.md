@@ -1,9 +1,5 @@
 # Things to add
-- Changelog
 - back button no blogs, research, and projects
-- automatic banklinks for articles and such that reference each other
-- generate reverse backlink to. If A mentions B, but B on A AND A on B
-
 ## Need server
 - Guestbook
 - Blog comments

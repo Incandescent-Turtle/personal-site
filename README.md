@@ -142,6 +142,8 @@ The build fails if a page lists a related page that doesn't exist or is hidden!
 
 The build also fails if a `<Link>` or a link in a post goes to a page or file that isn't on the site.
 
+Links to other sites are checked at the end of each build too. They throw a warning, instead of blocking build (cause if they are down temporarily we don't want that bricking our deploy). Sites that block automated requests, like LinkedIn, are skipped (links giving a code meaning login required or being blocked for bots are ignored and assumed to be working).
+
 ## Site data (`src/content/site-data.yaml`)
 
 For content that is meant to be manually changed/updated easily. A "recent activity" section, a changelog, that sort of thing. All in one file. It is the place to change site content. Nothing automatic here.
