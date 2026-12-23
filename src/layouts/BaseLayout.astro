@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ProseLinks from '../components/ProseLinks.astro';
 
 interface Props {
 	title: string;
@@ -30,7 +31,7 @@ const { title, description, noindex = false } = Astro.props;
 		<Header />
 		<hr aria-hidden="true" />
 		<main id="main-content">
-			<slot />
+			<ProseLinks><slot /></ProseLinks>
 		</main>
 		<hr aria-hidden="true" />
 		<Footer />

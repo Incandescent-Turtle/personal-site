@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { type FilterMap, entryFiltersToJson } from '../lib/filters';
 import FormattedDate from './FormattedDate.astro';
+import Link from './Link.astro';
 
 export interface ListEntry {
 	title: string;
@@ -45,7 +46,7 @@ const { entries, emptyText = 'Nothing here yet.', tagBaseUrl = '/blog/', filtera
 							{' — '}
 						</>
 					)}
-					<a class="entry-title" href={entry.href}>{entry.title}</a>
+					<Link class="entry-title" href={entry.href}>{entry.title}</Link>
 					{entry.meta && <span class="entry-meta"> [{entry.meta}]</span>}
 					{entry.description && (
 						<>
@@ -58,7 +59,7 @@ const { entries, emptyText = 'Nothing here yet.', tagBaseUrl = '/blog/', filtera
 							{' '}
 							{entry.tags.map((tag) => (
 								<>
-									<a class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
+									<Link class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>{' '}
 								</>
 							))}
 						</span>

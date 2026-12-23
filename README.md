@@ -138,6 +138,10 @@ Unlisted pages are only listed when added by hand in frontmatter and not generat
 
 The build fails if a page lists a related page that doesn't exist or is hidden!
 
+### Broken links
+
+The build also fails if a `<Link>` or a link in a post goes to a page or file that isn't on the site.
+
 ## Site data (`src/content/site-data.yaml`)
 
 For content that is meant to be manually changed/updated easily. A "recent activity" section, a changelog, that sort of thing. All in one file. It is the place to change site content. Nothing automatic here.
@@ -199,7 +203,7 @@ To see them all, run `npm run dev` and open `/dev/og-preview` (it isn't part of 
 
 ## Dev pages
 
-Any page in `src/dev/` shows up at `/dev/<file name>` in `npm run dev`, and never on the live site. `/dev` lists them all. Restart the dev server after adding one.
+Any page in `src/dev/` shows up at `/dev/<file name>` in `npm run dev`, and never on the live site. `/dev` lists them all. Links on them aren't checked. Restart the dev server after adding one.
 
 ## Search & Filtering
 

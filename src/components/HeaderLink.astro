@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import Link from './Link.astro';
 
 type Props = HTMLAttributes<'a'>;
 
@@ -9,14 +10,14 @@ const subpath = pathname.match(/[^\/]+/g);
 const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 ---
 
-<a
+<Link
 	href={href}
 	class:list={[className, { active: isActive }]}
 	aria-current={isActive ? 'page' : undefined}
 	{...props}
 >
 	<slot />
-</a>
+</Link>
 
 <style>
 	a {

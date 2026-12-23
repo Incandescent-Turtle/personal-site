@@ -1,15 +1,19 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import { assertPathExists, getInternalPath } from '../lib/links';
 
 type Props = HTMLAttributes<'a'>;
 
-// Opens links that leave the site in a new tab
+// Opens links that leave the site in a new tab, and fails the build on broken links within the site
 const { href, ...rest } = Astro.props;
 const isExternal = /^https?:\/\//.test(String(href ?? ''));
+const path = href ? getInternalPath(String(href), Astro.url.pathname) : undefined;
+// Dev pages (src/dev) can link to anything
+const isDevPage = /^\/dev(\/|$)/.test(Astro.url.pathname);
+if (path !== undefined && !isDevPage) await assertPathExists(path, Astro.url.pathname);
+
+// <ProseLinks> sends links through here twice. An object keeps target and rel from being written twice
+const attributes = { href, ...(isExternal && { target: '_blank', rel: 'noopener noreferrer' }), ...rest };
 ---
 
-<a
-	href={href}
-	target={isExternal ? '_blank' : undefined}
-	rel={isExternal ? 'noopener noreferrer' : undefined}
-	{...rest}><slot /></a>
+<a {...attributes}><slot /></a>

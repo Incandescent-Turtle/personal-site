@@ -1,0 +1,24 @@
+---
+import Link from './Link.astro';
+
+// Swaps every <a> tag inside it for our own <Link>, including the ones Astro makes from .md files
+// BaseLayout wraps every page's content in this
+const html = await Astro.slots.render('default');
+
+const unescape = (text: string) =>
+	text.replace(/&quot;|&#(?:34|x22);/gi, '"').replace(/&(?:amp|#38|#x26);/gi, '&');
+
+// Splits the HTML into links and everything between them
+const parts = html.split(/(<a\s[^>]*>.*?<\/a>)/s).map((part) => {
+	const [, attributes, content] = part.match(/^<a\s([^>]*)>(.*)<\/a>$/s) ?? [];
+	if (attributes === undefined) return { html: part };
+
+	// turns anchor attributes into object fields: 'href="/about" title="Me"' -> { href: '/about', title: 'Me' }
+	const props = Object.fromEntries(
+		[...attributes.matchAll(/([^\s=]+)(?:="([^"]*)")?/g)].map(([, name, value = '']) => [name, unescape(value)]),
+	);
+	return { props, html: content };
+});
+---
+
+{parts.map(({ props, html }) => props ? <Link {...props}><Fragment set:html={html} /></Link> : <Fragment set:html={html} />)}

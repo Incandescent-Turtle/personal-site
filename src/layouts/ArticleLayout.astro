@@ -104,7 +104,7 @@ const hasRelated =
 				<p class="article-tags">
 					{tags.map((tag) => (
 						<>
-							<a class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</a>{' '}
+							<Link class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>{' '}
 						</>
 					))}
 				</p>
@@ -129,7 +129,7 @@ const hasRelated =
 						<ul>
 							{relatedResearch.map((item) => (
 								<li>
-									<a href={`/research/${item.id}/`}>{item.data.title}</a>
+									<Link href={`/research/${item.id}/`}>{item.data.title}</Link>
 									{item.data.description && <span> — {item.data.description}</span>}
 								</li>
 							))}
@@ -142,7 +142,7 @@ const hasRelated =
 						<ul>
 							{relatedProjects.map((project) => (
 								<li>
-									<a href={`/projects/${project.id}/`}>{project.data.title}</a>
+									<Link href={`/projects/${project.id}/`}>{project.data.title}</Link>
 									{project.data.description && <span> — {project.data.description}</span>}
 								</li>
 							))}
@@ -155,7 +155,7 @@ const hasRelated =
 						<ul>
 							{relatedBlogs.map((blog) => (
 								<li>
-									<a href={`/blog/${blog.id}/`}>{blog.data.title}</a>{' '}
+									<Link href={`/blog/${blog.id}/`}>{blog.data.title}</Link>{' '}
 									<span class="muted">
 										(<FormattedDate date={blog.data.pubDate} />)
 									</span>

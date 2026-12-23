@@ -8,7 +8,6 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
-import { rehypeExternalLinks } from './src/lib/external-links.mjs';
 import { getNoindexPages } from './src/lib/noindex.mjs';
 
 // Adds each page in src/dev at /dev/<file name>, and index.astro at /dev, in `npm run dev` only
@@ -40,7 +39,7 @@ export default defineConfig({
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkMath],
-			rehypePlugins: [rehypeKatex, rehypeExternalLinks],
+			rehypePlugins: [rehypeKatex],
 		}),
 		shikiConfig: {
 			themes: { light: 'github-light-default', dark: 'github-dark-default' },
