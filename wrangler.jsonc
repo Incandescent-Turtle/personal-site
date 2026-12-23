@@ -1,0 +1,9 @@
+// Gives `npm run dev:backend` a local database, available in functions as env.DB.
+// In prod, a cloudflare DB is set up instead in the CF dashboard
+{
+	"name": "personal-site",
+	"compatibility_date": "2026-12-01",
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "guestbook", "database_id": "local" }
+	]
+}

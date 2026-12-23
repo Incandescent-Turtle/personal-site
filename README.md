@@ -215,6 +215,20 @@ Any page in `src/dev/` shows up at `/dev/<file name>` in `npm run dev`, and neve
 - **Filter buttons:** auto-generated from each collection's entries and synced to URL query params
 - **Adding a new filter group:** include the attribute in `filters: { ... }` on each entry and add a `{ key, label, order?, format?, multiple? }` spec to `filterBy` on `<FilterableList>`.
 
+## Guestbook backend
+
+`functions/` holds Cloudflare Pages Functions.
+
+`/api/guestbook` saves submissions to a D1 database as `pending`, and returns the approved ones.
+
+`npm run dev` only runs the pages. To run the site with the backend, at `localhost:8788`:
+
+```sh
+npm run dev:backend
+```
+
+This builds the site, sets up a database on your computer, and starts both. It never touches the real database. Page changes need a restart to show up.
+
 ## RSS feed
 
 An RSS feed is generated automatically at `/rss.xml` from everything in `src/content/blog/` (see `src/pages/rss.xml.js`). It is linked in `src/components/BaseHead.astro` so feed readers can pick it up automatically.

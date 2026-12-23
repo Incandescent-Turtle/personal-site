@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:backend": "astro build && wrangler d1 migrations apply guestbook --local && wrangler pages dev dist --binding IP_SALT=local",
     "build": "astro build",
     "check": "astro check",
     "spell": "cspell --no-progress",
@@ -30,8 +31,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261217.1",
     "@lhci/cli": "^0.18.0",
     "cspell": "^10.7.0",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
   }
 }

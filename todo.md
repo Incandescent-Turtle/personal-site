@@ -1,5 +1,4 @@
 # Things to add
-- tag-specific RSS
 
 ## Need server
 - Guestbook
@@ -19,6 +18,7 @@
 - conlangs section?
 - auto-generated citations for research pages
 - random page button
+- tag-specific RSS
 
 ## Other
 - site statistics -- how many blogs, pages, etc
