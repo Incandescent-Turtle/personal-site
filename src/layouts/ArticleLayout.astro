@@ -54,13 +54,17 @@ const latestUpdate = getLatestUpdate(updates);
 const sortedUpdates = getSortedUpdates(updates);
 const collection =
 	variant === 'project' ? 'projects' : variant === 'research' ? 'research' : 'blog';
-const tagBaseUrl = `/${collection}/`;
+const collectionUrl = `/${collection}/`;
+const collectionLabel = { blog: 'Blog', projects: 'Projects', research: 'Research' }[collection];
 const hasRelated =
 	relatedProjects.length > 0 || relatedResearch.length > 0 || relatedBlogs.length > 0;
 ---
 
 <BaseLayout title={`${title} — ${AUTHOR}`} description={description} noindex={noindex}>
 	<article class:list={['article', `article--${variant}`]}>
+		<p class="article-back">
+			<Link href={collectionUrl}><span aria-hidden="true">← </span>{collectionLabel}</Link>
+		</p>
 		<header class="article-header">
 			<h1>{title}</h1>
 
@@ -104,7 +108,7 @@ const hasRelated =
 				<p class="article-tags">
 					{tags.map((tag) => (
 						<>
-							<Link class="tag" href={`${tagBaseUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>{' '}
+							<Link class="tag" href={`${collectionUrl}?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>{' '}
 						</>
 					))}
 				</p>
@@ -187,6 +191,24 @@ const hasRelated =
 	.article {
 		max-width: var(--measure);
 		margin: 0 auto;
+	}
+	.article-back {
+		margin: 0 0 1rem;
+		font-family: var(--font-sans);
+		font-size: 0.9rem;
+	}
+	.article-back a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	.article-back a:hover {
+		color: var(--link-hover);
+		text-decoration: underline;
+	}
+	@media print {
+		.article-back {
+			display: none;
+		}
 	}
 	.article-authors {
 		margin: 0.35rem 0;
