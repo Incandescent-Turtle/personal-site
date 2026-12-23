@@ -5,9 +5,9 @@ import EntryList from '../components/EntryList.astro';
 import Link from '../components/Link.astro';
 import { AUTHOR, AUTHOR_SHORT } from '../consts';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { blogToListEntry, getBlogs, getCurrentData } from '../lib/content';
+import { blogToListEntry, getBlogs, getHomepageData } from '../lib/content';
 
-const { currentWork, activity } = await getCurrentData();
+const { currentWork, activity } = await getHomepageData();
 const allBlogs = await getBlogs();
 const pinnedBlogs = allBlogs
 	.filter((blog) => blog.data.pinned)

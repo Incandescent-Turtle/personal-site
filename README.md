@@ -58,6 +58,8 @@ projects:
   - 'example-project'
 research:
   - 'example-research'
+blogs:
+  - 'example-post'
 updates:
   - date: 2026-12-21
     note: 'What changed in this edit'
@@ -80,8 +82,12 @@ thumbnail: '../../assets/FILENAME.png'
 links:
   - label: 'GitHub'
     url: 'https://github.com/Incandescent-Turtle'
+projects:
+  - 'example-project'
 research:
   - 'example-research'
+blogs:
+  - 'example-post'
 updates:
   - date: 2026-12-21
     note: 'What changed'
@@ -108,6 +114,10 @@ links:
     url: 'https://example.com/paper.pdf'
 projects:
   - 'example-project'
+research:
+  - 'example-research'
+blogs:
+  - 'example-post'
 updates:
   - date: 2026-12-21
     note: 'What changed'
@@ -117,6 +127,16 @@ hidden: false
 ```
 
 Only `title` and `description` are required.
+
+### Related pages
+
+The related sections at the bottom of blog posts, projects, and research are generated automatically. If A links to B anywhere in its text: B is listed on A, and A is listed on B.
+
+To connect pages without a link in the text, use the `projects`, `research`, and `blogs` frontmatter fields.
+
+Unlisted pages are only listed when added by hand in frontmatter and not generated from simple links
+
+The build fails if a page lists a related page that doesn't exist or is hidden!
 
 ## Site data (`src/content/site-data.yaml`)
 

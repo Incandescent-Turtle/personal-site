@@ -19,6 +19,13 @@ const externalLink = z.object({
 	url: z.string(),
 });
 
+// related pages listed by hand, on top of the ones found from links in the text
+const relatedPages = {
+	projects: z.array(reference('projects')).default([]),
+	research: z.array(reference('research')).default([]),
+	blogs: z.array(reference('blog')).default([]),
+};
+
 const blog = defineCollection({
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
 	schema: ({ image }) =>
@@ -32,8 +39,7 @@ const blog = defineCollection({
 			pinned: z.boolean().default(false),
 			unlisted: z.boolean().default(false),
 			hidden: z.boolean().default(false),
-			projects: z.array(reference('projects')).default([]),
-			research: z.array(reference('research')).default([]),
+			...relatedPages,
 		}),
 });
 
@@ -49,7 +55,7 @@ const projects = defineCollection({
 			startDate: calendarDate.optional(),
 			tags: z.array(z.string()).default([]),
 			updates: z.array(updateEntry).default([]),
-			research: z.array(reference('research')).default([]),
+			...relatedPages,
 			unlisted: z.boolean().default(false),
 			hidden: z.boolean().default(false),
 		}),
@@ -66,7 +72,7 @@ const research = defineCollection({
 			updates: z.array(updateEntry).default([]),
 			collaborators: z.array(z.string()).default([]),
 			links: z.array(externalLink).default([]),
-			projects: z.array(reference('projects')).default([]),
+			...relatedPages,
 			unlisted: z.boolean().default(false),
 			hidden: z.boolean().default(false),
 		}),

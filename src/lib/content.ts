@@ -1,10 +1,12 @@
 import { type CollectionEntry, getCollection, getEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
+import { getInternalPath } from './links';
 
 export type ContentCollection = 'blog' | 'projects' | 'research';
 export type BlogEntry = CollectionEntry<'blog'>;
 export type ProjectEntry = CollectionEntry<'projects'>;
 export type ResearchEntry = CollectionEntry<'research'>;
+type PageEntry = BlogEntry | ProjectEntry | ResearchEntry;
 export type UpdateEntry = { date: Date; note: string };
 
 export function blogToListEntry(blog: BlogEntry) {
@@ -88,90 +90,80 @@ export async function getResearch(options?: QueryOptions): Promise<ResearchEntry
 	});
 }
 
-export async function resolveBlogReferences(blog: BlogEntry): Promise<{
-	projects: ProjectEntry[];
-	research: ResearchEntry[];
+// Unique label for a page matching URL path, like "projects/helios"
+const pageKey = ({ collection, id }: { collection: string; id: string }) => `${collection}/${id}`;
+
+// Pages listed by hand in the `projects`, `research`, and `blogs` frontmatter
+function getManualReferences({ data }: PageEntry) {
+	return [...data.projects, ...data.research, ...data.blogs];
+}
+
+// Pages on this site that the text links to, like "projects/helios"
+function getLinkedPages(entry: PageEntry): Set<string> {
+	// Ignore inside of code/comments/math, and images
+	const text = (entry.body ?? '')
+		.replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1/gm, '')
+		.replace(/(`+)[^`][\s\S]*?\1|<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, '')
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, '');
+	// [text](url), [label]: url, and href="url", but not [^1]: footnotes
+	const links = text.matchAll(/(?:\]\(\s*<?|^ {0,3}\[(?!\^)[^\]]+\]:\s*<?|\bhref=["'])([^\s)>"']+)/gm);
+	const pages = new Set<string>();
+
+	for (const [, href] of links) {
+		const path = getInternalPath(href, `/${pageKey(entry)}/`);
+		if (path !== undefined) pages.add(path);
+	}
+	return pages;
+}
+
+// Everything connected to a page, by frontmatter or by a link in the text, in either direction
+export async function getRelated(entry: PageEntry): Promise<{
+	relatedProjects: ProjectEntry[];
+	relatedResearch: ResearchEntry[];
+	relatedBlogs: BlogEntry[];
 }> {
-	const source = `blog/${blog.id}`;
-	const projects: ProjectEntry[] = [];
-	const research: ResearchEntry[] = [];
+	const key = pageKey(entry);
+	const related = new Map<string, PageEntry>();
 
-	for (const ref of blog.data.projects) {
-		const entry = await getEntry(ref);
-		if (!entry) continue;
-		assertNotHidden(entry, source);
-		projects.push(entry);
+	// Pages this one lists in its frontmatter
+	for (const ref of getManualReferences(entry)) {
+		const target = await getEntry(ref);
+		if (!target) throw new Error(`"${pageKey(ref)}" in the frontmatter of ${key} does not exist`);
+		assertNotHidden(target, key);
+		related.set(pageKey(target), target);
 	}
 
-	for (const ref of blog.data.research) {
-		const entry = await getEntry(ref);
-		if (!entry) continue;
-		assertNotHidden(entry, source);
-		research.push(entry);
-	}
+	// Pages this page links to in body
+	const linkedPages = getLinkedPages(entry);
 
-	return { projects, research };
-}
-
-export async function getBlogsForProject(projectId: string): Promise<BlogEntry[]> {
-	const blogs = await getBlogs();
-	return blogs.filter((blog) => blog.data.projects.some((ref) => ref.id === projectId));
-}
-
-export async function getBlogsForResearch(researchId: string): Promise<BlogEntry[]> {
-	const blogs = await getBlogs();
-	return blogs.filter((blog) => blog.data.research.some((ref) => ref.id === researchId));
-}
-
-export async function getRelatedResearchForProject(
-	project: ProjectEntry,
-): Promise<ResearchEntry[]> {
-	const source = `projects/${project.id}`;
-	const byId = new Map<string, ResearchEntry>();
-
-	for (const ref of project.data.research) {
-		const entry = await getEntry(ref);
-		if (!entry) continue;
-		assertNotHidden(entry, source);
-		byId.set(entry.id, entry);
-	}
-
-	for (const item of await getResearch()) {
-		if (item.data.projects.some((ref) => ref.id === project.id)) {
-			byId.set(item.id, item);
+	// Every listed page on the site, to check for a connection in either direction
+	const allPages = [...(await getProjects()), ...(await getResearch()), ...(await getBlogs())];
+	// Goes over all pages, and if there is relation in either direction, we add it
+	for (const page of allPages) {
+		if (
+			linkedPages.has(pageKey(page)) || // entry links to page
+			getLinkedPages(page).has(key) || // page links to entry
+			getManualReferences(page).some((ref) => pageKey(ref) === key) // page lists entry in its frontmatter
+		) {
+			related.set(pageKey(page), page);
 		}
 	}
+	// A page can't be related to itself!
+	related.delete(key);
 
-	return [...byId.values()];
-}
-
-export async function getRelatedProjectsForResearch(
-	researchItem: ResearchEntry,
-): Promise<ProjectEntry[]> {
-	const source = `research/${researchItem.id}`;
-	const byId = new Map<string, ProjectEntry>();
-
-	for (const ref of researchItem.data.projects) {
-		const entry = await getEntry(ref);
-		if (!entry) continue;
-		assertNotHidden(entry, source);
-		byId.set(entry.id, entry);
-	}
-
-	for (const project of await getProjects()) {
-		if (project.data.research.some((ref) => ref.id === researchItem.id)) {
-			byId.set(project.id, project);
-		}
-	}
-
-	return [...byId.values()];
+	const entries = [...related.values()];
+	return {
+		relatedProjects: entries.filter((item) => item.collection === 'projects'),
+		relatedResearch: entries.filter((item) => item.collection === 'research'),
+		relatedBlogs: entries.filter((item) => item.collection === 'blog'),
+	};
 }
 
 function sortNewestFirst(items: ActivityItem[]): ActivityItem[] {
 	return [...items].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 }
 
-export async function getCurrentData(): Promise<{
+export async function getHomepageData(): Promise<{
 	currentWork: CurrentWorkItem[];
 	activity: ActivityItem[];
 }> {
@@ -188,8 +180,9 @@ export async function getCurrentData(): Promise<{
 			continue;
 		}
 
-		const target = 'project' in item ? await getEntry(item.project) : await getEntry(item.research);
-		if (!target) continue;
+		const ref = 'project' in item ? item.project : item.research;
+		const target = await getEntry(ref);
+		if (!target) throw new Error(`"${pageKey(ref)}" in src/content/site-data.yaml does not exist`);
 		assertNotHidden(target, 'src/content/site-data.yaml');
 
 		currentWork.push({

@@ -1,11 +1,7 @@
 ---
 import { type CollectionEntry, render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import {
-	getBlogsForProject,
-	getProjects,
-	getRelatedResearchForProject,
-} from '../../lib/content';
+import { getProjects, getRelated } from '../../lib/content';
 
 export async function getStaticPaths() {
 	const projects = await getProjects({ includeUnlisted: true });
@@ -19,8 +15,7 @@ type Props = CollectionEntry<'projects'>;
 
 const project = Astro.props;
 const { Content } = await render(project);
-const relatedResearch = await getRelatedResearchForProject(project);
-const relatedBlogs = await getBlogsForProject(project.id);
+const related = await getRelated(project);
 ---
 
 <ArticleLayout
@@ -35,8 +30,7 @@ const relatedBlogs = await getBlogsForProject(project.id);
 	links={project.data.links}
 	heroImage={project.data.thumbnail}
 	updates={project.data.updates}
-	relatedResearch={relatedResearch}
-	relatedBlogs={relatedBlogs}
+	{...related}
 >
 	<Content />
 </ArticleLayout>
