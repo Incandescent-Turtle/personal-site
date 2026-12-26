@@ -48,7 +48,7 @@ export async function onRequestPost({ request, env, waitUntil }: Context): Promi
 	const ipHash = await hashIp(request, env.IP_SALT);
 	await forgetOldIps(env.DB, 'entries');
 	const saved = await saveEntry(env.DB, name, message, ipHash);
-	if (!saved) return new Response('Too many messages. Please try again later.', { status: 429 });
+	if (!saved) return new Response('Too many entries. Please try again tomorrow.', { status: 429 });
 
 	// If Discord is down, the entry stays unsent, and is tried again with the next one or by the /guestbook command
 	waitUntil(sendUnsentEntries(env));
@@ -57,8 +57,8 @@ export async function onRequestPost({ request, env, waitUntil }: Context): Promi
 
 // Returns what to tell the sender, or null if everything is fine
 function findProblem(name: string, message: string): string | null {
-	if (!name || name.length > MAX_NAME) return `Name must be 1 to ${MAX_NAME} characters.`;
-	if (!message || message.length > MAX_MESSAGE) return `Message must be 1 to ${MAX_MESSAGE} characters.`;
+	if (!name || name.length > MAX_NAME) return `Please write your name (up to ${MAX_NAME} characters).`;
+	if (!message || message.length > MAX_MESSAGE) return `Please write a message (up to ${MAX_MESSAGE} characters).`;
 	return null;
 }
 

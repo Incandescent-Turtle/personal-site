@@ -2,13 +2,14 @@
 import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 ---
 
-<form method="post" action="/api/guestbook" data-message-form data-thanks="/guestbook/thanks/">
+<form method="post" action="/api/guestbook" data-message-form data-thanks="/guestbook/thanks/" aria-label="Sign the guestbook">
 	<p class="line">
 		<span class="today" aria-hidden="true">Today</span>{' '}
 		<label for="name" class="sr-only">Your name</label>{' '}
-		<input id="name" name="name" type="text" required maxlength={MAX_NAME} autocomplete="name" placeholder="your name" />{' '}
-		<label for="message" class="sr-only">Your message (up to {MAX_MESSAGE} characters)</label>{' '}
-		<input id="message" name="message" type="text" required maxlength={MAX_MESSAGE} autocomplete="off" placeholder="leave a note" />{' '}
+		<input id="name" name="name" type="text" required maxlength={MAX_NAME} autocomplete="nickname" placeholder="your name" />{' '}
+		<label for="message" class="sr-only">Your message</label>{' '}
+		<input id="message" name="message" type="text" required maxlength={MAX_MESSAGE} autocomplete="off" placeholder="leave a note" aria-describedby="counter" />{' '}
+		<span class="counter" id="counter" data-counter>Up to {MAX_MESSAGE} characters</span>{' '}
 		<button type="submit">Sign</button>
 	</p>
 	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off.
@@ -17,7 +18,6 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 		<label for="topic">Leave this empty</label>
 		<input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
 	</p>
-	<p class="counter" data-counter hidden></p>
 	<p class="error" role="alert" data-error></p>
 </form>
 
@@ -85,21 +85,35 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 		cursor: default;
 	}
 	.counter {
-		margin-top: 0.25rem;
-		text-align: right;
+		/* Under the message */
+		grid-area: 2 / 3;
+		justify-self: end;
 	}
 	.error {
 		font-weight: bold;
+	}
+	.error:not(:empty) {
+		margin-top: 0.5rem;
 	}
 	@media (max-width: 36rem) {
 		.line {
 			grid-template-columns: var(--columns);
 		}
+		input,
+		button {
+			min-height: 2.75rem;
+		}
 		#message {
 			grid-column: 1 / -1;
 		}
+		.counter,
 		button {
-			grid-column: 1 / -1;
+			grid-area: 3 / 1 / auto / -1;
+		}
+		.counter {
+			justify-self: start;
+		}
+		button {
 			justify-self: end;
 		}
 	}

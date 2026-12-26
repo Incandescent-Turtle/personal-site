@@ -4,10 +4,10 @@ import { AUTHOR } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title={`Thanks for signing — ${AUTHOR}`} description="Your guestbook message was sent." noindex>
+<BaseLayout title={`Thanks for signing — ${AUTHOR}`} description="Your guestbook entry was sent." noindex>
 	<article class="prose">
 		<h1>Thanks for signing!</h1>
-		<p>I read and approve messages before they are posted, so new comments won't show up right away. Tune back in soon to see new entries!</p>
+		<p>I read each entry before it goes in the book, so yours won't show up right away. Check back soon!</p>
 		<p><Link href="/guestbook">Back to the guestbook</Link></p>
 	</article>
 </BaseLayout>

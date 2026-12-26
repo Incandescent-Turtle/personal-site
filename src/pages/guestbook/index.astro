@@ -15,11 +15,11 @@ const entries = guestbookOpen ? await getGuestbookEntries() : [];
 		{!guestbookOpen && <p>The guestbook is closed right now. Please check back later!</p>}
 		{guestbookOpen && (
 			<>
-				<p>Hi! Thanks for checking out the site. Sign the guestbook before you go! Tell me what brought you here, what you liked, or just write "signed".</p>
+				<p>Thanks for stopping by! Tell me what brought you here, what you liked, or just write "signed". I read each entry before it goes in the book.</p>
 
 				<div class="book">
 					<GuestbookForm />
-					{entries.length === 0 && <p class="empty">It's quiet in here...be the first to sign!</p>}
+					{entries.length === 0 && <p class="empty">It's quiet in here… be the first to sign!</p>}
 					{entries.length > 0 && (
 						<ul class="entries" role="list" aria-label="Guestbook entries">
 							{entries.map(({ name, message, createdAt }) => (
