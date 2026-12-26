@@ -4,34 +4,35 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 
 <form method="post" action="/api/contact" data-message-form data-thanks="/contact/thanks/">
 	<p>
-		<label for="name">Name</label>
+		<label for="name">Name<br /></label>
 		<input id="name" name="name" type="text" required maxlength={MAX_LENGTH.name} autocomplete="name" />
 	</p>
 	<p>
-		<label for="email">Email</label>
+		<label for="email">Email<br /></label>
 		<input id="email" name="email" type="email" required maxlength={MAX_LENGTH.email} autocomplete="email" />
 	</p>
 	<p>
-		<label for="affiliation">Company or affiliation <span class="optional">(optional)</span></label>
+		<label for="affiliation">Company or affiliation <span class="hint">(optional)</span><br /></label>
 		<input id="affiliation" name="affiliation" type="text" maxlength={MAX_LENGTH.affiliation} autocomplete="organization" />
 	</p>
 	<p>
-		<label for="topic">Topic <span class="optional">(optional)</span></label>
+		<label for="topic">Subject <span class="hint">(optional)</span><br /></label>
 		<input id="topic" name="topic" type="text" maxlength={MAX_LENGTH.topic} autocomplete="off" />
 	</p>
-	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off.
-		The data attributes tell 1Password, LastPass and Bitwarden to skip it -->
+	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off.-->
 	<p hidden>
 		<label for="reason">Leave this empty</label>
 		<input id="reason" name="reason" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
 	</p>
-	<p class="wide">
-		<label for="message">Message</label>
+	<div class="wide">
+		<label for="message">Message <span class="hint">(up to {MAX_LENGTH.message} characters)</span><br /></label>
 		<textarea id="message" name="message" required maxlength={MAX_LENGTH.message} rows="8" aria-describedby="counter"></textarea>
-	</p>
-	<p class="wide counter" id="counter" data-counter hidden></p>
-	<p class="wide error" role="alert" data-error></p>
-	<p class="wide"><button type="submit">Send</button></p>
+		<p class="counter" id="counter" data-counter hidden></p>
+	</div>
+	<div class="wide">
+		<p class="error" role="alert" data-error></p>
+		<button type="submit">Send</button>
+	</div>
 </form>
 
 <script>
@@ -55,7 +56,7 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 		display: block;
 		font-weight: bold;
 	}
-	.optional {
+	.hint {
 		font-weight: normal;
 		color: var(--muted);
 	}
@@ -90,7 +91,7 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 		cursor: default;
 	}
 	.counter {
-		margin-top: -0.75rem;
+		margin-top: 0.25rem;
 		font-size: 0.8rem;
 		text-align: right;
 		color: var(--muted);
@@ -98,8 +99,8 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 	.error {
 		font-weight: bold;
 	}
-	.error:empty {
-		margin-top: -1rem;
+	.error:not(:empty) {
+		margin-bottom: 1rem;
 	}
 	@media (max-width: 36rem) {
 		form {
