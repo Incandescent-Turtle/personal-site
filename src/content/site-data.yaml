@@ -14,7 +14,7 @@ homepage:
   #   current: true                     # optional
   highlights:
     - title: Helios
-      description: A platform for AI agents to build, check, and deploy financial apps. My team won Chengdu80 with it, an 80-hour fintech competition in China.
+      description: A platform where you describe a financial app, and an AI agent builds it, deploys it, and connects it to your other apps. My team won Chengdu80 with it, an 80-hour fintech competition in China.
       link: /projects/helios/
     - title: Acadien family trees
       description: Finding people duplicated across family trees in an Acadien genealogical database, where Thibodeau, Thibodeaux, Thibaudeau, Thibodaux, and Thibeaudeau could all be the same person.
@@ -23,24 +23,23 @@ homepage:
       description: Helped upgrade a dark matter detector two kilometres underground at SNOLAB, then trained a neural network to spot signals that mimicked dark matter.
       link: https://en.wikipedia.org/wiki/DEAP
     - title: Rekindle
-      description: A wildfire simulator, tested against satellite data from real fires.
-    - title: Kingston transit
+      description: A wildfire simulator, evaluated against NASA satellite data from real fires.
+    - title: Kingston transit optimization
       description: An evolutionary algorithm that looks for better bus routes and schedules, using real data from the city.
     - title: TinyChef
       description: Trying to bring back a mobile game I played as a kid, which has been offline for over a decade.
       current: true
 
-  # Cropped to 4:3, so keep the important part near the middle
   photos:
     - image: ../assets/photos/snolab.jpg
       alt: Rory in a hard hat and blue coveralls, kneeling beside the DEAP detector
-      caption: Two kilometres underground at SNOLAB
+      caption: Two kilometres underground at SNOLAB working on DEAP-3600
     - image: ../assets/photos/team-china.jpg
       alt: Rory and four teammates giving a thumbs up in China
       caption: Our winning team in China
     - image: ../assets/photos/space-conference.jpg
       alt: Rory and two others beside a Canadian Space Conference banner
-      caption: My club at a conference I helped run, the Canadian Space Conference
+      caption: My astrophotography club at a conference that I helped run (the Canadian Space Conference)
 
 # /changelog
 changelog:
