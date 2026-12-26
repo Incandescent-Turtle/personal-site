@@ -28,6 +28,4 @@ changelog:
   - date: 2026-12-21
     text: Launched rorymax.ca, with a blog, project, research, search, three themes, about, colophon, current work, recent activity, recent and pinned blogs, RSS feed, and a button to turn off the CSS.
   - date: 2026-12-26
-    text: Added website changelog (well this is quite meta isn't it?)
-  - date: 2026-12-26
-    text: Added /guestbook ! log a message if you haven't already
+    text: Added website changelog (well this is quite meta isn't it?), /guestbook, and a contact form (/contact)

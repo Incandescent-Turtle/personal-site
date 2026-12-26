@@ -2,6 +2,7 @@ import type { D1Database } from '@cloudflare/workers-types';
 import { guestbookOpen } from '../../site-settings.json';
 import { type DiscordEnv, postEntry, postSpam } from '../lib/discord-messages';
 import { type Entry, MAX_MESSAGE, MAX_NAME, STATUS, type Spam, getApprovedEntries } from '../lib/entries';
+import { MAX_PER_IP, forgetOldIps, hashIp } from '../lib/rate-limit';
 
 interface Context {
 	request: Request;
@@ -9,9 +10,6 @@ interface Context {
 }
 
 const MAX_SPAM_FIELD = 1000;
-// Each IP can submit MAX_PER_IP entries every IP_WINDOW_HOURS
-const MAX_PER_IP = 3;
-const IP_WINDOW_HOURS = 24;
 
 // Approved entries, fetched when the site builds (public endpoint).
 // Works while the guestbook is closed too (needs to)
@@ -51,10 +49,10 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 		return new Response(`Message must be 1 to ${MAX_MESSAGE} characters.`, { status: 400 });
 	}
 
-	const ipHash = await hashIp(request.headers.get('CF-Connecting-IP') ?? '', env.IP_SALT);
+	const ipHash = await hashIp(request, env.IP_SALT);
 
 	// Rate limiting
-	await forgetOldIps(env.DB);
+	await forgetOldIps(env.DB, 'entries');
 	const entry = await saveEntry(env.DB, name, message, ipHash);
 	if (!entry) return new Response('Too many messages. Please try again later.', { status: 429 });
 
@@ -79,17 +77,4 @@ async function saveSpam(db: D1Database, spam: Spam): Promise<void> {
 	await db.prepare('INSERT INTO spam (name, message, topic) VALUES (?, ?, ?)')
 		.bind(...fields)
 		.run();
-}
-
-// Forget IPs after IP_WINDOW_HOURS (only tracking IPs for that long)
-async function forgetOldIps(db: D1Database): Promise<void> {
-	await db.prepare(
-		'UPDATE entries SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < unixepoch() - ?',
-	).bind(IP_WINDOW_HOURS * 3600).run();
-}
-
-async function hashIp(ip: string, salt: string): Promise<string> {
-	if (!salt) throw new Error('IP_SALT is not set');
-	const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt + ip));
-	return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }

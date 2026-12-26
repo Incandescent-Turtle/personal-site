@@ -1,9 +1,7 @@
 # Things to add
 
 ## Need server
-- Guestbook
 - Blog comments
-- Contact form
 
 ## Dependant on other things
 - CV to About page

@@ -1,0 +1,114 @@
+---
+import { MAX_LENGTH } from '../../functions/lib/contact';
+---
+
+<form method="post" action="/api/contact" data-message-form data-thanks="/contact/thanks/">
+	<p>
+		<label for="name">Name</label>
+		<input id="name" name="name" type="text" required maxlength={MAX_LENGTH.name} autocomplete="name" />
+	</p>
+	<p>
+		<label for="email">Email</label>
+		<input id="email" name="email" type="email" required maxlength={MAX_LENGTH.email} autocomplete="email" />
+	</p>
+	<p>
+		<label for="affiliation">Company or affiliation <span class="optional">(optional)</span></label>
+		<input id="affiliation" name="affiliation" type="text" maxlength={MAX_LENGTH.affiliation} autocomplete="organization" />
+	</p>
+	<p>
+		<label for="topic">Topic <span class="optional">(optional)</span></label>
+		<input id="topic" name="topic" type="text" maxlength={MAX_LENGTH.topic} autocomplete="off" />
+	</p>
+	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off.
+		The data attributes tell 1Password, LastPass and Bitwarden to skip it -->
+	<p hidden>
+		<label for="reason">Leave this empty</label>
+		<input id="reason" name="reason" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
+	</p>
+	<p class="wide">
+		<label for="message">Message</label>
+		<textarea id="message" name="message" required maxlength={MAX_LENGTH.message} rows="8" aria-describedby="counter"></textarea>
+	</p>
+	<p class="wide counter" id="counter" data-counter hidden></p>
+	<p class="wide error" role="alert" data-error></p>
+	<p class="wide"><button type="submit">Send</button></p>
+</form>
+
+<script>
+	import { initMessageForm } from '../lib/message-form';
+	initMessageForm();
+</script>
+
+<style>
+	form {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+	p {
+		margin: 0;
+	}
+	.wide {
+		grid-column: 1 / -1;
+	}
+	label {
+		display: block;
+		font-weight: bold;
+	}
+	.optional {
+		font-weight: normal;
+		color: var(--muted);
+	}
+	input,
+	textarea {
+		display: block;
+		width: 100%;
+		padding: 0.4rem 0.6rem;
+		font: inherit;
+		color: var(--fg);
+		background: var(--code-bg);
+		border: 1px solid var(--border-strong);
+		border-radius: 0;
+	}
+	textarea {
+		resize: vertical;
+	}
+	button {
+		padding: 0.3rem 1.2rem;
+		font: inherit;
+		color: var(--bg);
+		background: var(--accent);
+		border: 1px solid var(--accent);
+		cursor: pointer;
+	}
+	button:hover {
+		background: var(--link-hover);
+		border-color: var(--link-hover);
+	}
+	button[aria-disabled='true'] {
+		opacity: 0.6;
+		cursor: default;
+	}
+	.counter {
+		margin-top: -0.75rem;
+		font-size: 0.8rem;
+		text-align: right;
+		color: var(--muted);
+	}
+	.error {
+		font-weight: bold;
+	}
+	.error:empty {
+		margin-top: -1rem;
+	}
+	@media (max-width: 36rem) {
+		form {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media print {
+		form {
+			display: none;
+		}
+	}
+</style>

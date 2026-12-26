@@ -262,23 +262,30 @@ New entries are posted in a Discord channel, and approved or rejected with butto
 | `incoming` | waiting for approval | Approve, Reject |
 | `approved` | shown on the site | Remove |
 | `rejected` | rejected or removed | Approve |
-| `spam` | caught by the honeypot (a hidden field only bots fill in) | |
+| `spam` | caught by a honeypot (a hidden field only bots fill in), on either form | |
+| `contact` | contact form messages | |
 
 - The site rebuilds when an entry is added to or removed from `approved`
 - The `/guestbook` command shows how many entries are in each channel
-- Only my account can use the buttons and command
+- Only my account can use the buttons and commands
 - Channel names are set in `discord.json`, with separate categories for the live site and local development
 
 ### Setup
 
 1. Create a D1 database bound as `DB`, and run migrations (see [Database changes](#database-changes))
-2. Create a Discord app, and add its bot to the server. Create the categories and channels from `discord.json`, where the bot can view and send messages
+2. Create a Discord app, and add its bot to the server. Create the categories and channels from `discord.json`, where the bot can view channels, send messages and embed links
 3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings:
    - Secret: `IP_SALT` (any long random text), `DISCORD_BOT_TOKEN`, `DEPLOY_HOOK_URL`
    - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for staging), `GUESTBOOK_URL` (`https://rorymax.ca/api/guestbook`, or the staging site's)
 4. Deploy with the guestbook closed (see above). The build gets entries from the live API, which doesn't exist until this first deploy
-5. Set the Discord app's Interactions Endpoint URL to `https://rorymax.ca/api/discord`, and register the `/guestbook` command through Discord's API
+5. Set the Discord app's Interactions Endpoint URL to `https://rorymax.ca/api/discord`, and register the `/guestbook` and `/contact` commands through Discord's API
 6. Open the guestbook, and deploy again
+
+## Contact form
+
+`/api/contact` saves messages from `/contact` to the same database, and posts them in the `contact` channel on Discord.
+
+If Discord is down, the message is still saved. It is posted along with the next contact message, or when I use the `/contact` command, which also shows how many messages there are. Locally, messages are printed by `npm run dev:backend` instead.
 
 ## RSS feed
 

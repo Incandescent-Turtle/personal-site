@@ -2,7 +2,7 @@
 import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 ---
 
-<form method="post" action="/api/guestbook" data-guestbook-form>
+<form method="post" action="/api/guestbook" data-message-form data-thanks="/guestbook/thanks/">
 	<p class="line">
 		<span class="today" aria-hidden="true">Today</span>{' '}
 		<label for="name" class="sr-only">Your name</label>{' '}
@@ -21,8 +21,8 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 </form>
 
 <script>
-	import { initGuestbookForm } from '../lib/guestbook-form';
-	initGuestbookForm();
+	import { initMessageForm } from '../lib/message-form';
+	initMessageForm();
 </script>
 
 <style>

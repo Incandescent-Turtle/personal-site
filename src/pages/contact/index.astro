@@ -1,0 +1,19 @@
+---
+import ContactForm from '../../components/ContactForm.astro';
+import Link from '../../components/Link.astro';
+import { AUTHOR } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Contact — ${AUTHOR}`} description={`Get in touch with ${AUTHOR} about work, research, projects, or anything else.`}>
+	<article class="prose">
+		<h1>Contact</h1>
+		<p>
+			Have a job, a project, a research question, or just something to say? Send me a message! It goes straight to me, and I'll reply by email.
+		</p>
+		<p>
+			If the form gives you trouble, you can also find me on <Link href="https://www.linkedin.com/in/rory-mac/">LinkedIn</Link>.
+		</p>
+		<ContactForm />
+	</article>
+</BaseLayout>

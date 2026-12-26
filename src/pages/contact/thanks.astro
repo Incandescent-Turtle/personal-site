@@ -1,0 +1,13 @@
+---
+import Link from '../../components/Link.astro';
+import { AUTHOR } from '../../consts';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Message sent — ${AUTHOR}`} description="Your message was sent." noindex>
+	<article class="prose">
+		<h1>Message sent!</h1>
+		<p>Thanks for getting in touch. I'll get back to you by email.</p>
+		<p><Link href="/">Back to the home page</Link></p>
+	</article>
+</BaseLayout>

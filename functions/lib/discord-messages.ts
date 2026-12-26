@@ -1,4 +1,5 @@
 import { categories, channels } from '../../discord.json';
+import type { ContactMessage, SavedContactMessage } from './contact';
 import { entryButtons } from './discord-buttons';
 import type { Entry, Spam, Status } from './entries';
 
@@ -7,6 +8,8 @@ export interface DiscordEnv {
 	DISCORD_SERVER_ID: string;
 	// Either dev or prod env
 	SITE_ENV: keyof typeof categories;
+	// Set by `npm run dev:backend`, which has no bot
+	SKIP_DISCORD?: string;
 }
 
 // Numbers from Discord's API
@@ -16,25 +19,64 @@ export const ONLY_VISIBLE_TO_ME = 64;
 
 export const REQUEST_TIMEOUT_MS = 5000;
 const MAX_SPAM_LINE = 300;
+const MAX_CONTENT = 2000;
 
 // Posts an entry in the channel for its status
 export async function postEntry(env: DiscordEnv, entry: Entry, status: Status): Promise<void> {
 	const content = `**${escapeMarkdown(entry.name)}**: ${escapeMarkdown(entry.message)}`;
-	await postMessage(env, channels[status], content, entryButtons(env.SITE_ENV, status, entry.id));
+	await postMessage(env, channels[status], {
+		content,
+		components: entryButtons(env.SITE_ENV, status, entry.id),
+		flags: NO_LINK_PREVIEWS,
+	});
 }
 
 export async function postSpam(env: DiscordEnv, { name, message, topic }: Spam): Promise<void> {
-	const lines = [`Name: ${name}`, `Message: ${message}`, `Honeypot field: ${topic}`];
-	await postMessage(env, channels.spam, lines.map((line) => escapeMarkdown(line.slice(0, MAX_SPAM_LINE))).join('\n'));
+	await postSpamLines(env, [`Name: ${name}`, `Message: ${message}`, `Honeypot field: ${topic}`]);
 }
 
-async function postMessage(env: DiscordEnv, channelName: string, content: string, components: object[] = []) {
+export async function postContactSpam(env: DiscordEnv, contact: ContactMessage, honeypot: string): Promise<void> {
+	const { name, email, message } = contact;
+	await postSpamLines(env, [
+		'Contact form',
+		`Name: ${name}`,
+		`Email: ${email}`,
+		`Message: ${message}`,
+		`Honeypot field: ${honeypot}`,
+	]);
+}
+
+async function postSpamLines(env: DiscordEnv, lines: string[]): Promise<void> {
+	const content = lines.map((line) => escapeMarkdown(line.slice(0, MAX_SPAM_LINE))).join('\n');
+	await postMessage(env, channels.spam, { content: content.slice(0, MAX_CONTENT), flags: NO_LINK_PREVIEWS });
+}
+
+export async function postContactMessage(env: DiscordEnv, contact: SavedContactMessage): Promise<void> {
+	const { name, email, message, topic, affiliation, createdAt } = contact;
+	const fields = [
+		{ name: 'From', value: name },
+		{ name: 'Email', value: email },
+		{ name: 'Company / affiliation', value: affiliation },
+	];
+	await postMessage(env, channels.contact, {
+		embeds: [{
+			title: escapeMarkdown(topic || 'No topic'),
+			description: escapeMarkdown(message),
+			fields: fields.filter(({ value }) => value).map((field) => ({ ...field, value: escapeMarkdown(field.value) })),
+			timestamp: new Date(createdAt * 1000).toISOString(),
+		}],
+	});
+}
+
+async function postMessage(env: DiscordEnv, channelName: string, message: object) {
+	if (env.SKIP_DISCORD) {
+		console.log(`Not sent to Discord (${channelName}):`, JSON.stringify(message));
+		return;
+	}
 	const channelId = await findChannel(env, channelName);
 	await sendDiscordRequest(env, 'POST', `/channels/${channelId}/messages`, {
-		content,
-		components,
+		...message,
 		allowed_mentions: { parse: [] },
-		flags: NO_LINK_PREVIEWS,
 	});
 }
 
@@ -55,7 +97,7 @@ export async function deleteMessage(env: DiscordEnv, channelId: string, messageI
 	await sendDiscordRequest(env, 'DELETE', `/channels/${channelId}/messages/${messageId}`);
 }
 
-// Sends an ephemeral reply: shown in the channel, but only to whomever clicked the button (I'm not sure if that was the proper use of whomever or not but we ball)
+// Sends an ephemeral reply: shown in the channel, but only to whomever clicked the button or used the command (I'm not sure if that was the proper use of whomever or not but we ball). editing this comment now i can say this was not the right use of whomever. but we ball x2.
 export async function sendPrivateReply(
 	env: DiscordEnv,
 	interaction: { application_id: string; token: string },

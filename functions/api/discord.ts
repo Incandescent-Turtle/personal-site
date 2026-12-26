@@ -1,4 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
+import { sendUnsentMessages } from '../lib/contact';
 import { ACTIONS, confirmButtons, entryButtons, parseButtonId } from '../lib/discord-buttons';
 import {
 	type DiscordEnv,
@@ -23,6 +24,12 @@ interface Context {
 	waitUntil: (promise: Promise<unknown>) => void;
 }
 
+interface Command {
+	application_id: string;
+	token: string;
+	data: { name: string };
+}
+
 interface ButtonClick {
 	application_id: string;
 	token: string;
@@ -36,6 +43,7 @@ const COMMAND = 2;
 const BUTTON_CLICK = 3;
 const PONG = 1;
 const REPLY = 4;
+const REPLY_LATER = 5;
 const ACKNOWLEDGE = 6;
 const UPDATE_MESSAGE = 7;
 
@@ -57,9 +65,27 @@ export async function onRequestPost(context: Context): Promise<Response> {
 		return new Response('Not allowed.', { status: 403 });
 	}
 
-	if (interaction.type === COMMAND) return privateReply(await getCounts(env.DB));
+	if (interaction.type === COMMAND) return handleCommand(context, interaction);
 	if (interaction.type === BUTTON_CLICK) return handleButtonClick(context, interaction);
 	return new Response('Not supported.', { status: 400 });
+}
+
+async function handleCommand({ env, waitUntil }: Context, command: Command): Promise<Response> {
+	if (command.data.name !== 'contact') return privateReply(await getGuestbookCounts(env.DB));
+
+	// Posting can take longer than the 3 seconds Discord waits for a reply
+	waitUntil(
+		sendUnsentAndReply(env, command).catch((error) => {
+			console.error(error);
+			return sendPrivateReply(env, command, `Something went wrong: ${error.message}`);
+		}),
+	);
+	return Response.json({ type: REPLY_LATER, data: { flags: ONLY_VISIBLE_TO_ME } });
+}
+
+async function sendUnsentAndReply(env: Env, command: Command): Promise<void> {
+	const justSent = await sendUnsentMessages(env);
+	await sendPrivateReply(env, command, await getContactCounts(env.DB, justSent));
 }
 
 function handleButtonClick(context: Context, interaction: ButtonClick): Response {
@@ -152,7 +178,7 @@ async function rebuildSite(env: Env): Promise<void> {
 	if (!response.ok) throw new Error(`The deploy hook returned ${response.status}`);
 }
 
-async function getCounts(db: D1Database): Promise<string> {
+async function getGuestbookCounts(db: D1Database): Promise<string> {
 	const { results } = await db.prepare('SELECT status, COUNT(*) AS count FROM entries GROUP BY status')
 		.all<{ status: Status; count: number }>();
 	const count = (status: Status) => results.find((row) => row.status === status)?.count ?? 0;
@@ -162,6 +188,17 @@ async function getCounts(db: D1Database): Promise<string> {
 		`Approved: ${count(STATUS.approved)}`,
 		`Rejected: ${count(STATUS.rejected)}`,
 		`Spam: ${spamCount} (caught by honeypot)`,
+	].join('\n');
+}
+
+async function getContactCounts(db: D1Database, justSent: number): Promise<string> {
+	const counts = await db.prepare(
+		'SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE sent = 0) AS unsent FROM contact_messages',
+	).first<{ total: number; unsent: number }>();
+	return [
+		`Messages: ${counts?.total}`,
+		`Missed, sent just now: ${justSent}`,
+		`Still unsent: ${counts?.unsent}`,
 	].join('\n');
 }
 

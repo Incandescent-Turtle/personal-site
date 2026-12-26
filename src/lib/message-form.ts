@@ -1,8 +1,8 @@
-// Adds a character counter to the guestbook form, and shows errors without leaving the page.
+// Adds a character counter to the guestbook and contact forms, and shows errors without leaving the page.
 // Without JS, the form still submits normally -- these are optional polish for users with JS!
-export function initGuestbookForm() {
-	const formEl = document.querySelector<HTMLFormElement>('[data-guestbook-form]')!;
-	const messageEl = formEl.querySelector<HTMLInputElement>('[name="message"]')!;
+export function initMessageForm() {
+	const formEl = document.querySelector<HTMLFormElement>('[data-message-form]')!;
+	const messageEl = formEl.querySelector<HTMLInputElement | HTMLTextAreaElement>('[name="message"]')!;
 	const counterEl = formEl.querySelector<HTMLElement>('[data-counter]')!;
 	const errorEl = formEl.querySelector<HTMLElement>('[data-error]')!;
 	const buttonEl = formEl.querySelector('button')!;
@@ -33,7 +33,7 @@ export function initGuestbookForm() {
 			if (response.type === 'opaqueredirect') {
 				// Clear in case back button is hit!
 				formEl.reset();
-				location.href = '/guestbook/thanks/';
+				location.href = formEl.dataset.thanks!;
 				return;
 			}
 			errorEl.textContent = await getErrorMessage(response);
