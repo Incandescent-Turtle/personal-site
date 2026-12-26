@@ -10,6 +10,8 @@
     "dev:all": "node scripts/dev-all.mjs",
     "dev:backend": "npm run db:local && wrangler pages dev public --binding IP_SALT=local --binding SITE_ENV=dev",
     "db:local": "wrangler d1 migrations apply guestbook --local && wrangler d1 execute guestbook --local --file scripts/seed.sql",
+    "db:staging": "wrangler d1 migrations apply personal-site-staging --env staging --remote",
+    "db:live": "wrangler d1 migrations apply personal-site-live --env live --remote",
     "build": "astro build",
     "check": "astro check",
     "spell": "cspell --no-progress",

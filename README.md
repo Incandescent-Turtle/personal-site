@@ -253,7 +253,7 @@ New entries are posted in a Discord channel, and approved or rejected with butto
 
 ### Setup
 
-1. Create a D1 database bound as `DB`, and run migrations
+1. Create a D1 database bound as `DB`, and run migrations (see [Database changes](#database-changes))
 2. Create a Discord app, and add its bot to the server. Create the categories and channels from `discord.json`, where the bot can view and send messages
 3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings:
    - Secret: `IP_SALT` (any long random text), `DISCORD_BOT_TOKEN`, `DEPLOY_HOOK_URL`

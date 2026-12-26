@@ -1,9 +1,22 @@
 // Gives `npm run dev:backend` a local database, available in functions as env.DB.
-// In prod, a cloudflare DB is set up instead in the CF dashboard
+// The deployed sites get theirs from the Cloudflare Pages settings instead. "env" is only
+// for running migrations on them: `npm run db:staging` and `npm run db:live`
 {
 	"name": "personal-site",
 	"compatibility_date": "2026-12-01",
 	"d1_databases": [
 		{ "binding": "DB", "database_name": "guestbook", "database_id": "local" }
-	]
+	],
+	"env": {
+		"staging": {
+			"d1_databases": [
+				{ "binding": "DB", "database_name": "personal-site-staging", "database_id": "12255a8e-f47d-4645-9e31-c2fde36c599d" }
+			]
+		},
+		"live": {
+			"d1_databases": [
+				{ "binding": "DB", "database_name": "personal-site-live", "database_id": "2800b60c-a592-4881-998c-c2f56b7c7a34" }
+			]
+		}
+	}
 }
