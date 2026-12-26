@@ -1,0 +1,83 @@
+---
+import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
+---
+
+<form method="post" action="/api/guestbook" data-guestbook-form>
+	<p>
+		<label for="name">Name</label>{' '}
+		<input id="name" name="name" type="text" required maxlength={MAX_NAME} autocomplete="name" />
+	</p>
+	<p>
+		<label for="message">Message <span class="muted">(up to {MAX_MESSAGE} characters)</span></label>{' '}
+		<textarea id="message" name="message" rows="3" required maxlength={MAX_MESSAGE}></textarea>{' '}
+		<span class="counter muted" data-counter hidden></span>
+	</p>
+	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off -->
+	<p hidden>
+		<label for="topic">Leave this empty</label>
+		<input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off" />
+	</p>
+	<button type="submit">Sign the guestbook</button>
+	<p class="error" role="alert" data-error></p>
+</form>
+
+<script>
+	import { initGuestbookForm } from '../lib/guestbook-form';
+	initGuestbookForm();
+</script>
+
+<style>
+	label {
+		display: block;
+		margin-bottom: 0.25rem;
+	}
+	input,
+	textarea {
+		display: block;
+		width: 100%;
+		padding: 0.35rem 0.6rem;
+		font: inherit;
+		background: var(--bg);
+		color: var(--fg);
+		border: 1px solid var(--border-strong);
+	}
+	input {
+		max-width: 20rem;
+	}
+	textarea {
+		resize: vertical;
+	}
+	button {
+		padding: 0.35rem 0.8rem;
+		font: inherit;
+		color: var(--bg);
+		background: var(--accent);
+		border: 1px solid var(--accent);
+		cursor: pointer;
+	}
+	button:hover {
+		background: var(--link-hover);
+		border-color: var(--link-hover);
+	}
+	button[aria-disabled='true'] {
+		opacity: 0.6;
+		cursor: default;
+	}
+	.counter {
+		display: block;
+		font-size: 0.9rem;
+		text-align: right;
+	}
+	.error {
+		margin: 0.75rem 0 0;
+		font-weight: bold;
+	}
+	.error:empty {
+		margin: 0;
+	}
+	@media print {
+		form {
+			display: none;
+		}
+	}
+</style>

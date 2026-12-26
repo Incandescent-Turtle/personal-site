@@ -1,4 +1,5 @@
 import type { D1Database } from '@cloudflare/workers-types';
+import { guestbookOpen } from '../../site-settings.json';
 import { type DiscordEnv, postEntry, postSpam } from '../lib/discord-messages';
 import { type Entry, MAX_MESSAGE, MAX_NAME, STATUS, type Spam, getApprovedEntries } from '../lib/entries';
 
@@ -12,7 +13,8 @@ const MAX_SPAM_FIELD = 1000;
 const MAX_PER_IP = 3;
 const IP_WINDOW_HOURS = 24;
 
-// Approved entries, fetched when the site builds (public endpoint)
+// Approved entries, fetched when the site builds (public endpoint).
+// Works while the guestbook is closed too (needs to)
 export async function onRequestGet({ env }: Pick<Context, 'env'>): Promise<Response> {
 	const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 	return Response.json(await getApprovedEntries(env.DB), { headers });
@@ -20,6 +22,8 @@ export async function onRequestGet({ env }: Pick<Context, 'env'>): Promise<Respo
 
 // Form submissions, saved as pending until approved
 export async function onRequestPost({ request, env }: Context): Promise<Response> {
+	if (!guestbookOpen) return new Response('The guestbook is closed right now.', { status: 403 });
+
 	const form = await request.formData().catch(() => null);
 	if (!form) return new Response('Invalid form.', { status: 400 });
 

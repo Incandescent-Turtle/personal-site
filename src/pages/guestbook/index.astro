@@ -1,109 +1,45 @@
 ---
-import { MAX_MESSAGE, MAX_NAME } from '../../../functions/lib/entries';
+import { guestbookOpen } from '../../../site-settings.json';
 import FormattedDate from '../../components/FormattedDate.astro';
+import GuestbookForm from '../../components/GuestbookForm.astro';
 import { AUTHOR } from '../../consts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getGuestbookEntries } from '../../lib/guestbook';
 
-const entries = await getGuestbookEntries();
+const entries = guestbookOpen ? await getGuestbookEntries() : [];
 ---
 
 <BaseLayout title={`Guestbook — ${AUTHOR}`} description="Sign the rorymax.ca guestbook, and see who else has stopped by." noindex>
 	<article class="prose">
 		<h1>Guestbook</h1>
-		<p>Hi! Thanks for checking out the site. Sign the guestbook with a message to say you were here!</p>
+		{!guestbookOpen && <p>The guestbook is closed right now. Please check back later!</p>}
+		{guestbookOpen && (
+			<>
+				<p>Hi! Thanks for checking out the site. Sign the guestbook with a message to say you were here!</p>
 
-		<form method="post" action="/api/guestbook" data-guestbook-form>
-			<p>
-				<label for="name">Name</label>{' '}
-				<input id="name" name="name" type="text" required maxlength={MAX_NAME} autocomplete="name" />
-			</p>
-			<p>
-				<label for="message">Message <span class="muted">(up to {MAX_MESSAGE} characters)</span></label>{' '}
-				<textarea id="message" name="message" rows="3" required maxlength={MAX_MESSAGE}></textarea>{' '}
-				<span class="counter muted" data-counter hidden></span>
-			</p>
-			<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off -->
-			<p hidden>
-				<label for="topic">Leave this empty</label>
-				<input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off" />
-			</p>
-			<button type="submit">Sign the guestbook</button>
-			<p class="error" role="alert" data-error></p>
-		</form>
+				<GuestbookForm />
 
-		<h2>Entries</h2>
-		{entries.length === 0 && <p>No entries yet. Leave a message to start the guestbook.</p>}
-		{entries.length > 0 && (
-			<ul class="entries" role="list">
-				{entries.map(({ name, message, createdAt }) => (
-					<li>
-						<p class="entry-header">
-							<strong>{name}</strong>{' '}
-							<span class="muted"><FormattedDate date={new Date(createdAt * 1000)} /></span>
-						</p>
-						<p class="entry-message">{message}</p>
-					</li>
-				))}
-			</ul>
+				<h2>Entries</h2>
+				{entries.length === 0 && <p>No entries yet. Leave a message to start the guestbook.</p>}
+				{entries.length > 0 && (
+					<ul class="entries" role="list">
+						{entries.map(({ name, message, createdAt }) => (
+							<li>
+								<p class="entry-header">
+									<strong>{name}</strong>{' '}
+									<span class="muted"><FormattedDate date={new Date(createdAt * 1000)} /></span>
+								</p>
+								<p class="entry-message">{message}</p>
+							</li>
+						))}
+					</ul>
+				)}
+			</>
 		)}
 	</article>
 </BaseLayout>
 
-<script>
-	import { initGuestbookForm } from '../../lib/guestbook-form';
-	initGuestbookForm();
-</script>
-
 <style>
-	label {
-		display: block;
-		margin-bottom: 0.25rem;
-	}
-	input,
-	textarea {
-		display: block;
-		width: 100%;
-		padding: 0.35rem 0.6rem;
-		font: inherit;
-		background: var(--bg);
-		color: var(--fg);
-		border: 1px solid var(--border-strong);
-	}
-	input {
-		max-width: 20rem;
-	}
-	textarea {
-		resize: vertical;
-	}
-	button {
-		padding: 0.35rem 0.8rem;
-		font: inherit;
-		color: var(--bg);
-		background: var(--accent);
-		border: 1px solid var(--accent);
-		cursor: pointer;
-	}
-	button:hover {
-		background: var(--link-hover);
-		border-color: var(--link-hover);
-	}
-	button[aria-disabled='true'] {
-		opacity: 0.6;
-		cursor: default;
-	}
-	.counter {
-		display: block;
-		font-size: 0.9rem;
-		text-align: right;
-	}
-	.error {
-		margin: 0.75rem 0 0;
-		font-weight: bold;
-	}
-	.error:empty {
-		margin: 0;
-	}
 	.entries {
 		margin: 0;
 		padding: 0;
@@ -127,10 +63,5 @@ const entries = await getGuestbookEntries();
 	}
 	.entry-message {
 		margin: 0;
-	}
-	@media print {
-		form {
-			display: none;
-		}
 	}
 </style>
