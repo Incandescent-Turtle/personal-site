@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "dev:backend": "astro build && wrangler d1 migrations apply guestbook --local && wrangler pages dev dist --binding IP_SALT=local --binding SITE_ENV=dev",
+    "dev:backend": "npm run db:local && astro build && wrangler pages dev dist --binding IP_SALT=local --binding SITE_ENV=dev",
+    "db:local": "wrangler d1 migrations apply guestbook --local && wrangler d1 execute guestbook --local --file scripts/seed.sql",
     "build": "astro build",
     "check": "astro check",
     "spell": "cspell --no-progress",

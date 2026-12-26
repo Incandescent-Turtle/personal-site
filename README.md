@@ -227,7 +227,9 @@ Any page in `src/dev/` shows up at `/dev/<file name>` in `npm run dev`, and neve
 npm run dev:backend
 ```
 
-This builds the site, sets up a database on your computer, and starts both. It never touches the real database. Page changes need a restart to show up.
+This sets up a local database with some sample entries. The site gets built, and everything runs.
+
+The guestbook uses the local database for entries displayed in dev mode.
 
 ### Discord
 

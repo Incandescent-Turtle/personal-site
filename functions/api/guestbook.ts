@@ -1,14 +1,12 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { type DiscordEnv, postEntry, postSpam } from '../lib/discord-messages';
-import { type Entry, STATUS, type Spam } from '../lib/entries';
+import { type Entry, MAX_MESSAGE, MAX_NAME, STATUS, type Spam, getApprovedEntries } from '../lib/entries';
 
 interface Context {
 	request: Request;
 	env: DiscordEnv & { DB: D1Database; IP_SALT: string };
 }
 
-const MAX_NAME = 50;
-const MAX_MESSAGE = 100;
 const MAX_SPAM_FIELD = 1000;
 // Each IP can submit MAX_PER_IP entries every IP_WINDOW_HOURS
 const MAX_PER_IP = 3;
@@ -16,11 +14,8 @@ const IP_WINDOW_HOURS = 24;
 
 // Approved entries, fetched when the site builds (public endpoint)
 export async function onRequestGet({ env }: Pick<Context, 'env'>): Promise<Response> {
-	const { results } = await env.DB.prepare(
-		`SELECT id, name, message, created_at AS createdAt
-		FROM entries WHERE status = ? ORDER BY created_at DESC, id DESC`,
-	).bind(STATUS.approved).all();
-	return Response.json(results, { headers: { 'Cache-Control': 'no-store' } });
+	const headers = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+	return Response.json(await getApprovedEntries(env.DB), { headers });
 }
 
 // Form submissions, saved as pending until approved
@@ -30,7 +25,7 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 
 	// Trimming and collapsing whitespace
 	const field = (key: string) => String(form.get(key) ?? '').replace(/\s+/g, ' ').trim();
-	// Send user to a "thank you" page to explain the wait (as client-side it is JS free)
+	// Send user to a "thank you" page to explain the wait (works without client-side JS too)
 	const thanks = new Response(null, { status: 303, headers: { Location: '/guestbook/thanks/' } });
 
 	const name = field('name');

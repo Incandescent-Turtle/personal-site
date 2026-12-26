@@ -32,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			Since I will be displaying research content here, I have built in LaTeX rendering into the markdown files with <Link href="https://katex.org">KaTeX</Link>. And for code snippets we have <Link href="https://shiki.style">Shiki</Link>.
 		</p>
 		<p>
-			With Astro, we generate a static site. So the KaTeX rendering and codeblocks, and the blog/research/project pages in general, are rendered into HTML/CSS during build time. So the only JS that runs client side is the search function and the theme picker.
+			With Astro, we generate a static site. So the KaTeX rendering and codeblocks, and the blog/research/project pages in general, are rendered into HTML/CSS during build time. So the only JS that runs client side is the search function, the theme picker, the disable-CSS button, and some optional polish guestbook form (guestbook works with JS too!).
 		</p>
 		<p>
 			When you share a link to this site on socials, a little preview image will come up along with a title and description. That preview image is drawn by the site itself, automatically! Every page gets its own card at build time, with its title pulled straight from the page and its colours pulled straight from the stylesheet, so it matches the light-mode site. So when I write a new post, its card just...shows up. Here is the one for <Link href="/projects/helios/">Helios</Link>:
@@ -54,6 +54,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 		<p>
 			The <Link href="https://github.com/Incandescent-Turtle/personal-site">source code</Link> is on
 			GitHub, and new features get logged in the <Link href="/changelog">changelog</Link>.
+		</p>
+		<p>
+			There is also a <Link href="/guestbook">guestbook</Link> for people to note their visit with a message! I review all comments and then they get automatically added to the site! No JS required client-side, and pages are still served statically.
 		</p>
 
 		<h2>Design</h2>
@@ -78,7 +81,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			Pages are built to work with a keyboard, a screen reader, or a printer (posts should print out as if it were a normal document), and I run them through <Link href="https://developer.chrome.com/docs/lighthouse">Lighthouse</Link> to check all the webpages for compliance (this is built into the repository, and runs with just one command). It is also colourblind friendly!
 		</p>
 		<p>
-			The site also works a-okay without javascript. You just lose the forest theme and the search functions.
+			The site also works a-okay without javascript. You just lose the forest theme, the search functions, the disable-CSS button, and the guestbook's character counter and on-page errors (I'll instead send you to a new page explaining the error!).
 		</p>
 	</article>
 </BaseLayout>
