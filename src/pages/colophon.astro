@@ -32,7 +32,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 			Since I will be displaying research content here, I have built in LaTeX rendering into the markdown files with <Link href="https://katex.org">KaTeX</Link>. And for code snippets we have <Link href="https://shiki.style">Shiki</Link>.
 		</p>
 		<p>
-			With Astro, we generate a static site. So the KaTeX rendering and codeblocks, and the blog/research/project pages in general, are rendered into HTML/CSS during build time. So the only JS that runs client side is the search function, the theme picker, the disable-CSS button, and some optional polish guestbook form (guestbook works with JS too!).
+			With Astro, we generate a static site. So the KaTeX rendering and codeblocks, and the blog/research/project pages in general, are rendered into HTML/CSS during build time. So the only JS that runs client side is the search function, the theme picker, the disable-CSS button, and some optional polish for the guestbook form (the guestbook works without JS too!).
 		</p>
 		<p>
 			When you share a link to this site on socials, a little preview image will come up along with a title and description. That preview image is drawn by the site itself, automatically! Every page gets its own card at build time, with its title pulled straight from the page and its colours pulled straight from the stylesheet, so it matches the light-mode site. So when I write a new post, its card just...shows up. Here is the one for <Link href="/projects/helios/">Helios</Link>:

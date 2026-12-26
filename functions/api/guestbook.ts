@@ -55,20 +55,23 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 
 	// Rate limiting
 	await forgetOldIps(env.DB);
-	if ((await countFromIp(env.DB, ipHash)) >= MAX_PER_IP) {
-		return new Response('Too many messages. Please try again later.', { status: 429 });
-	}
-
 	const entry = await saveEntry(env.DB, name, message, ipHash);
+	if (!entry) return new Response('Too many messages. Please try again later.', { status: 429 });
+
 	await postEntry(env, entry, STATUS.pending).catch((error) => console.error(`Entry ${entry.id} not sent to Discord`, error));
 	return thanks;
 }
 
-async function saveEntry(db: D1Database, name: string, message: string, ipHash: string): Promise<Entry> {
-	const row = await db.prepare('INSERT INTO entries (name, message, ip_hash) VALUES (?, ?, ?) RETURNING id')
-		.bind(name, message, ipHash)
-		.first<{ id: number }>();
-	return { id: row!.id, name, message };
+// Returns null if the IP is over the limit
+async function saveEntry(db: D1Database, name: string, message: string, ipHash: string): Promise<Entry | null> {
+	return db.prepare(`
+		INSERT INTO entries (name, message, ip_hash)
+		SELECT ?, ?, ?
+		WHERE (SELECT COUNT(*) FROM entries WHERE ip_hash = ?) < ?
+		RETURNING id, name, message
+	`)
+		.bind(name, message, ipHash, ipHash, MAX_PER_IP)
+		.first<Entry>();
 }
 
 async function saveSpam(db: D1Database, spam: Spam): Promise<void> {
@@ -83,13 +86,6 @@ async function forgetOldIps(db: D1Database): Promise<void> {
 	await db.prepare(
 		'UPDATE entries SET ip_hash = NULL WHERE ip_hash IS NOT NULL AND created_at < unixepoch() - ?',
 	).bind(IP_WINDOW_HOURS * 3600).run();
-}
-
-async function countFromIp(db: D1Database, ipHash: string): Promise<number> {
-	const count = await db.prepare('SELECT COUNT(*) AS count FROM entries WHERE ip_hash = ?')
-		.bind(ipHash)
-		.first<number>('count');
-	return count ?? 0;
 }
 
 async function hashIp(ip: string, salt: string): Promise<string> {

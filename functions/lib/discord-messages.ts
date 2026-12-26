@@ -72,7 +72,12 @@ async function sendDiscordRequest(env: DiscordEnv, method: string, path: string,
 	if (!env.DISCORD_BOT_TOKEN) throw new Error('DISCORD_BOT_TOKEN is not set');
 	const response = await fetch(`https://discord.com/api/v10${path}`, {
 		method,
-		headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'Content-Type': 'application/json' },
+		headers: {
+			Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`,
+			'Content-Type': 'application/json',
+			// Discord can block bots that don't send this, in this format
+			'User-Agent': 'DiscordBot (https://rorymax.ca, 1.0)',
+		},
 		body: body && JSON.stringify(body),
 		signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
 	});

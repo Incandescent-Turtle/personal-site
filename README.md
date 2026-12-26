@@ -254,11 +254,13 @@ New entries are posted in a Discord channel, and approved or rejected with butto
 ### Setup
 
 1. Create a D1 database bound as `DB`, and run migrations
-2. Create a Discord app
-3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings and deploy:
+2. Create a Discord app, and add its bot to the server. Create the categories and channels from `discord.json`, where the bot can view and send messages
+3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings:
    - Secret: `IP_SALT` (any long random text), `DISCORD_BOT_TOKEN`, `DEPLOY_HOOK_URL`
    - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for previews), `GUESTBOOK_URL` (`https://rorymax.ca/api/guestbook`)
-4. Set the Discord app's Interactions Endpoint URL to the site's discord endpoint (`https://rorymax.ca/api/discord, and register the `/guestbook` command through Discord's API
+4. Deploy with the guestbook closed (see above). The build gets entries from the live API, which doesn't exist until this first deploy
+5. Set the Discord app's Interactions Endpoint URL to `https://rorymax.ca/api/discord`, and register the `/guestbook` command through Discord's API
+6. Open the guestbook, and deploy again
 
 ## RSS feed
 

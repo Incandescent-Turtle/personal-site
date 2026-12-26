@@ -83,12 +83,53 @@ function handleButtonClick(context: Context, interaction: ButtonClick): Response
 	}
 
 	context.waitUntil(
-		moveEntry(env, id, from, to, interaction.message).catch((error) => {
+		moveEntry(env, interaction, id, from, to).catch((error) => {
 			console.error(error);
 			return sendPrivateReply(env, interaction, `Something went wrong: ${error.message}`);
 		}),
 	);
 	return Response.json({ type: ACKNOWLEDGE });
+}
+
+// Changes an entry's status, and moves its message to the matching channel
+async function moveEntry(env: Env, click: ButtonClick, id: number, from: Status, to: Status): Promise<void> {
+	const reply = (text: string) => succeeds(sendPrivateReply(env, click, text));
+
+	// 1. Change the status
+	const entry = await setStatus(env.DB, id, from, to);
+	if (!entry) {
+		await reply('This entry was already moved.');
+		return;
+	}
+
+	// 2. Post it in the new channel, or undo step 1 so the button can be clicked again
+	const posted = await succeeds(postEntry(env, entry, to));
+	if (!posted) {
+		await setStatus(env.DB, id, to, from);
+		await reply("The entry couldn't be posted in its new channel, so it wasn't moved. Please try again.");
+		return;
+	}
+
+	// 3. Rebuild the site, if this changes what it shows
+	if (from === STATUS.approved || to === STATUS.approved) {
+		const rebuilt = await succeeds(rebuildSite(env));
+		if (!rebuilt) await reply('The entry was moved, but the site rebuild failed. Redeploy it from Cloudflare.');
+	}
+
+	// 4. Delete the old message
+	const deleted = await succeeds(deleteMessage(env, click.message.channel_id, click.message.id));
+	if (!deleted) await reply("The entry was moved, but this old message couldn't be deleted. Delete it by hand.");
+}
+
+// Waits for a step to finish, and returns whether it worked. Errors are logged
+async function succeeds(step: Promise<unknown>): Promise<boolean> {
+	try {
+		await step;
+		return true;
+	} catch (error) {
+		console.error(error);
+		return false;
+	}
 }
 
 function privateReply(content: string): Response {
@@ -97,32 +138,6 @@ function privateReply(content: string): Response {
 
 function replaceButtons(components: object[]): Response {
 	return Response.json({ type: UPDATE_MESSAGE, data: { components } });
-}
-
-// Changes an entry's status, and moves its message to the matching channel
-async function moveEntry(
-	env: Env,
-	id: number,
-	from: Status,
-	to: Status,
-	oldMessage: ButtonClick['message'],
-): Promise<void> {
-	const entry = await setStatus(env.DB, id, from, to);
-	if (!entry) throw new Error('This entry was already moved.');
-
-	try {
-		await postEntry(env, entry, to);
-	} catch (error) {
-		// Undo! The button can be clicked again
-		await setStatus(env.DB, id, to, from);
-		throw error;
-	}
-
-	try {
-		await deleteMessage(env, oldMessage.channel_id, oldMessage.id);
-	} finally {
-		if (from === STATUS.approved || to === STATUS.approved) await rebuildSite(env);
-	}
 }
 
 // Returns null if the entry's status is no longer "from", e.g. if the button was clicked twice
@@ -134,7 +149,7 @@ async function setStatus(db: D1Database, id: number, from: Status, to: Status): 
 
 async function rebuildSite(env: Env): Promise<void> {
 	const response = await fetch(env.DEPLOY_HOOK_URL, { method: 'POST', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-	if (!response.ok) throw new Error(`The entry was moved, but the site rebuild failed (${response.status}).`);
+	if (!response.ok) throw new Error(`The deploy hook returned ${response.status}`);
 }
 
 async function getCounts(db: D1Database): Promise<string> {
