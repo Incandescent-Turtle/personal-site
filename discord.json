@@ -1,0 +1,12 @@
+{
+	"categories": {
+		"live": "rorymax",
+		"dev": "dev-rorymax"
+	},
+	"channels": {
+		"pending": "incoming",
+		"approved": "approved",
+		"rejected": "rejected",
+		"spam": "spam"
+	}
+}

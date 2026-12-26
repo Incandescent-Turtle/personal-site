@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "dev:backend": "astro build && wrangler d1 migrations apply guestbook --local && wrangler pages dev dist --binding IP_SALT=local",
+    "dev:backend": "astro build && wrangler d1 migrations apply guestbook --local && wrangler pages dev dist --binding IP_SALT=local --binding SITE_ENV=dev",
     "build": "astro build",
     "check": "astro check",
     "spell": "cspell --no-progress",

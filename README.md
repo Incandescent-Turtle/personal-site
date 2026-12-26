@@ -229,6 +229,31 @@ npm run dev:backend
 
 This builds the site, sets up a database on your computer, and starts both. It never touches the real database. Page changes need a restart to show up.
 
+### Discord
+
+New entries are posted in a Discord channel, and approved or rejected with buttons (each asks for confirmation) that move them between channels:
+
+| Channel | What's in it | Buttons |
+|---|---|---|
+| `incoming` | waiting for approval | Approve, Reject |
+| `approved` | shown on the site | Remove |
+| `rejected` | rejected or removed | Approve |
+| `spam` | caught by the honeypot (a hidden field only bots fill in) | |
+
+- The site rebuilds when an entry is added to or removed from `approved`
+- The `/guestbook` command shows how many entries are in each channel
+- Only my account can use the buttons and command
+- Channel names are set in `discord.json`, with separate categories for the live site and local development
+
+### Setup
+
+1. Create a D1 database bound as `DB`, and run migrations
+2. Create a Discord app
+3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings and deploy:
+   - Secret: `IP_SALT` (any long random text), `DISCORD_BOT_TOKEN`, `DEPLOY_HOOK_URL`
+   - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for previews)
+4. Set the Discord app's Interactions Endpoint URL to the site's discord endpoint (`https://rorymax.ca/api/discord, and register the `/guestbook` command through Discord's API
+
 ## RSS feed
 
 An RSS feed is generated automatically at `/rss.xml` from everything in `src/content/blog/` (see `src/pages/rss.xml.js`). It is linked in `src/components/BaseHead.astro` so feed readers can pick it up automatically.

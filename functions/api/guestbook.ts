@@ -1,8 +1,10 @@
 import type { D1Database } from '@cloudflare/workers-types';
+import { type DiscordEnv, postEntry, postSpam } from '../lib/discord-messages';
+import { type Entry, STATUS, type Spam } from '../lib/entries';
 
 interface Context {
 	request: Request;
-	env: { DB: D1Database; IP_SALT: string };
+	env: DiscordEnv & { DB: D1Database; IP_SALT: string };
 }
 
 const MAX_NAME = 50;
@@ -16,8 +18,8 @@ const IP_WINDOW_HOURS = 24;
 export async function onRequestGet({ env }: Pick<Context, 'env'>): Promise<Response> {
 	const { results } = await env.DB.prepare(
 		`SELECT id, name, message, created_at AS createdAt
-		FROM entries WHERE status = 'approved' ORDER BY created_at DESC, id DESC`,
-	).all();
+		FROM entries WHERE status = ? ORDER BY created_at DESC, id DESC`,
+	).bind(STATUS.approved).all();
 	return Response.json(results, { headers: { 'Cache-Control': 'no-store' } });
 }
 
@@ -37,7 +39,9 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 
 	// Honeypot. Send thanks and save as spam
 	if (topic) {
-		await saveSpam(env.DB, [name, message, topic]);
+		const spam = { name, message, topic };
+		await saveSpam(env.DB, spam);
+		await postSpam(env, spam).catch((error) => console.error('Spam not sent to Discord', error));
 		return thanks;
 	}
 
@@ -56,19 +60,22 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
 		return new Response('Too many messages. Please try again later.', { status: 429 });
 	}
 
-	await saveEntry(env.DB, name, message, ipHash);
+	const entry = await saveEntry(env.DB, name, message, ipHash);
+	await postEntry(env, entry, STATUS.pending).catch((error) => console.error(`Entry ${entry.id} not sent to Discord`, error));
 	return thanks;
 }
 
-async function saveEntry(db: D1Database, name: string, message: string, ipHash: string): Promise<void> {
-	await db.prepare('INSERT INTO entries (name, message, ip_hash) VALUES (?, ?, ?)')
+async function saveEntry(db: D1Database, name: string, message: string, ipHash: string): Promise<Entry> {
+	const row = await db.prepare('INSERT INTO entries (name, message, ip_hash) VALUES (?, ?, ?) RETURNING id')
 		.bind(name, message, ipHash)
-		.run();
+		.first<{ id: number }>();
+	return { id: row!.id, name, message };
 }
 
-async function saveSpam(db: D1Database, fields: [name: string, message: string, topic: string]): Promise<void> {
+async function saveSpam(db: D1Database, spam: Spam): Promise<void> {
+	const fields = [spam.name, spam.message, spam.topic].map((value) => value.slice(0, MAX_SPAM_FIELD));
 	await db.prepare('INSERT INTO spam (name, message, topic) VALUES (?, ?, ?)')
-		.bind(...fields.map((value) => value.slice(0, MAX_SPAM_FIELD)))
+		.bind(...fields)
 		.run();
 }
 

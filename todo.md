@@ -22,3 +22,4 @@
 
 ## Other
 - site statistics -- how many blogs, pages, etc
+- use a named type/constants for `variant` in `ArticleLayout.astro` instead of raw strings (like `ACTIONS` in `functions/lib/discord-buttons.ts`)
