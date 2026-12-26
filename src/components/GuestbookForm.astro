@@ -11,10 +11,11 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 		<input id="message" name="message" type="text" required maxlength={MAX_MESSAGE} autocomplete="off" placeholder="leave a note" />{' '}
 		<button type="submit">Sign</button>
 	</p>
-	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off -->
+	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off.
+		The data attributes tell 1Password, LastPass and Bitwarden to skip it -->
 	<p hidden>
 		<label for="topic">Leave this empty</label>
-		<input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off" />
+		<input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
 	</p>
 	<p class="counter" data-counter hidden></p>
 	<p class="error" role="alert" data-error></p>

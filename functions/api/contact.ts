@@ -22,7 +22,9 @@ export async function onRequestPost({ request, env, waitUntil }: Context): Promi
 
 	// Honeypot. Only logged in Discord
 	if (honeypot) {
-		await postContactSpam(env, contact, honeypot).catch((error) => console.error('Spam not sent to Discord', error));
+		waitUntil(
+			postContactSpam(env, contact, honeypot).catch((error) => console.error('Spam not sent to Discord', error)),
+		);
 		return thanks;
 	}
 

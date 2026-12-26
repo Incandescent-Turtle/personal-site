@@ -177,7 +177,8 @@ function replaceButtons(components: object[]): Response {
 
 // Returns null if the entry's status is no longer "from", e.g. if the button was clicked twice
 async function setStatus(db: D1Database, id: number, from: Status, to: Status): Promise<Entry | null> {
-	return db.prepare('UPDATE entries SET status = ? WHERE id = ? AND status = ? RETURNING id, name, message')
+	// Also marks it as sent, because a clicked button means it is on Discord
+	return db.prepare('UPDATE entries SET status = ?, sent = 1 WHERE id = ? AND status = ? RETURNING id, name, message')
 		.bind(to, id, from)
 		.first<Entry>();
 }

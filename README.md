@@ -249,6 +249,16 @@ npm run dev:all
 
 This sets up a local database with some sample entries, and runs the API at `localhost:8788` next to `npm run dev`, which gets its entries from there and sends the form there. `npm run dev:backend` runs just the backend.
 
+### Database changes
+
+Run migrations with:
+
+```sh
+npm run db:local
+npm run db:staging
+npm run db:live
+```
+
 ### Closing the guestbook
 
 Set `guestbookOpen` to `false` in `site-settings.json` and deploy. The page then only says that the guestbook is closed, the footer link is gone, and the API refuses new messages. Nothing is deleted, and entries can still be approved or removed from Discord.
