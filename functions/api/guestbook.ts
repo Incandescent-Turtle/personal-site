@@ -2,13 +2,14 @@ import type { D1Database } from '@cloudflare/workers-types';
 import { guestbookOpen } from '../../site-settings.json';
 import type { DiscordEnv } from '../lib/discord-messages';
 import { MAX_MESSAGE, MAX_NAME, type Spam, getApprovedEntries } from '../lib/entries';
+import { type AssetsEnv, formError } from '../lib/form-error';
 import { readLine } from '../lib/form';
 import { MAX_PER_IP, forgetOldIps, hashIp } from '../lib/rate-limit';
 import { sendUnsentEntries, sendUnsentSpam } from '../lib/unsent';
 
 interface Context {
 	request: Request;
-	env: DiscordEnv & { DB: D1Database; IP_SALT: string };
+	env: DiscordEnv & AssetsEnv & { DB: D1Database; IP_SALT: string };
 	waitUntil: (promise: Promise<unknown>) => void;
 }
 
@@ -23,10 +24,10 @@ export async function onRequestGet({ env }: Pick<Context, 'env'>): Promise<Respo
 
 // Form submissions, saved as pending until approved
 export async function onRequestPost({ request, env, waitUntil }: Context): Promise<Response> {
-	if (!guestbookOpen) return new Response('The guestbook is closed right now.', { status: 403 });
+	if (!guestbookOpen) return formError(request, env, 'The guestbook is closed right now.', 403);
 
 	const form = await request.formData().catch(() => null);
-	if (!form) return new Response('Invalid form.', { status: 400 });
+	if (!form) return formError(request, env, 'Invalid form.', 400);
 
 	const name = readLine(form, 'name');
 	const message = readLine(form, 'message');
@@ -42,13 +43,13 @@ export async function onRequestPost({ request, env, waitUntil }: Context): Promi
 	}
 
 	const problem = findProblem(name, message);
-	if (problem) return new Response(problem, { status: 400 });
+	if (problem) return formError(request, env, problem, 400);
 
 	// Rate limiting
 	const ipHash = await hashIp(request, env.IP_SALT);
 	await forgetOldIps(env.DB, 'entries');
 	const saved = await saveEntry(env.DB, name, message, ipHash);
-	if (!saved) return new Response('Too many entries. Please try again tomorrow.', { status: 429 });
+	if (!saved) return formError(request, env, 'Too many entries. Please try again tomorrow.', 429);
 
 	// If Discord is down, the entry stays unsent, and is tried again with the next one or by the /guestbook command
 	waitUntil(sendUnsentEntries(env));

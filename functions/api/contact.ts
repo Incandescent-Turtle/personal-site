@@ -1,20 +1,21 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { type ContactMessage, MAX_LENGTH } from '../lib/contact';
 import { type DiscordEnv, postContactSpam } from '../lib/discord-messages';
+import { type AssetsEnv, formError } from '../lib/form-error';
 import { readLine, readParagraphs } from '../lib/form';
 import { MAX_PER_IP, forgetOldIps, hashIp } from '../lib/rate-limit';
 import { sendUnsentMessages } from '../lib/unsent';
 
 interface Context {
 	request: Request;
-	env: DiscordEnv & { DB: D1Database; IP_SALT: string };
+	env: DiscordEnv & AssetsEnv & { DB: D1Database; IP_SALT: string };
 	waitUntil: (promise: Promise<unknown>) => void;
 }
 
 // Contact form submissions, saved and sent to Discord
 export async function onRequestPost({ request, env, waitUntil }: Context): Promise<Response> {
 	const form = await request.formData().catch(() => null);
-	if (!form) return new Response('Invalid form.', { status: 400 });
+	if (!form) return formError(request, env, 'Invalid form.', 400);
 
 	const contact = readContactMessage(form);
 	const honeypot = readLine(form, 'reason');
@@ -29,12 +30,12 @@ export async function onRequestPost({ request, env, waitUntil }: Context): Promi
 	}
 
 	const problem = findProblem(contact);
-	if (problem) return new Response(problem, { status: 400 });
+	if (problem) return formError(request, env, problem, 400);
 
 	const ipHash = await hashIp(request, env.IP_SALT);
 	await forgetOldIps(env.DB, 'contact_messages');
 	const saved = await saveMessage(env.DB, contact, ipHash);
-	if (!saved) return new Response('Too many messages. Please try again tomorrow.', { status: 429 });
+	if (!saved) return formError(request, env, 'Too many messages. Please try again tomorrow.', 429);
 
 	// If Discord is down, the message stays unsent, and is tried again with the next one or by the /contact command
 	waitUntil(sendUnsentMessages(env));

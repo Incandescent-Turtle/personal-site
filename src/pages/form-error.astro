@@ -1,0 +1,15 @@
+---
+import { DEFAULT_PROBLEM } from '../../functions/lib/form-error';
+import Link from '../components/Link.astro';
+import { AUTHOR } from '../consts';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title={`Not sent — ${AUTHOR}`} description="Your message was not sent." noindex>
+	<article class="prose">
+		<h1>That didn't send</h1>
+		<p><strong>{DEFAULT_PROBLEM}</strong></p>
+		<p>Your browser's back button should take you back to what you wrote.</p>
+		<p>Or start over: <Link href="/guestbook">guestbook</Link> or <Link href="/contact">contact form</Link>.</p>
+	</article>
+</BaseLayout>
