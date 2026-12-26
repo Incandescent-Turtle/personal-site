@@ -38,6 +38,9 @@ export default defineConfig({
 			filter: (page) => !getNoindexPages().includes(`${decodeURI(new URL(page).pathname)}index.html`),
 		}),
 	],
+	vite: {
+		server: { proxy: { '/api': 'http://localhost:8788' } },
+	},
 	markdown: {
 		processor: unified({
 			remarkPlugins: [remarkMath],

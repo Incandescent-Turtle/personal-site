@@ -221,15 +221,15 @@ Any page in `src/dev/` shows up at `/dev/<file name>` in `npm run dev`, and neve
 
 `/api/guestbook` saves submissions to a D1 database as `pending`, and returns the approved ones.
 
-`npm run dev` only runs the pages. To run the site with the backend, at `localhost:8788`:
+The guestbook page fetches the approved entries from `GUESTBOOK_URL` when the site builds. On Cloudflare, the build fails if it can't. In dev, the guestbook would just be empty.
+
+`npm run dev` only runs the pages. To use the guestbook locally, run the backend too:
 
 ```sh
-npm run dev:backend
+npm run dev:all
 ```
 
-This sets up a local database with some sample entries. The site gets built, and everything runs.
-
-The guestbook uses the local database for entries displayed in dev mode.
+This sets up a local database with some sample entries, and runs the API at `localhost:8788` next to `npm run dev`, which gets its entries from there and sends the form there. `npm run dev:backend` runs just the backend.
 
 ### Discord
 
@@ -253,7 +253,7 @@ New entries are posted in a Discord channel, and approved or rejected with butto
 2. Create a Discord app
 3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings and deploy:
    - Secret: `IP_SALT` (any long random text), `DISCORD_BOT_TOKEN`, `DEPLOY_HOOK_URL`
-   - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for previews)
+   - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for previews), `GUESTBOOK_URL` (`https://rorymax.ca/api/guestbook`)
 4. Set the Discord app's Interactions Endpoint URL to the site's discord endpoint (`https://rorymax.ca/api/discord, and register the `/guestbook` command through Discord's API
 
 ## RSS feed
