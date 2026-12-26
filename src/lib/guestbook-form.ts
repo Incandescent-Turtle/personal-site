@@ -2,7 +2,7 @@
 // Without JS, the form still submits normally -- these are optional polish for users with JS!
 export function initGuestbookForm() {
 	const formEl = document.querySelector<HTMLFormElement>('[data-guestbook-form]')!;
-	const textareaEl = formEl.querySelector('textarea')!;
+	const messageEl = formEl.querySelector<HTMLInputElement>('[name="message"]')!;
 	const counterEl = formEl.querySelector<HTMLElement>('[data-counter]')!;
 	const errorEl = formEl.querySelector<HTMLElement>('[data-error]')!;
 	const buttonEl = formEl.querySelector('button')!;
@@ -15,9 +15,9 @@ export function initGuestbookForm() {
 	};
 
 	const updateCounter = () => {
-		counterEl.textContent = `${textareaEl.value.length} / ${textareaEl.maxLength}`;
+		counterEl.textContent = `${messageEl.value.length} / ${messageEl.maxLength}`;
 	};
-	textareaEl.addEventListener('input', updateCounter);
+	messageEl.addEventListener('input', updateCounter);
 	updateCounter();
 	counterEl.hidden = false;
 

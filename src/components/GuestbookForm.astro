@@ -3,21 +3,20 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 ---
 
 <form method="post" action="/api/guestbook" data-guestbook-form>
-	<p>
-		<label for="name">Name</label>{' '}
-		<input id="name" name="name" type="text" required maxlength={MAX_NAME} autocomplete="name" />
-	</p>
-	<p>
-		<label for="message">Message <span class="muted">(up to {MAX_MESSAGE} characters)</span></label>{' '}
-		<textarea id="message" name="message" rows="3" required maxlength={MAX_MESSAGE}></textarea>{' '}
-		<span class="counter muted" data-counter hidden></span>
+	<p class="line">
+		<span class="today" aria-hidden="true">Today</span>{' '}
+		<label for="name" class="sr-only">Your name</label>{' '}
+		<input id="name" name="name" type="text" required maxlength={MAX_NAME} autocomplete="name" placeholder="your name" />{' '}
+		<label for="message" class="sr-only">Your message (up to {MAX_MESSAGE} characters)</label>{' '}
+		<input id="message" name="message" type="text" required maxlength={MAX_MESSAGE} autocomplete="off" placeholder="leave a note" />{' '}
+		<button type="submit">Sign</button>
 	</p>
 	<!-- Honeypot: only bots fill this in. "hidden" keeps it out of sight even with CSS off -->
 	<p hidden>
 		<label for="topic">Leave this empty</label>
 		<input id="topic" name="topic" type="text" tabindex="-1" autocomplete="off" />
 	</p>
-	<button type="submit">Sign the guestbook</button>
+	<p class="counter" data-counter hidden></p>
 	<p class="error" role="alert" data-error></p>
 </form>
 
@@ -27,28 +26,49 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 </script>
 
 <style>
-	label {
-		display: block;
-		margin-bottom: 0.25rem;
+	/* The next blank line in the book, using its --columns */
+	form {
+		padding: 0.5rem 0.75rem;
 	}
-	input,
-	textarea {
-		display: block;
-		width: 100%;
-		padding: 0.35rem 0.6rem;
-		font: inherit;
-		background: var(--bg);
-		color: var(--fg);
-		border: 1px solid var(--border-strong);
+	p {
+		margin: 0;
+	}
+	.line {
+		display: grid;
+		grid-template-columns: var(--columns) auto;
+		align-items: baseline;
+		gap: 0.5rem 0.75rem;
+	}
+	.today,
+	.counter {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		color: var(--muted);
 	}
 	input {
-		max-width: 20rem;
+		width: 100%;
+		min-width: 0;
+		padding: 0.15rem 0;
+		font: inherit;
+		color: var(--fg);
+		background: none;
+		border: none;
+		border-bottom: 1px solid var(--border-strong);
+		border-radius: 0;
 	}
-	textarea {
-		resize: vertical;
+	input::placeholder {
+		color: var(--muted);
+		font-style: italic;
+		opacity: 1;
+	}
+	#name {
+		font-weight: bold;
+	}
+	#name::placeholder {
+		font-weight: normal;
 	}
 	button {
-		padding: 0.35rem 0.8rem;
+		padding: 0.2rem 0.8rem;
 		font: inherit;
 		color: var(--bg);
 		background: var(--accent);
@@ -64,16 +84,23 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 		cursor: default;
 	}
 	.counter {
-		display: block;
-		font-size: 0.9rem;
+		margin-top: 0.25rem;
 		text-align: right;
 	}
 	.error {
-		margin: 0.75rem 0 0;
 		font-weight: bold;
 	}
-	.error:empty {
-		margin: 0;
+	@media (max-width: 36rem) {
+		.line {
+			grid-template-columns: var(--columns);
+		}
+		#message {
+			grid-column: 1 / -1;
+		}
+		button {
+			grid-column: 1 / -1;
+			justify-self: end;
+		}
 	}
 	@media print {
 		form {

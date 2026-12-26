@@ -15,53 +15,71 @@ const entries = guestbookOpen ? await getGuestbookEntries() : [];
 		{!guestbookOpen && <p>The guestbook is closed right now. Please check back later!</p>}
 		{guestbookOpen && (
 			<>
-				<p>Hi! Thanks for checking out the site. Sign the guestbook with a message to say you were here!</p>
+				<p>Hi! Thanks for checking out the site. Sign the guestbook before you go! Tell me what brought you here, what you liked, or just write "signed".</p>
 
-				<GuestbookForm />
-
-				<h2>Entries</h2>
-				{entries.length === 0 && <p>No entries yet. Leave a message to start the guestbook.</p>}
-				{entries.length > 0 && (
-					<ul class="entries" role="list">
-						{entries.map(({ name, message, createdAt }) => (
-							<li>
-								<p class="entry-header">
+				<div class="book">
+					<GuestbookForm />
+					{entries.length === 0 && <p class="empty">It's quiet in here...be the first to sign!</p>}
+					{entries.length > 0 && (
+						<ul class="entries" role="list" aria-label="Guestbook entries">
+							{entries.map(({ name, message, createdAt }) => (
+								<li>
+									<span class="date"><FormattedDate date={new Date(createdAt * 1000)} /></span>{' '}
 									<strong>{name}</strong>{' '}
-									<span class="muted"><FormattedDate date={new Date(createdAt * 1000)} /></span>
-								</p>
-								<p class="entry-message">{message}</p>
-							</li>
-						))}
-					</ul>
-				)}
+									<span class="message">{message}</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
 			</>
 		)}
 	</article>
 </BaseLayout>
 
 <style>
+	.book {
+		/* Date, name, message. The form lines up with these too */
+		--columns: 5.5rem 10rem 1fr;
+		font-family: var(--font-serif);
+		background: var(--code-bg);
+		border: 1px solid var(--border);
+	}
 	.entries {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	.entries li {
-		padding: 0.75rem 0;
+	li {
+		display: grid;
+		grid-template-columns: var(--columns);
+		align-items: baseline;
+		column-gap: 0.75rem;
+		padding: 0.3rem 0.75rem;
 		border-top: 1px solid var(--border);
 		overflow-wrap: anywhere;
 	}
-	.entry-header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0 1rem;
-		margin: 0;
+	strong {
+		/* The light theme's accent is too close to black at this size */
+		color: light-dark(#157a3c, var(--accent));
 	}
-	.entry-header .muted {
-		font-size: 0.9rem;
+	.date {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		color: var(--muted);
 	}
-	.entry-message {
+	.empty {
 		margin: 0;
+		padding: 0.3rem 0.75rem;
+		color: var(--muted);
+		border-top: 1px solid var(--border);
+	}
+	@media (max-width: 36rem) {
+		.book {
+			--columns: 5.5rem 1fr;
+		}
+		.message {
+			grid-column: 1 / -1;
+		}
 	}
 </style>
