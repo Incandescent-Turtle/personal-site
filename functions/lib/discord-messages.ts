@@ -6,7 +6,7 @@ import type { Entry, Spam, Status } from './entries';
 export interface DiscordEnv {
 	DISCORD_BOT_TOKEN: string;
 	DISCORD_SERVER_ID: string;
-	// Either dev or prod env
+	// Either dev or live
 	SITE_ENV: keyof typeof categories;
 	// Set by `npm run dev:backend`, which has no bot
 	SKIP_DISCORD?: string;

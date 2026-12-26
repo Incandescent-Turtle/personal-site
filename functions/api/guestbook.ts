@@ -30,13 +30,13 @@ export async function onRequestPost({ request, env, waitUntil }: Context): Promi
 
 	const name = readLine(form, 'name');
 	const message = readLine(form, 'message');
-	const topic = readLine(form, 'topic');
+	const honeypot = readLine(form, 'topic');
 	// Send user to a "thank you" page to explain the wait (works without client-side JS too)
 	const thanks = new Response(null, { status: 303, headers: { Location: '/guestbook/thanks/' } });
 
 	// Honeypot. Send thanks and save as spam
-	if (topic) {
-		await saveSpam(env.DB, { name, message, topic });
+	if (honeypot) {
+		await saveSpam(env.DB, { name, message, topic: honeypot });
 		waitUntil(sendUnsentSpam(env));
 		return thanks;
 	}

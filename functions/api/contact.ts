@@ -1,7 +1,7 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { type ContactMessage, MAX_LENGTH } from '../lib/contact';
 import { type DiscordEnv, postContactSpam } from '../lib/discord-messages';
-import { readLine } from '../lib/form';
+import { readLine, readParagraphs } from '../lib/form';
 import { MAX_PER_IP, forgetOldIps, hashIp } from '../lib/rate-limit';
 import { sendUnsentMessages } from '../lib/unsent';
 
@@ -49,11 +49,6 @@ function readContactMessage(form: FormData): ContactMessage {
 		affiliation: readLine(form, 'affiliation'),
 		message: readParagraphs(form, 'message'),
 	};
-}
-
-// Trims, but keeps line breaks. Browsers send them as \r\n, but count them as one character
-function readParagraphs(form: FormData, field: string): string {
-	return String(form.get(field) ?? '').replace(/\r\n?/g, '\n').trim();
 }
 
 // Returns what to tell the sender, or null if everything is fine

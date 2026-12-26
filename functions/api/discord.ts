@@ -1,5 +1,6 @@
 import type { D1Database } from '@cloudflare/workers-types';
 import { ACTIONS, confirmButtons, entryButtons, parseButtonId } from '../lib/discord-buttons';
+import { runCommand } from '../lib/discord-commands';
 import {
 	type DiscordEnv,
 	ONLY_VISIBLE_TO_ME,
@@ -9,7 +10,6 @@ import {
 	sendPrivateReply,
 } from '../lib/discord-messages';
 import { type Entry, STATUS, type Status } from '../lib/entries';
-import { sendUnsentEntries, sendUnsentMessages, sendUnsentSpam } from '../lib/unsent';
 
 interface Env extends DiscordEnv {
 	DB: D1Database;
@@ -70,11 +70,10 @@ export async function onRequestPost(context: Context): Promise<Response> {
 	return new Response('Not supported.', { status: 400 });
 }
 
-// /guestbook and /contact post what Discord missed, and reply with counts
 function handleCommand({ env, waitUntil }: Context, command: Command): Response {
 	// Posting can take longer than the 3 seconds Discord waits for a reply
 	waitUntil(
-		sendUnsentAndReply(env, command).catch((error) => {
+		runAndReply(env, command).catch((error) => {
 			console.error(error);
 			return sendPrivateReply(env, command, `Something went wrong: ${error.message}`);
 		}),
@@ -82,19 +81,8 @@ function handleCommand({ env, waitUntil }: Context, command: Command): Response 
 	return Response.json({ type: REPLY_LATER, data: { flags: ONLY_VISIBLE_TO_ME } });
 }
 
-async function sendUnsentAndReply(env: Env, command: Command): Promise<void> {
-	const reply = command.data.name === 'contact' ? await resendContactMessages(env) : await resendGuestbook(env);
-	await sendPrivateReply(env, command, reply);
-}
-
-async function resendContactMessages(env: Env): Promise<string> {
-	const justSent = await sendUnsentMessages(env);
-	return getContactCounts(env.DB, justSent);
-}
-
-async function resendGuestbook(env: Env): Promise<string> {
-	const [entries, spam] = await Promise.all([sendUnsentEntries(env), sendUnsentSpam(env)]);
-	return getGuestbookCounts(env.DB, entries + spam);
+async function runAndReply(env: Env, command: Command): Promise<void> {
+	await sendPrivateReply(env, command, await runCommand(env, command.data.name));
 }
 
 function handleButtonClick(context: Context, interaction: ButtonClick): Response {
@@ -186,35 +174,6 @@ async function setStatus(db: D1Database, id: number, from: Status, to: Status): 
 async function rebuildSite(env: Env): Promise<void> {
 	const response = await fetch(env.DEPLOY_HOOK_URL, { method: 'POST', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
 	if (!response.ok) throw new Error(`The deploy hook returned ${response.status}`);
-}
-
-async function getGuestbookCounts(db: D1Database, justSent: number): Promise<string> {
-	const { results } = await db.prepare('SELECT status, COUNT(*) AS count FROM entries GROUP BY status')
-		.all<{ status: Status; count: number }>();
-	const count = (status: Status) => results.find((row) => row.status === status)?.count ?? 0;
-	const spamCount = await db.prepare('SELECT COUNT(*) AS count FROM spam').first<number>('count');
-	const unsentCount = await db.prepare(
-		'SELECT (SELECT COUNT(*) FROM entries WHERE sent = 0) + (SELECT COUNT(*) FROM spam WHERE sent = 0) AS count',
-	).first<number>('count');
-	return [
-		`Pending: ${count(STATUS.pending)}`,
-		`Approved: ${count(STATUS.approved)}`,
-		`Rejected: ${count(STATUS.rejected)}`,
-		`Spam: ${spamCount} (caught by honeypot)`,
-		`Missed, sent just now: ${justSent}`,
-		`Still unsent: ${unsentCount}`,
-	].join('\n');
-}
-
-async function getContactCounts(db: D1Database, justSent: number): Promise<string> {
-	const counts = await db.prepare(
-		'SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE sent = 0) AS unsent FROM contact_messages',
-	).first<{ total: number; unsent: number }>();
-	return [
-		`Messages: ${counts?.total}`,
-		`Missed, sent just now: ${justSent}`,
-		`Still unsent: ${counts?.unsent}`,
-	].join('\n');
 }
 
 async function isFromDiscord(request: Request, body: string, publicKey: string): Promise<boolean> {
