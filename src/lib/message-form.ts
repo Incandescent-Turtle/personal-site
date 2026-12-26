@@ -7,11 +7,13 @@ export function initMessageForm() {
 	const errorEl = formEl.querySelector<HTMLElement>('[data-error]')!;
 	const buttonEl = formEl.querySelector('button')!;
 
+	const buttonText = buttonEl.textContent;
 	// Only marked as disabled, because actually disabling it would lose keyboard focus
 	let sending = false;
 	const setSending = (value: boolean) => {
 		sending = value;
 		buttonEl.setAttribute('aria-disabled', String(value));
+		buttonEl.textContent = value ? 'Sending...' : buttonText;
 	};
 
 	const updateCounter = () => {
