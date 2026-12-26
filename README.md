@@ -32,7 +32,9 @@ Cloudflare Pages deploys two branches automatically:
 Staging has its own database and Discord bot. To try commits on staging before they go live:
 
 ```sh
-git push origin main:staging   # local main to staging
+git push origin HEAD:staging   # current branch to staging
+git switch main
+git merge feat/my-feature
 git push origin main           # then live
 ```
 
