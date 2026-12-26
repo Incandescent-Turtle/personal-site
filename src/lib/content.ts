@@ -1,5 +1,4 @@
 import { type CollectionEntry, getCollection, getEntry } from 'astro:content';
-import type { ImageMetadata } from 'astro';
 import { getInternalPath } from './links';
 
 export type ContentCollection = 'blog' | 'projects' | 'research';
@@ -18,14 +17,6 @@ export function blogToListEntry(blog: BlogEntry) {
 		tags: blog.data.tags,
 		filters: { tag: blog.data.tags },
 	};
-}
-
-export interface CurrentWorkItem {
-	title: string;
-	description: string;
-	url?: string;
-	image?: ImageMetadata;
-	kind: 'project' | 'research' | 'custom';
 }
 
 export interface ActivityItem {
@@ -163,38 +154,10 @@ function sortNewestFirst(items: ActivityItem[]): ActivityItem[] {
 	return [...items].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 }
 
-export async function getHomepageData(): Promise<{
-	currentWork: CurrentWorkItem[];
-	activity: ActivityItem[];
-}> {
+export async function getHomepageData() {
 	const entry = await getEntry('site', 'site-data');
-	if (!entry) {
-		return { currentWork: [], activity: [] };
-	}
-
-	const currentWork: CurrentWorkItem[] = [];
-
-	for (const item of entry.data.homepage.currentWork) {
-		if ('title' in item) {
-			currentWork.push({ ...item, kind: 'custom' });
-			continue;
-		}
-
-		const ref = 'project' in item ? item.project : item.research;
-		const target = await getEntry(ref);
-		if (!target) throw new Error(`"${pageKey(ref)}" in src/content/site-data.yaml does not exist`);
-		assertNotHidden(target, 'src/content/site-data.yaml');
-
-		currentWork.push({
-			title: target.data.title,
-			description: target.data.description,
-			url: `/${target.collection}/${target.id}/`,
-			image: 'thumbnail' in target.data ? target.data.thumbnail : undefined,
-			kind: target.collection === 'projects' ? 'project' : 'research',
-		});
-	}
-
-	return { currentWork, activity: sortNewestFirst(entry.data.homepage.activity) };
+	if (!entry) throw new Error('src/content/site-data.yaml is missing');
+	return entry.data.homepage;
 }
 
 export async function getChangelog(): Promise<ActivityItem[]> {

@@ -1,17 +1,16 @@
 ---
-import { Image } from 'astro:assets';
-import ActivityList from '../components/ActivityList.astro';
-import EntryList from '../components/EntryList.astro';
-import Link from '../components/Link.astro';
-import { AUTHOR, AUTHOR_SHORT } from '../consts';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { blogToListEntry, getBlogs, getHomepageData } from '../lib/content';
+import { Image } from "astro:assets";
+import EntryList from "../components/EntryList.astro";
+import Link from "../components/Link.astro";
+import { AUTHOR, AUTHOR_SHORT } from "../consts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { blogToListEntry, getBlogs, getHomepageData } from "../lib/content";
 
-const { currentWork, activity } = await getHomepageData();
+const { portrait, highlights, photos } = await getHomepageData();
 const allBlogs = await getBlogs();
 const pinnedBlogs = allBlogs
 	.filter((blog) => blog.data.pinned)
-	.map((blog) => ({ ...blogToListEntry(blog), meta: 'pinned' }));
+	.map((blog) => ({ ...blogToListEntry(blog), meta: "pinned" }));
 const recentBlogs = allBlogs
 	.filter((blog) => !blog.data.pinned)
 	.slice(0, 5)
@@ -20,73 +19,106 @@ const homeBlogs = [...pinnedBlogs, ...recentBlogs];
 
 // Tells search engines who the site is about, and that both names are the same person
 const person = {
-	'@context': 'https://schema.org',
-	'@type': 'Person',
+	"@context": "https://schema.org",
+	"@type": "Person",
 	name: AUTHOR,
 	alternateName: AUTHOR_SHORT,
 	url: Astro.site,
-	jobTitle: 'Developer and Researcher',
-	affiliation: { '@type': 'CollegeOrUniversity', name: "Queen's University", url: 'https://www.queensu.ca/' },
-	sameAs: ['https://github.com/Incandescent-Turtle', 'https://www.linkedin.com/in/rory-mac/'],
+	jobTitle: "Developer and Researcher",
+	affiliation: {
+		"@type": "CollegeOrUniversity",
+		name: "Queen's University",
+		url: "https://www.queensu.ca/",
+	},
+	sameAs: [
+		"https://github.com/Incandescent-Turtle",
+		"https://www.linkedin.com/in/rory-mac/",
+	],
 };
 ---
 
-<BaseLayout title={`${AUTHOR} — Developer and Researcher`} description={`${AUTHOR_SHORT} is a developer and researcher studying Computer Science and Physics at Queen's University. Projects, research, and writing.`}>
-	<script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+<BaseLayout
+	title={`${AUTHOR} — Developer and Researcher`}
+	description={`${AUTHOR_SHORT} is a developer and researcher studying Computer Science and Physics at Queen's University. Projects, research, and writing.`}
+>
+	<script
+		type="application/ld+json"
+		is:inline
+		set:html={JSON.stringify(person)}
+	/>
 	<section class="intro">
+		{portrait && (
+			<figure class="portrait">
+				<Image src={portrait.image} alt={portrait.alt} width={200} height={200} fit="cover" densities={[1, 2]} loading="eager" />
+				<figcaption>{portrait.caption}</figcaption>
+			</figure>
+		)}
 		<h1>Hi, I'm Rory.</h1>
 		<p>
-			I'm {AUTHOR_SHORT}, or {AUTHOR} in full: a developer, researcher, entrepreneur, and language enthusiast.
-			Welcome to my corner of the internet.
+			I'm a developer, researcher, entrepreneur, and language enthusiast, studying computer science and physics at
+			Queen's University.
+		</p>
+		<p>
+			I've worked on a dark matter detector two kilometres underground and won an international fintech competition in
+			China. I've also been CTO of a Canadian startup since May 2025, and worked in French-speaking Nova Scotia studying
+			Acadien genealogy.
+		</p>
+		<p>
+			I also play guitar, make Minecraft mods, and learn languages. I
+			graduate in 2027 and I'm looking for work, so{" "}
+			<Link href="/contact">say hello</Link>.
 		</p>
 		<p class="intro-links">
-			<Link href="https://github.com/Incandescent-Turtle">
-				GitHub
-			</Link>{' '}
-			<span aria-hidden="true">·</span>{' '}
-			<Link href="https://www.linkedin.com/in/rory-mac/">
-				LinkedIn
-			</Link>{' '}
-			<span aria-hidden="true">·</span>{' '}
-			<Link href="/about">About</Link>
+			<Link href="/about">More about me</Link>{" "}
+			<span aria-hidden="true">·</span>{" "}
+			<Link href="https://github.com/Incandescent-Turtle">GitHub</Link>{" "}
+			<span aria-hidden="true">·</span>{" "}
+			<Link href="https://www.linkedin.com/in/rory-mac/">LinkedIn</Link>
 		</p>
 	</section>
+	<div class="work">
+		{highlights.length > 0 && (
+			<section class="home-section">
+				<h2>Some things I've worked on</h2>
+				<ul class="highlights">
+					{highlights.map(({ title, description, link, current }) => (
+						<li>
+							<strong>
+								{link ? <Link href={link}>{title}</Link> : title}.
+							</strong>{" "}
+							{description}
+							{current && <span class="muted"> (current)</span>}
+						</li>
+					))}
+				</ul>
+			</section>
+		)}
 
-	{currentWork.length > 0 && (
-		<section class="home-section">
-			<h2>Current work</h2>
-			<ul class="current-list">
-				{currentWork.map((item) => (
-					<li>
-						{item.image && (
-							<Image class="current-thumb" src={item.image} alt="" width={160} />
-						)}
-						<div>
-							{item.url ? (
-								<Link href={item.url}>
-									{item.title}
-								</Link>
-							) : (
-								<strong>{item.title}</strong>
-							)}
-							{item.description && <span> — {item.description}</span>}
-						</div>
-					</li>
+		{photos.length > 0 && (
+			<section class="home-section photos" aria-label="Photos">
+				{photos.map(({ image, alt, caption }) => (
+					<figure>
+						<Image
+							src={image}
+							alt={alt}
+							width={280}
+							height={210}
+							fit="cover"
+							densities={[1, 2]}
+						/>
+						<figcaption>{caption}</figcaption>
+					</figure>
 				))}
-			</ul>
-		</section>
-	)}
-
-	{activity.length > 0 && (
-		<section class="home-section">
-			<h2>Recent activity</h2>
-			<ActivityList items={activity} />
-		</section>
-	)}
+			</section>
+		)}
+	</div>
 
 	<section class="home-section">
 		<h2>
-			Blog posts <span class="all-link">(<Link href="/blog">all blog posts</Link>)</span>
+			Blog posts{" "}
+			<span class="all-link">
+				(<Link href="/blog">all blog posts</Link>)
+			</span>
 		</h2>
 		<EntryList entries={homeBlogs} emptyText="No blog posts yet." />
 	</section>
@@ -95,6 +127,11 @@ const person = {
 <style>
 	.intro {
 		max-width: var(--measure);
+	}
+	.portrait {
+		float: right;
+		width: 200px;
+		margin: 0 0 1rem 1.5rem;
 	}
 	.intro-links {
 		display: flex;
@@ -114,16 +151,42 @@ const person = {
 		font-weight: 400;
 		color: var(--muted);
 	}
-	.current-list {
+	.highlights {
 		margin: 0;
-		padding-left: 1.25rem;
+		padding: 0;
+		list-style: none;
 	}
-	.current-list li {
-		margin-bottom: 0.5rem;
+	.highlights li {
+		margin-bottom: 0.75rem;
 	}
-	.current-thumb {
-		width: 80px;
-		height: auto;
-		margin-bottom: 0.35rem;
+	.photos {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0.75rem;
+	}
+	.photos figure {
+		margin: 0;
+	}
+	.photos img {
+		width: 100%;
+	}
+	/* Photos go above the projects on wide screens, but are too tall for that on phones */
+	@media (min-width: 36.01rem) {
+		.work {
+			display: flex;
+			flex-direction: column;
+		}
+		.photos {
+			order: -1;
+		}
+	}
+	@media (max-width: 36rem) {
+		.portrait {
+			width: 110px;
+			margin-left: 1rem;
+		}
+		.photos {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

@@ -164,21 +164,23 @@ Links to other sites are checked at the end of each build too. They throw a warn
 
 ## Site data (`src/content/site-data.yaml`)
 
-For content that is meant to be manually changed/updated easily. A "recent activity" section, a changelog, that sort of thing. All in one file. It is the place to change site content. Nothing automatic here.
+For content that is meant to be manually changed/updated easily. The homepage highlights and photos, a changelog, that sort of thing. All in one file. It is the place to change site content. Nothing automatic here.
 
 ```yaml
 homepage:
-  currentWork:
-    - project: example-project-slug
-    - research: example-research-slug
-    - title: external project or smthn
-      description: Summary
-      url: https://optional-link.com  # optional
-      image: ../assets/FILENAME.png   # optional
-  activity:
-    - date: 2026-12-21
-      text: Started building rorymax.ca with Astro.
-      link: /blog/first-post/         # optional
+  portrait:                           # optional, photo beside the intro
+    image: ../assets/photos/me.jpg
+    alt: Describe the photo
+    caption: Shown under the photo
+  highlights:
+    - title: Some project
+      description: One plain sentence.
+      link: /projects/some-project/   # optional, can be another site
+      current: true                   # optional
+  photos:
+    - image: ../assets/photos/FILENAME.jpg
+      alt: Describe the photo
+      caption: Shown under the photo
 
 changelog:
   - date: 2026-12-22
@@ -186,7 +188,7 @@ changelog:
     link: /guestbook/                 # optional
 ```
 
-- `currentWork` can use project/research slugs from the content collection, or a custom item
+- Homepage photos are resized and cropped during the build, so the originals can be any size
 - `changelog` is shown on `/changelog`, and is for changes to the site itself that a visitor would notice
 - To add a new section, add it to the `site` collection in `src/content.config.ts`
 

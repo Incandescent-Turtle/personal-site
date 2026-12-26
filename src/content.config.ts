@@ -1,4 +1,4 @@
-import { defineCollection, reference } from 'astro:content';
+import { type SchemaContext, defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { PROJECT_STATUSES } from './consts';
@@ -78,12 +78,14 @@ const research = defineCollection({
 		}),
 });
 
-// dated list items, used for the homepage activity and the changelog
+// dated list items, used for the changelog
 const datedItem = z.object({
 	date: calendarDate,
 	text: z.string(),
 	link: z.string().optional(),
 });
+
+const captionedPhoto = (image: SchemaContext['image']) => z.object({ image: image(), alt: z.string(), caption: z.string() });
 
 // everything in src/content/site-data.yaml
 const site = defineCollection({
@@ -91,21 +93,18 @@ const site = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			homepage: z.object({
-				currentWork: z
+				portrait: captionedPhoto(image).optional(),
+				highlights: z
 					.array(
-						z.union([
-							z.object({ project: reference('projects') }),
-							z.object({ research: reference('research') }),
-							z.object({
-								title: z.string(),
-								description: z.string(),
-								url: z.string().optional(),
-								image: image().optional(),
-							}),
-						]),
+						z.object({
+							title: z.string(),
+							description: z.string(),
+							link: z.string().optional(),
+							current: z.boolean().default(false),
+						}),
 					)
 					.default([]),
-				activity: z.array(datedItem).default([]),
+				photos: z.array(captionedPhoto(image)).default([]),
 			}),
 			changelog: z.array(datedItem).default([]),
 		}),
