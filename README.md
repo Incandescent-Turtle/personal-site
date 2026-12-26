@@ -266,7 +266,7 @@ New entries are posted in a Discord channel, and approved or rejected with butto
 | `contact` | contact form messages | |
 
 - The site rebuilds when an entry is added to or removed from `approved`
-- The `/guestbook` command shows how many entries are in each channel
+- If Discord is down, entries are still saved. They are posted along with the next entry, or when I use the `/guestbook` command, which also shows how many entries there are
 - Only my account can use the buttons and commands
 - Channel names are set in `discord.json`, with separate categories for the live site and local development
 
