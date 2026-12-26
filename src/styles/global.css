@@ -1,18 +1,14 @@
 :root {
 	color-scheme: light dark;
 
-	--bg: light-dark(#faf8f4, #1d1b18);
-	--fg: light-dark(#1b1f1c, #ebe6da);
-	--muted: light-dark(#525953, #c2baab);
-	--border: light-dark(#dedad2, #3b3732);
-	--border-strong: light-dark(#7e847e, #857e72);
-	--code-bg: light-dark(#f1eee8, #26231f);
-	--accent: light-dark(#175a33, #8fc79b);
-	--link: var(--accent);
-	--link-visited: light-dark(#737069, #c6a9c4);
-	--link-visited-underline: light-dark(#c2beb5, #75627a);
-	--link-hover: light-dark(#26804d, #b5e0bd);
-	--measure: 680px;
+	--bg: light-dark(#ffffff, #161616);
+	--fg: light-dark(#111111, #dddddd);
+	--muted: light-dark(#595959, #a3a3a3);
+	--border: light-dark(#cccccc, #3d3d3d);
+	--accent: light-dark(#157a3c, #7fc48f);
+	--visited: light-dark(#6b3a7d, #c3a0d0);
+	--measure: 700px;
+	--page-padding: clamp(1rem, 4vw, 3rem);
 	--font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	--font-serif: 'Charter', 'Bitstream Charter', 'Iowan Old Style', 'Noto Serif', 'Sitka',
 		'Sitka Text', 'Cambria', Georgia, 'Liberation Serif', serif;
@@ -32,15 +28,11 @@
 		color-scheme: dark;
 
 		--bg: #15201a;
-		--fg: #eee8d8;
-		--muted: #c3c2ae;
-		--border: #2f3f34;
-		--border-strong: #738576;
-		--code-bg: #1c2a22;
+		--fg: #dde5df;
+		--muted: #a9b8ad;
+		--border: #35473b;
 		--accent: #93d0a2;
-		--link-visited: #d3b27c;
-		--link-visited-underline: #7a6a4b;
-		--link-hover: #bce8c6;
+		--visited: #cbb0dc;
 	}
 }
 
@@ -55,8 +47,10 @@
 }
 
 body {
-	margin: 0;
-	padding: 1.5rem clamp(1rem, 4vw, 3rem);
+	/* Centres the whole page. Remove these two lines to go back to full width */
+	max-width: calc(var(--measure) + 2 * var(--page-padding));
+	margin: 0 auto;
+	padding: 1.5rem var(--page-padding);
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
@@ -80,7 +74,6 @@ h4,
 h5,
 h6 {
 	margin: 1.5em 0 0.5em;
-	font-family: var(--font-serif);
 	font-optical-sizing: auto;
 	font-variant-numeric: lining-nums;
 	line-height: 1.25;
@@ -104,23 +97,20 @@ p {
 }
 
 :where(a) {
-	color: var(--link);
+	color: var(--accent);
 	text-underline-offset: 0.15em;
 }
 
 :where(a:visited) {
-	color: var(--link-visited);
-	text-decoration-color: var(--link-visited-underline);
+	color: var(--visited);
 }
 
 :where(a[href^='#']:visited) {
-	color: var(--link);
-	text-decoration-color: currentColor;
+	color: var(--accent);
 }
 
 :where(a:hover) {
-	color: var(--link-hover);
-	text-decoration-color: currentColor;
+	color: var(--fg);
 	text-decoration-thickness: 2px;
 }
 
@@ -159,24 +149,16 @@ img {
 code {
 	font-family: var(--font-mono);
 	font-size: 0.9em;
-	padding: 0.1em 0.3em;
-	background: var(--code-bg);
 }
 
 pre {
 	padding: 1rem;
-	background: var(--code-bg);
 	border: 1px solid var(--border);
 	overflow-x: auto;
 }
 
 pre.astro-code {
-	background-color: var(--code-bg) !important;
-}
-
-pre > code {
-	padding: 0;
-	background: none;
+	background-color: var(--bg) !important;
 }
 
 blockquote {
@@ -297,11 +279,8 @@ sup a[data-footnote-ref] {
 		--fg: #000000;
 		--muted: #333333;
 		--border: #cccccc;
-		--code-bg: #f7f7f7;
 		--accent: #000000;
-		--link: #000000;
-		--link-visited: #000000;
-		--link-visited-underline: #000000;
+		--visited: #000000;
 		--measure: none;
 	}
 
@@ -314,6 +293,7 @@ sup a[data-footnote-ref] {
 	}
 
 	body {
+		max-width: none;
 		padding: 0;
 		min-height: 0;
 		font-size: 11pt;

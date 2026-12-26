@@ -42,8 +42,7 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 	}
 	.today,
 	.counter {
-		font-family: var(--font-sans);
-		font-size: 0.8rem;
+		font-size: 0.9rem;
 		color: var(--muted);
 	}
 	input {
@@ -54,7 +53,7 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 		color: var(--fg);
 		background: none;
 		border: none;
-		border-bottom: 1px solid var(--border-strong);
+		border-bottom: 1px solid var(--muted);
 		border-radius: 0;
 	}
 	input::placeholder {
@@ -77,8 +76,8 @@ import { MAX_MESSAGE, MAX_NAME } from '../../functions/lib/entries';
 		cursor: pointer;
 	}
 	button:hover {
-		background: var(--link-hover);
-		border-color: var(--link-hover);
+		background: var(--fg);
+		border-color: var(--fg);
 	}
 	button[aria-disabled='true'] {
 		opacity: 0.6;

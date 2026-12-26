@@ -18,7 +18,6 @@ const BG = lightColour('--bg');
 const FG = lightColour('--fg');
 const ACCENT = lightColour('--accent');
 
-const SERIF = { name: 'Noto Serif Bold', file: 'src/assets/fonts/NotoSerif-Bold.ttf' };
 const SANS_REGULAR = { name: 'Noto Sans', file: 'src/assets/fonts/NotoSans-Regular.ttf' };
 const SANS = { name: 'Noto Sans Bold', file: 'src/assets/fonts/NotoSans-Bold.ttf' };
 
@@ -27,7 +26,7 @@ function escapeMarkup(text: string): string {
 	return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
-async function drawText(text: string, font: typeof SERIF, size: number, colour: string) {
+async function drawText(text: string, font: typeof SANS, size: number, colour: string) {
 	const { data, info } = await sharp({
 		text: {
 			text: `<span foreground="${colour}">${escapeMarkup(text)}</span>`,
@@ -46,7 +45,7 @@ async function drawText(text: string, font: typeof SERIF, size: number, colour: 
 // Uses the biggest size that fits, so long titles still work
 async function drawTitle(title: string) {
 	for (const size of [84, 72, 60, 50, 42]) {
-		const drawn = await drawText(title, SERIF, size, FG);
+		const drawn = await drawText(title, SANS, size, FG);
 		if (drawn.height <= TITLE_MAX_HEIGHT && drawn.width <= WIDTH - MARGIN * 2) return drawn;
 	}
 	throw new Error(`Title is too long for a link preview image: "${title}"`);

@@ -116,18 +116,12 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 	}
 	input[type='search'] {
 		font: inherit;
-		font-size: 0.95rem;
 		padding: 0.35rem 0.6rem;
 		width: 20rem;
 		max-width: 100%;
 		background: var(--bg);
 		color: var(--fg);
-		border: 1px solid var(--border-strong);
-	}
-	@media (pointer: coarse) {
-		input[type='search'] {
-			font-size: 1rem;
-		}
+		border: 1px solid var(--muted);
 	}
 	.filter-groups {
 		display: flex;
@@ -144,16 +138,16 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 		margin: 0;
 	}
 	.filter-label {
-		font-size: 0.85rem;
+		font-size: 0.9rem;
 		color: var(--muted);
 	}
 	.filter-btn {
 		font: inherit;
-		font-size: 0.85rem;
+		font-size: 0.9rem;
 		padding: 0.15rem 0.5rem;
 		background: none;
 		color: var(--muted);
-		border: 1px solid var(--border-strong);
+		border: 1px solid var(--muted);
 		cursor: pointer;
 	}
 	.filter-btn:hover {
@@ -161,14 +155,13 @@ const searchLabel = placeholder.replace(/\.+$/, '');
 		border-color: var(--fg);
 	}
 	.filter-btn[aria-pressed='true'] {
-		color: var(--bg);
-		background: var(--accent);
-		border-color: var(--accent);
+		color: var(--fg);
+		border-color: var(--fg);
+		font-weight: bold;
 	}
 	.status-msg {
 		margin: 0.75rem 0 0;
 		color: var(--muted);
-		font-size: 0.95rem;
 	}
 	.status-msg:empty {
 		margin: 0;

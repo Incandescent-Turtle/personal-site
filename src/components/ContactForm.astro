@@ -67,8 +67,8 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 		padding: 0.4rem 0.6rem;
 		font: inherit;
 		color: var(--fg);
-		background: var(--code-bg);
-		border: 1px solid var(--border-strong);
+		background: var(--bg);
+		border: 1px solid var(--muted);
 		border-radius: 0;
 	}
 	textarea {
@@ -83,8 +83,8 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 		cursor: pointer;
 	}
 	button:hover {
-		background: var(--link-hover);
-		border-color: var(--link-hover);
+		background: var(--fg);
+		border-color: var(--fg);
 	}
 	button[aria-disabled='true'] {
 		opacity: 0.6;
@@ -92,7 +92,7 @@ import { MAX_LENGTH } from '../../functions/lib/contact';
 	}
 	.counter {
 		margin-top: 0.25rem;
-		font-size: 0.8rem;
+		font-size: 0.9rem;
 		text-align: right;
 		color: var(--muted);
 	}

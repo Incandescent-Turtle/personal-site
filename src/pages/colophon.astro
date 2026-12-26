@@ -42,8 +42,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				class="card"
 				src="/og/projects/helios.png"
 				alt="Link preview card with the title Helios, labelled as a project, with my name and rorymax.ca at the bottom"
-				width="1200"
-				height="630"
+				width="280"
+				height="147"
 				loading="lazy"
 			/>
 			<figcaption>The link preview card for my Helios project page, generated automatically by the site!</figcaption>
@@ -88,6 +88,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
 	.card {
-		border: 1px solid var(--border-strong);
+		/* The HTML size is small, for when CSS is off */
+		width: 100%;
+		border: 1px solid var(--border);
 	}
 </style>

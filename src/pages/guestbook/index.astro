@@ -40,9 +40,7 @@ const entries = guestbookOpen ? await getGuestbookEntries() : [];
 <style>
 	.book {
 		/* Date, name, message. The form lines up with these too */
-		--columns: 5.5rem 10rem 1fr;
-		font-family: var(--font-serif);
-		background: var(--code-bg);
+		--columns: 6.5rem 10rem 1fr;
 		border: 1px solid var(--border);
 	}
 	.entries {
@@ -60,12 +58,10 @@ const entries = guestbookOpen ? await getGuestbookEntries() : [];
 		overflow-wrap: anywhere;
 	}
 	strong {
-		/* The light theme's accent is too close to black at this size */
-		color: light-dark(#157a3c, var(--accent));
+		color: var(--accent);
 	}
 	.date {
-		font-family: var(--font-sans);
-		font-size: 0.8rem;
+		font-size: 0.9rem;
 		color: var(--muted);
 	}
 	.empty {
@@ -76,7 +72,7 @@ const entries = guestbookOpen ? await getGuestbookEntries() : [];
 	}
 	@media (max-width: 36rem) {
 		.book {
-			--columns: 5.5rem 1fr;
+			--columns: 6.5rem 1fr;
 		}
 		.message {
 			grid-column: 1 / -1;

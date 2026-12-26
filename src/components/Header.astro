@@ -2,7 +2,6 @@
 import { AUTHOR } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 import Link from './Link.astro';
-import SocialLinks from './SocialLinks.astro';
 import ThemeSelect from './ThemeSelect.astro';
 ---
 
@@ -24,10 +23,7 @@ import ThemeSelect from './ThemeSelect.astro';
 			<span class="sep" aria-hidden="true"> · </span>
 			<HeaderLink href="/contact">Contact</HeaderLink>
 		</p>
-		<div class="header-end">
-			<SocialLinks />
-			<ThemeSelect />
-		</div>
+		<ThemeSelect />
 	</nav>
 </header>
 
@@ -46,18 +42,12 @@ import ThemeSelect from './ThemeSelect.astro';
 		margin: 0;
 	}
 	.site-title {
-		font-family: var(--font-serif);
 		font-weight: 700;
 		color: var(--fg);
 		text-decoration: none;
 	}
 	.site-title:hover {
-		color: var(--link-hover);
-	}
-	.header-end {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
+		color: var(--accent);
 	}
 	.nav-links {
 		display: flex;
@@ -65,5 +55,8 @@ import ThemeSelect from './ThemeSelect.astro';
 		flex-wrap: wrap;
 		gap: 0.25rem 1rem;
 		margin: 0;
+		/* Sits on its own row, under the name and theme picker */
+		order: 1;
+		width: 100%;
 	}
 </style>
