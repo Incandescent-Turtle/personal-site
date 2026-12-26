@@ -20,6 +20,22 @@ npm run preview
 npm run lighthouse
 ```
 
+## Deploying
+
+Cloudflare Pages deploys two branches automatically:
+
+| Branch | Site | Pages settings |
+|---|---|---|
+| `staging` | `staging.personal-site-273.pages.dev` | Preview |
+| `main` | `rorymax.ca` | Production |
+
+Staging has its own database and Discord bot. To try commits on staging before they go live:
+
+```sh
+git push origin main:staging   # local main to staging
+git push origin main           # then live
+```
+
 ## Content Collections (Blog, Research, Projects)
 Astro content collections are used for blog posts, projects, and research. So md/mdx is used to write pages, that are automatically built and references and such are all attached.
 
@@ -257,7 +273,7 @@ New entries are posted in a Discord channel, and approved or rejected with butto
 2. Create a Discord app, and add its bot to the server. Create the categories and channels from `discord.json`, where the bot can view and send messages
 3. Create a Pages deploy hook, then set these in the Cloudflare Pages settings:
    - Secret: `IP_SALT` (any long random text), `DISCORD_BOT_TOKEN`, `DEPLOY_HOOK_URL`
-   - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for previews), `GUESTBOOK_URL` (`https://rorymax.ca/api/guestbook`)
+   - Not secret: `DISCORD_PUBLIC_KEY`, `DISCORD_SERVER_ID`, `DISCORD_USER_ID` (me), `SITE_ENV` (`live`, or `dev` for staging), `GUESTBOOK_URL` (`https://rorymax.ca/api/guestbook`, or the staging site's)
 4. Deploy with the guestbook closed (see above). The build gets entries from the live API, which doesn't exist until this first deploy
 5. Set the Discord app's Interactions Endpoint URL to `https://rorymax.ca/api/discord`, and register the `/guestbook` command through Discord's API
 6. Open the guestbook, and deploy again
